@@ -7,16 +7,14 @@
 <link rel="icon" type="image/jpeg" href="icon.jpg">
 <link rel="apple-touch-icon" href="icon.jpg">
 <meta name="theme-color" content="#b8860b">
-<meta name="description" content="Perancang menu makan malam 30 hari (4 Siri: Melayu, Kampung, Cina, Thai, India &amp; Western) dan senarai belanja barang dapur untuk 3 hingga 10 orang.">
-<meta name="keywords" content="menu 30 hari, masakan cina, masakan thai, masakan india, western, dapur saya, bajet barang dapur">
+<meta name="description" content="Perancang menu makan malam 30 hari (5 Siri: Melayu, Kampung, Cina, Thai, India, Western, Pasta &amp; Aneka Nasi Goreng) dan senarai belanja barang dapur untuk 3 hingga 10 orang.">
+<meta name="keywords" content="menu 30 hari, masakan cina, masakan thai, masakan india, western, pasta, nasi goreng, dapur saya, bajet barang dapur">
 <meta name="geo.region" content="SG">
 <meta name="geo.placename" content="Singapore">
-<meta name="claude:search" content="A personal Malay-language 30-day dinner planner with 4 monthly menu rotations and weekly grocery checklist for 3 to 10 people. Pick a monthly budget, menu series, and family size, then tick items off while shopping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- SEO, GEO & AEO Structured Data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -27,7 +25,7 @@
   "inLanguage": "ms-SG",
   "areaServed": { "@type": "Country", "name": "Singapore" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
-  "description": "Perancang lauk makan malam 30 hari dengan 4 pilihan siri menu bulanan berbeza dan jadual belanja barang dapur 4 minggu untuk 3 hingga 10 orang ($100–$1200 SGD)."
+  "description": "Perancang lauk makan malam 30 hari dengan 5 pilihan siri menu bulanan berbeza dan jadual belanja barang dapur untuk 3 hingga 10 orang ($100–$1200 SGD)."
 }
 </script>
 
@@ -114,7 +112,6 @@
     padding: 48px max(20px, calc((100% - 1080px) / 2));
   }
 
-  /* Top Header Bar */
   .topbar {
     display: flex;
     align-items: center;
@@ -186,7 +183,6 @@
     opacity: 0.9;
   }
 
-  /* Family Share & Action Toolbar */
   .family-bar {
     background: var(--card);
     border: 1px solid var(--line);
@@ -238,7 +234,6 @@
     border-color: var(--brand);
   }
 
-  /* Toast Notification */
   .toast {
     position: fixed;
     left: 50%;
@@ -264,7 +259,6 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  /* Footer */
   .site-footer {
     border-top: 1px solid var(--line);
     padding: 32px max(20px, calc((100% - 1080px) / 2));
@@ -291,7 +285,6 @@
     }
   }
 
-  /* Visual-First Immersive Hero Banner */
   .hero-wrap {
     padding: 24px max(20px, calc((100% - 1080px) / 2)) 12px;
   }
@@ -372,7 +365,6 @@
     color: #ffffff;
   }
 
-  /* Interactive Pickers */
   .pick {
     display: flex;
     flex-wrap: wrap;
@@ -414,7 +406,6 @@
     outline-offset: 3px;
   }
 
-  /* Summary Card */
   .sum {
     background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
     color: #ffffff;
@@ -437,7 +428,6 @@
     color: rgba(255, 255, 255, 0.92);
   }
 
-  /* Month Series & Shuffle Toolbar */
   .menu-controls {
     background: var(--card);
     border: 1px solid var(--line);
@@ -475,7 +465,47 @@
     transform: translateY(-1px);
   }
 
-  /* 30-Day Visual Meal Cards Grid */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-chips button.chip {
+    padding: 7px 14px;
+    font-size: 0.86rem;
+    min-height: 36px;
+  }
+
+  .search-input {
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-radius: 99px;
+    padding: 8px 16px;
+    font: 500 0.9rem 'Figtree', system-ui, sans-serif;
+    min-height: 38px;
+    min-width: 210px;
+    flex: 1;
+    max-width: 320px;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--brand);
+  }
+
   .days {
     display: grid;
     gap: 14px;
@@ -488,7 +518,18 @@
     border-radius: 18px;
     overflow: hidden;
     box-shadow: 0 2px 10px rgba(18, 38, 28, 0.04);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .day.cooked {
+    border-color: var(--brand);
+    background: var(--bg-soft);
+  }
+
+  .day.cooked .day-img img {
+    filter: grayscale(35%) brightness(0.88);
   }
 
   .day:hover {
@@ -523,8 +564,24 @@
     border-radius: 99px;
   }
 
+  .day-cooked-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--lime);
+    color: #12261c;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
   .day p {
     padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 
   .day small {
@@ -536,36 +593,10 @@
   }
 
   .day b {
-    font-size: 1.02rem;
+    font-size: 1.05rem;
     line-height: 1.3;
     display: block;
-    margin-bottom: 8px;
-  }
-
-  .day-benefit {
-    display: block;
-    font-size: 0.84rem;
-    line-height: 1.45;
-    color: var(--ink);
-    background: var(--bg-soft);
-    border-left: 3px solid var(--brand);
-    padding: 7px 10px;
-    border-radius: 0 10px 10px 0;
-  }
-
-  .day-benefit strong {
-    color: var(--brand);
-    font-weight: 700;
-  }
-
-  :root[data-theme="dark"] .day-benefit strong {
-    color: var(--lime);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .day-benefit strong {
-      color: var(--lime);
-    }
+    margin-bottom: auto;
   }
 
   .btn-recipe {
@@ -574,7 +605,7 @@
     justify-content: center;
     gap: 6px;
     width: 100%;
-    margin-top: 10px;
+    margin-top: 12px;
     padding: 9px 14px;
     border-radius: 12px;
     border: 1.5px solid var(--brand);
@@ -591,28 +622,93 @@
     color: #ffffff;
   }
 
-  :root[data-theme="dark"] .btn-recipe {
-    border-color: var(--lime);
-    color: var(--lime);
+  .card-mini-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 6px;
   }
 
-  :root[data-theme="dark"] .btn-recipe:hover {
-    background: var(--lime);
-    color: #12261c;
+  .btn-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink);
+    font: 600 0.78rem 'Figtree', system-ui, sans-serif;
+    cursor: pointer;
+    min-height: 34px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .btn-recipe {
-      border-color: var(--lime);
-      color: var(--lime);
-    }
-    :root:not([data-theme="light"]) .btn-recipe:hover {
-      background: var(--lime);
-      color: #12261c;
-    }
+  .btn-mini:hover {
+    border-color: var(--brand);
   }
 
-  /* Recipe Modal */
+  .btn-mini.active-cooked {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+
+  .custom-add-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .custom-add-form input[type="text"] {
+    flex: 2;
+    min-width: 160px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font: 500 0.92rem 'Figtree', system-ui, sans-serif;
+    min-height: 42px;
+  }
+
+  .custom-add-form input[type="number"] {
+    width: 96px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font: 600 0.92rem 'Figtree', system-ui, sans-serif;
+    min-height: 42px;
+  }
+
+  .btn-add-item {
+    border: none;
+    background: var(--brand);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 9px 16px;
+    font: 700 0.9rem 'Figtree', system-ui, sans-serif;
+    cursor: pointer;
+    min-height: 42px;
+  }
+
+  .btn-del-custom {
+    border: none;
+    background: transparent;
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -709,7 +805,6 @@
     font-size: 0.95rem;
   }
 
-  /* Weekly Grocery Table & Checklist */
   .scroll {
     overflow-x: auto;
     background: var(--card);
@@ -789,7 +884,6 @@
     color: var(--mute);
   }
 
-  /* Sticky Floating Jump CTA */
   .sticky-cta {
     position: fixed;
     right: 16px;
@@ -823,10 +917,10 @@
 
 <div class="hero-wrap">
   <div class="hero">
-    <span class="hero-eyebrow">3–10 Orang • Melayu • Cina • Thai • India • Western</span>
+    <span class="hero-eyebrow">3–10 Orang • Melayu • Cina • Thai • India • Western • Pasta</span>
     <h1>Rancang lauk 30 hari ikut bajet anda.</h1>
     <p>
-      Pilih bajet bulanan dari <strong>$100 hingga $1,200 SGD</strong>, saiz keluarga (<strong>3 hingga 10 orang</strong>), dan <strong>4 Siri Menu Bulan</strong> termasuk <strong>Cina, Thai, India &amp; Western</strong> yang ringkas dimasak di rumah!
+      Pilih bajet bulanan dari <strong>$100 hingga $1,200 SGD</strong>, saiz keluarga (<strong>3 hingga 10 orang</strong>), dan <strong>5 Siri Menu Bulan</strong> termasuk <strong>Pasta, Burger, Western, Cina, Thai, India &amp; Aneka Nasi Goreng</strong>!
     </p>
     <div class="hero-actions">
       <a href="#kira" class="btn">Kira Bajet &amp; Menu Sekarang ↓</a>
@@ -863,12 +957,16 @@
     <div class="menu-controls">
       <div class="menu-controls-top">
         <div>
-          <strong style="font-size:1rem;">📅 Tukar Siri Menu Bulan (Supaya Tidak Jemu!)</strong>
-          <div style="font-size:0.86rem; color:var(--mute);">Setiap siri mempunyai 30 lauk berlainan dengan pengiraan barang dapur yang sama.</div>
+          <strong style="font-size:1rem;">📅 Pilih 1 hingga 4 Siri Menu Bulan (Boleh Mix!)</strong>
+          <div style="font-size:0.86rem; color:var(--mute);" id="cookedStats">Tekan 1 siri untuk kekal sebulan, atau pilih 2–4 siri untuk campur setiap minggu.</div>
         </div>
         <button type="button" class="btn-shuffle" id="shuffleBtn">🔀 Kocok Susunan Hari</button>
       </div>
-      <div class="pick" id="series" style="margin-bottom:0;" aria-label="Pilih siri menu bulanan"></div>
+      <div class="pick" id="series" style="margin-bottom:0;" aria-label="Pilih satu hingga empat siri menu bulanan"></div>
+      <div class="filter-bar">
+        <div class="filter-chips" id="catFilter" aria-label="Tapis kategori lauk"></div>
+        <input type="search" id="dishSearch" class="search-input" placeholder="🔍 Cari lauk (cth: pasta, burger, tomyam)..." aria-label="Cari nama lauk">
+      </div>
     </div>
 
     <div class="pick" id="week" aria-label="Pilih minggu menu"></div>
@@ -876,7 +974,7 @@
   </section>
 
   <section id="senarai-belanja">
-    <h2>3. Belanja 4 kali, seminggu sekali</h2>
+    <h2>3. Jadual &amp; senarai belanja barang dapur</h2>
     <div class="scroll">
       <table>
         <thead>
@@ -892,11 +990,17 @@
     </div>
     <p style="color:var(--mute)"><small>Minggu pertama mungkin lebih daripada peruntukan kerana beras 5kg dan dulang telur 30 biji dibeli dalam pek besar. “Kurang” menunjukkan duit tambahan yang perlu didahulukan.</small></p>
 
-    <div class="pick" id="shopweek" style="margin-top:28px" aria-label="Pilih minggu senarai belanja"></div>
+    <div class="pick" id="shopfreq" style="margin-top:24px" aria-label="Pilih kekerapan beli barang dapur"></div>
+    <div class="pick" id="shopweek" style="margin-top:8px" aria-label="Pilih tempoh senarai belanja"></div>
 
     <div class="checklist-card">
       <p aria-live="polite" style="margin-bottom:8px; font-size:1.1rem;"><b id="weektotal"></b></p>
       <ul id="list"></ul>
+      <form class="custom-add-form" id="customItemForm">
+        <input type="text" id="customItemName" placeholder="+ Tambah barang sendiri (cth: Tisu, Susu, Sabun)..." required>
+        <input type="number" id="customItemPrice" placeholder="$ Harga" step="0.10" min="0">
+        <button type="submit" class="btn-add-item">Tambah</button>
+      </form>
     </div>
 
     <p style="margin-top:12px; color:var(--mute)"><small>* Harga anggaran rujukan barang dapur, belum disahkan. Harga boleh berubah mengikut promosi semasa.</small></p>
@@ -909,7 +1013,7 @@
 
 <footer class="site-footer">
   <span><strong>Dapur Saya</strong> — Perancang Lauk 30 Hari &amp; Bajet Barang Dapur</span>
-  <span>3–10 Orang • 120+ Resipi Keluarga • 100% Mesra Telefon</span>
+  <span>3–10 Orang • 150+ Resipi Keluarga • 100% Mesra Telefon</span>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -925,7 +1029,6 @@
       </div>
       <button type="button" class="modal-close" id="modalClose" aria-label="Tutup resipi">✕</button>
     </div>
-    <div class="day-benefit" id="modalBenefit"></div>
     <div class="modal-section">
       <h4 id="modalIngTitle">Bahan-bahan memasak</h4>
       <ul class="recipe-list" id="modalIng"></ul>
@@ -1136,7 +1239,7 @@ const P3 = [
     ["Perap ayam, kentang dan lobak merah bersama semua bahan selama 25 minit.", "Bakar di dalam air fryer (180°C selama 22 minit) atau panggang dalam kuali bertutup.", "Terbalikkan di pertengahan masa supaya masak sekata.", "Hidangkan panas bersama sayur panggang."]],
   ["i", "Ikan siakap / kembung stim halia", "Sangat ringan dan bersih; halia dan bawang putih menguatkan sistem imun.",
     ["4–5 ekor ikan kembung atau 1 ekor siakap", "2 inci halia muda (hiris halus) & 4 ulas bawang putih (cincang)", "2 sudu besar kicap cair, 1 sudu besar sos tiram & 1 sudu kecil minyak bijan", "1 biji tomato (belah 4) & 2 biji cili merah (hiris)", "Daun bawang & 1/2 cawan air"],
-    ["Susun ikan dan tomato di dalam bekas tahan panas, taburkan halia dan bawang putih.", "Campurkan kicap cair, sos tiram, minyak bijan dan air; tuang ke atas ikan.", "Kukus selama 10–12 minit hingga ikan masak lembut.", "Taburkan daun bawang dan cili merah sebelum dihidang."]],
+    ["Susun ikan dan tomato di dalam bekas tahan panas, taburkan halia dan bawang putih.", "Campurkan kicap cair, sos tiram, minyak bijan dan air; tuang ke sekeliling ikan.", "Kukus selama 10–12 minit hingga ikan masak lembut.", "Taburkan daun bawang dan cili merah sebelum dihidang."]],
   ["a", "Ayam masak kicap lada hitam", "Gabungan protein ayam, halia dan lada hitam untuk tenaga berpanjangan.",
     ["600g ayam (lumur garam kunyit & goreng separuh masak)", "5 sudu besar kicap manis & 1.5 sudu besar lada hitam tumbuk", "1 biji bawang besar (hiris bulat), 3 ulas bawang putih & 1 inci halia (hiris)", "1 biji capsicum atau cili merah & 1/2 cawan air", "Garam secukup rasa"],
     ["Tumis bawang putih dan halia hingga naik bau.", "Tuang kicap manis, lada hitam dan 1/2 cawan air; biarkan mendidih.", "Masukkan ayam goreng, bawang besar dan capsicum.", "Kacau rata selama 3 minit hingga kuah memekat dan hidang."]],
@@ -1317,439 +1420,749 @@ const P4 = [
     ["Tumis bawang putih hingga keemasan wangi, masukkan isi ayam dan goreng hingga masak.", "Tolak ke tepi, pecahkan telur dan hancurkan.", "Masukkan nasi putih, sayur hijau, kicap cair dan lada sulah; goreng atas api besar.", "Titiskan minyak bijan, tabur ikan bilis rangup dan hidangkan panas."]]
 ];
 
+// SIRI 5: PASTA, BURGER, WESTERN & ANEKA NASI GORENG (30 Lauk Berbeza!)
+const P5 = [
+  ["a", "Chicken chop sos lada hitam & kentang baji", "Protein ayam panggang berjus dengan kentang bakar dan sayur celur berserat.",
+    ["4–5 keping paha ayam tanpa tulang", "2 sudu besar sos tiram, 1 sudu besar kicap manis & 1.5 sudu kecil serbuk lada hitam", "3 ulas bawang putih (tumbuk) & 1 sudu kecil herba campuran", "2 biji kentang (potong baji & bakar/air fry) & brokoli/lobak merah celur", "1 cawan air rebusan + 1 sudu besar tepung jagung + lada hitam kasar (sos gravy)"],
+    ["Perap ayam dengan sos tiram, kicap manis, bawang putih, lada hitam dan herba selama 20 minit.", "Panggang atas kuali leper atau dalam air fryer (185°C, 16–18 minit) hingga keperangan.", "Didihkan bahan sos gravy hingga pekat berkilat.", "Hidangkan chicken chop bersama kentang baji, sayur celur dan sos lada hitam."]],
+  ["i", "Fish & chips rangup & sos tartar", "Filet ikan kaya Omega-3 yang garing di luar dan lembut di dalam bersama kentang.",
+    ["500g filet ikan dori atau siakap (lap kering & tabur garam + lada sulah)", "1 cawan serbuk roti (breadcrumbs) & 1 biji telur (pukul untuk salutan)", "2 biji kentang (potong jejari & bakar/goreng)", "3 sudu besar mayonis, 1 sudu kecil jus lemon, bawang merah cincang & daun parsley (sos tartar)", "Salad kubis & lobak merah sagat"],
+    ["Celup filet ikan ke dalam telur, kemudian salutkan dengan serbuk roti hingga rata.", "Goreng dalam minyak panas atau air fryer (190°C, 13 minit) hingga garing keemasan.", "Satukan bahan sos tartar dalam mangkuk kecil.", "Hidangkan ikan rangup bersama kentang, salad dan sos tartar."]],
+  ["d", "Burger daging homemade & keju", "Daging lembu segar buatan sendiri tanpa bahan pengawet dengan roti lembut.",
+    ["500g daging lembu kisar", "1/2 biji bawang besar (cincang halus), 2 ulas bawang putih & 3 sudu besar serbuk roti", "1 biji telur, 1 sudu kecil lada hitam & garam", "5 biji roti burger (belah dua & sapu sedikit mentega), 5 keping keju cheddar", "Daun salad, hirisan tomato, sos cili & mayonis"],
+    ["Gaul daging kisar bersama bawang cincang, serbuk roti, telur, lada hitam dan garam; bentukkan menjadi 5 keping daging burger leper.", "Masak kepingan daging di atas kuali leper dengan api sederhana selama 4 minit setiap belah; letak kepingan keju di atasnya hingga cair.", "Panggang sebentar bahagian dalam roti burger di atas kuali.", "Susun roti, daun salad, tomato, daging burger berkeju, sos cili dan mayonis."]],
+  ["a", "Nasi goreng pattaya ayam", "Nasi goreng beraroma dibalut kemas dengan telur dadar nipis yang menjadi kegemaran keluarga.",
+    ["4 mangkuk nasi putih sejuk", "250g isi ayam (potong dadu kecil) & 4 biji telur ayam (untuk membalut)", "3 ulas bawang putih & 4 biji bawang merah (tumbuk)", "2 sudu besar sos tiram, 1 sudu besar sos cili & 1 sudu kecil kicap manis", "Sayur campur (lobak merah, kacang pis) & sos cili untuk hiasan"],
+    ["Tumis bawang tumbuk hingga wangi, masukkan isi ayam dan sayur campur hingga masak.", "Masukkan nasi putih, sos tiram, sos cili dan kicap; goreng atas api besar hingga berasap dan ketepikan.", "Dadar 1 biji telur nipis dalam kuali lebar, letakkan 1 bahagian nasi goreng di tengah dan lipat kemas keempat-empat penjuru.", "Telangkupkan ke atas pinggan dan paipkan sos cili di atasnya."]],
+  ["i", "Burger ikan rangup & coleslaw", "Alternatif burger sihat menggunakan filet ikan segar bersama salad kubis berkrim.",
+    ["500g filet ikan dori (potong saiz roti burger, lumur garam & lada sulah)", "1 biji telur & 1 cawan serbuk roti (untuk salutan)", "5 biji roti burger, 1 cawan kubis sagat & 1/2 batang lobak merah sagat", "3 sudu besar mayonis & 1 sudu kecil jus lemon", "Daun salad & hirisan tomato"],
+    ["Celup kepingan ikan ke dalam telur dan salutkan dengan serbuk roti; goreng atau air fry hingga keemasan.", "Gaulkan kubis sagat, lobak merah, mayonis, jus lemon dan secubit garam untuk coleslaw.", "Panggang sebentar roti burger dengan sedikit mentega.", "Susun roti, ikan rangup, coleslaw dan hirisan tomato."]],
+  ["a", "Spaghetti carbonara ayam & cendawan", "Kuah berkrim susu segar yang lembut tanpa pedas, sangat digemari anak-anak.",
+    ["1 pek spaghetti (rebus lembut dengan sedikit garam)", "300g isi ayam (potong dadu) & 1 pek cendawan butang (hiris)", "300ml susu segar penuh krim & 2 keping keju cheddar", "4 ulas bawang putih (cincang halus) & 1 sudu besar mentega/minyak zaitun", "1 sudu kecil lada hitam kasar, oregano kering & garam"],
+    ["Cairkan mentega, tumis bawang putih hingga wangi, masukkan isi ayam dan cendawan hingga masak.", "Tuang susu segar dan masukkan keju cheddar; kacau perlahan atas api kecil hingga kuah pekat berkrim.", "Masukkan spaghetti rebus, lada hitam, oregano dan garam; gaul rata selama 2 minit.", "Hidangkan panas dengan taburan herba."]],
+  ["i", "Nasi goreng kampung ikan bilis & kangkung", "Menu ikonik kampung kaya kalsium ikan bilis rangup dan serat kangkung segar.",
+    ["4 mangkuk nasi putih sejuk", "1 mangkuk kecil ikan bilis kopek (goreng garing & simpan separuh untuk tabur)", "6 biji cili padi, 5 biji bawang merah & 3 ulas bawang putih (tumbuk kasar)", "1 ikat kangkung (potong) & 2 biji telur ayam", "1 sudu besar sos tiram/garam secukup rasa"],
+    ["Tumis bahan tumbuk hingga garing naik bau, masukkan separuh ikan bilis goreng.", "Tolak ke tepi kuali, pecahkan telur dan hancurkan.", "Masukkan nasi putih, sos tiram dan garam; goreng atas api besar hingga sebati.", "Masukkan kangkung, kacau 1 minit hingga layu dan taburkan baki ikan bilis rangup."]],
+  ["a", "Macaroni soup ayam & sayur", "Sup makaroni hangat yang ringan di perut, sesuai untuk seisi keluarga pada waktu malam.",
+    ["2 cawan makaroni (rebus separuh masak & toskan)", "350g isi ayam (potong kecil)", "1 batang lobak merah (potong dadu), 1 biji kentang (dadu) & sawi hijau", "4 ulas bawang putih & 1 inci halia (ketuk) & 1.3 liter air", "Daun sup, bawang goreng, lada sulah & garam"],
+    ["Didihkan air bersama isi ayam, bawang putih dan halia selama 12 minit.", "Masukkan kentang dan lobak merah; masak hingga empuk.", "Masukkan makaroni dan sawi hijau; reneh 4 minit lagi.", "Perasakan dengan garam dan lada sulah, tabur daun sup serta bawang goreng."]],
+  ["d", "Spaghetti aglio olio daging & cili kering", "Ringkas, kurang minyak berat tetapi kaya aroma bawang putih dan zat besi daging.",
+    ["1 pek spaghetti (rebus al dente & simpan 1/2 cawan air rebusan)", "350g daging lembu (hiris sangat nipis)", "6 ulas bawang putih (hiris nipis) & 4 tangkai cili kering (gunting halus)", "3 sudu besar minyak zaitun/masak & 1 sudu kecil serbuk lada hitam", "Daun parsley/ketumbar cincang & garam"],
+    ["Panaskan minyak zaitun, tumis bawang putih dan cili kering dengan api sederhana hingga keemasan.", "Masukkan hirisan daging dan kacau 3 minit hingga masak empuk.", "Masukkan spaghetti, sedikit air rebusan pasta, garam dan lada hitam; gaul sebati.", "Taburkan daun parsley cincang sebelum dihidang."]],
+  ["a", "Nasi goreng butter ayam rangup", "Aroma mentega dan daun kari berpadu dengan ketulan ayam goreng rangup.",
+    ["4 mangkuk nasi putih sejuk", "300g isi ayam (potong dadu, gaul tepung jagung + garam & goreng garing)", "2 sudu besar mentega, 3 tangkai daun kari & 3 ulas bawang putih (cincang)", "2 biji telur ayam & 1 sudu kecil serbuk lada sulah", "Garam & hirisan cili merah"],
+    ["Cairkan 1 sudu mentega, tumis bawang putih dan daun kari hingga wangi, tolak ke tepi dan hancurkan telur.", "Masukkan nasi putih, garam dan lada sulah; goreng atas api besar hingga wangi.", "Gaulkan ketulan ayam goreng rangup dan baki 1 sudu mentega supaya berkilat harum.", "Taburkan hirisan cili merah semasa menghidang."]],
+  ["d", "Pasta bolognese daging & sosej/bebola", "Sos tomato kaya likopena bersama daging cincang yang mengenyangkan.",
+    ["1 pek spaghetti atau penne (rebus lembut)", "400g daging lembu kisar", "1 tin sos pasta tomato & 2 biji tomato segar (dadu)", "1 biji bawang besar, 4 ulas bawang putih & 1 batang lobak merah (cincang halus)", "1 sudu kecil oregano kering, garam & sedikit gula"],
+    ["Tumis bawang besar dan bawang putih hingga layu wangi.", "Masukkan daging kisar dan lobak merah cincang; goreng hingga daging masak keperangan.", "Tuang sos pasta tomato, tomato dadu, oregano dan 1/2 cawan air; reneh 12 minit.", "Perasakan dengan garam dan gula, lalu hidangkan bersama pasta."]],
+  ["a", "Nasi goreng tomato & ayam bakar", "Nasi goreng berperisa tomato segar yang kaya antioksidan likopena bersama ayam.",
+    ["4 mangkuk nasi putih sejuk", "300g isi ayam (perap garam kunyit/lada hitam & goreng/panggang)", "3 sudu besar sos tomato, 1 biji tomato segar (dadu) & 1 sudu besar sos tiram", "4 ulas bawang putih & 4 biji bawang merah (tumbuk)", "Kacang pis, lobak merah dadu & timun hiris"],
+    ["Tumis bawang tumbuk hingga naik bau, masukkan tomato dadu dan lenyek sedikit.", "Masukkan sos tomato, sos tiram dan sayur campur; kacau sebati.", "Masukkan nasi putih dan garam; goreng atas api besar hingga sebati.", "Hidangkan bersama potongan ayam panggang dan timun."]],
+  ["i", "Spaghetti marinara / tumis ikan & tomato", "Gabungan sihat Omega-3 ikan laut dengan sos tomato berherba gaya Mediterranean.",
+    ["1 pek spaghetti (rebus lembut)", "400g isi ikan dori/siakap (potong kiub & lumur garam + lada hitam)", "1 tin sos pasta tomato & 1 biji bawang besar (cincang)", "4 ulas bawang putih (cincang) & 1 sudu kecil herba campuran (oregano/basil)", "2 sudu besar minyak zaitun/masak"],
+    ["Tumis bawang besar dan bawang putih dalam minyak zaitun hingga layu.", "Masukkan sos pasta tomato, herba campuran dan 1/3 cawan air; didihkan perlahan.", "Masukkan kiub isi ikan dan masak selama 5 minit hingga ikan lembut.", "Gaulkan spaghetti ke dalam sos marinara ikan dan hidang panas."]],
+  ["a", "Nasi goreng Cina ayam & udang kering/bilis", "Ringkas tanpa cili, harum minyak bijan dan bawang putih sesuai untuk semua usia.",
+    ["4 mangkuk nasi putih sejuk", "250g isi ayam (potong dadu kecil) & 3 biji telur ayam", "4 ulas bawang putih (cincang halus) & 1 sudu kecil minyak bijan", "2 sudu besar kicap cair, 1 sudu besar sos tiram & 1/2 sudu kecil lada sulah", "Sayur campur (lobak merah, jagung, kacang pis) & daun bawang"],
+    ["Tumis bawang putih hingga keemasan wangi, masukkan isi ayam dan goreng hingga masak.", "Tolak ke tepi, pecahkan telur dan hancurkan rata.", "Masukkan sayur campur dan nasi putih; perasakan dengan kicap cair, sos tiram dan lada sulah.", "Titiskan minyak bijan, tabur daun bawang dan angkat."]],
+  ["d", "Macaroni goreng daging berkeju", "Makaroni goreng gaya tempatan dengan daging cincang dan taburan keju cair.",
+    ["1 pek makaroni (rebus lembut & toskan)", "350g daging lembu kisar", "3 sudu besar sos tomato, 2 sudu besar sos cili & 2 sudu besar sos tiram", "1 biji bawang besar & 4 ulas bawang putih (cincang)", "2 keping keju cheddar (carik) & sawi hijau"],
+    ["Tumis bawang besar dan bawang putih hingga naik bau.", "Masukkan daging kisar dan goreng hingga masak keperangan.", "Masukkan sawi hijau, sos tomato, sos cili dan sos tiram; kacau rata.", "Masukkan makaroni rebus dan keju cheddar; gaul hingga keju cair menyaluti makaroni."]],
+  ["a", "Chicken chop goreng rangup & sos cendawan", "Isi paha ayam rangup disiram sos cendawan berkrim bersama kentang putar.",
+    ["4–5 keping paha ayam tanpa tulang (lumur garam & lada sulah)", "1 cawan tepung gandum + 3 sudu besar tepung jagung (salutan rangup) & 1 biji telur", "1 pek cendawan butang (hiris) & 1 biji bawang besar (cincang)", "1 cawan susu segar/air rebusan + 1 sudu besar tepung gandum + lada hitam (sos cendawan)", "2 biji kentang (rebus & lenyek dengan sedikit mentega)"],
+    ["Celup ayam ke dalam telur dan salutkan dengan campuran tepung; goreng hingga garing keemasan.", "Untuk sos, tumis bawang dan cendawan dengan mentega, masukkan tepung dan susu segar; kacau hingga pekat.", "Perasakan sos cendawan dengan garam dan lada hitam.", "Hidangkan chicken chop bersama kentang lenyek dan sos cendawan."]],
+  ["i", "Ikan dori panggang herba & pasta aglio olio", "Hidangan lengkap protein ikan panggang bersama pasta bawang putih ringan.",
+    ["4–5 keping filet ikan dori (perap jus lemon, bawang putih, garam & herba campuran)", "1/2 pek spaghetti (rebus lembut)", "4 ulas bawang putih (hiris nipis) & 2 sudu besar minyak zaitun/masak", "Brokoli atau kacang buncis celur", "Serbuk lada hitam & daun parsley"],
+    ["Panggang filet ikan dori atas kuali leper dengan sedikit minyak selama 4 minit setiap belah.", "Tumis bawang putih hiris dalam minyak zaitun hingga keemasan, masukkan spaghetti, garam dan lada hitam.", "Susun pasta aglio olio, ikan dori panggang dan brokoli celur dalam pinggan."]],
+  ["d", "Burger daging lada hitam & kentang goreng", "Roti burger bakar rangup dengan kepingan daging lembu bersos lada hitam pekat.",
+    ["500g daging lembu kisar (gaul bawang cincang, serbuk roti, telur, garam & lada hitam)", "5 biji roti burger & 5 keping keju cheddar", "2 sudu besar sos lada hitam & 1 biji bawang besar (hiris bulat & karamelkan)", "2 biji kentang (potong jejari fries & air fry/goreng)", "Daun salad & tomato hiris"],
+    ["Masak 5 kepingan daging burger atas kuali leper hingga masak dan letakkan keju.", "Tumis hirisan bawang besar hingga layu keperangan dan gaulkan dengan sos lada hitam.", "Susun roti burger bakar, salad, tomato, daging berkeju dan bawang sos lada hitam.", "Hidangkan bersama kentang goreng."]],
+  ["a", "Fettuccine / Spaghetti creamy tom yum ayam", "Gabungan unik pasta berkrim dengan aroma serai dan pes tomyam Thai.",
+    ["1 pek spaghetti atau fettuccine (rebus lembut)", "350g isi ayam (hiris nipis) & 1 pek cendawan tiram/butang", "2 sudu besar pes tomyam & 3 helai daun limau purut (hiris halus)", "250ml susu segar penuh krim & 3 ulas bawang putih (cincang)", "Daun ketumbar & jus 1 biji limau nipis"],
+    ["Tumis bawang putih dan pes tomyam hingga naik bau wangi.", "Masukkan isi ayam dan cendawan; kacau hingga ayam masak.", "Tuang susu segar dan hirisan daun limau purut; didihkan perlahan.", "Masukkan pasta rebus, gaul hingga kuah bersalut pekat dan perah sedikit limau nipis."]],
+  ["i", "Nasi goreng ikan sardin & cili padi", "Sajian pantas kaya kalsium dan Omega-3 daripada ikan sardin tempatan.",
+    ["4 mangkuk nasi putih sejuk", "1 tin kecil ikan sardin dalam sos tomato (buang tulang & hancurkan isi)", "5 biji bawang merah, 3 ulas bawang putih & 5 biji cili padi (tumbuk kasar)", "Sawi hijau hiris & 2 biji telur ayam", "1 biji limau kasturi & garam"],
+    ["Tumis bahan tumbuk hingga garing wangi, masukkan isi sardin hancur bersama sedikit sosnya.", "Tolak ke tepi, pecahkan telur dan hancurkan.", "Masukkan nasi putih, sawi hijau dan garam; goreng atas api besar hingga sebati.", "Perahkan jus limau kasturi sebelum dihidang."]],
+  ["d", "Macaroni soup daging & bebola", "Sup makaroni berkhasiat dengan bebola daging buatan sendiri dan sayur-sayuran.",
+    ["2 cawan makaroni (rebus lembut & toskan)", "400g daging lembu kisar (bulatkan menjadi bebola kecil dengan sedikit lada sulah & garam)", "1 batang lobak merah (dadu) & kubis cina/sawi", "4 ulas bawang putih & 1 inci halia (ketuk) & 1.3 liter air", "Daun sup, bawang goreng & garam"],
+    ["Didihkan air bersama bawang putih dan halia, masukkan bebola daging dan masak 8 minit hingga timbul.", "Masukkan lobak merah dan makaroni; reneh 4 minit.", "Masukkan sayur hijau dan perasakan dengan garam serta lada sulah.", "Tabur daun sup dan bawang goreng sebelum dihidang panas."]],
+  ["a", "Spaghetti goreng mamak / Melayu ayam", "Pasta dimasak gaya tempatan yang pedas manis dan kaya sayur-sayuran.",
+    ["1 pek spaghetti (rebus lembut & toskan)", "300g isi ayam (hiris nipis) & 2 biji telur ayam", "2 sudu besar cili kisar, 4 ulas bawang putih & 4 biji bawang merah (tumbuk)", "3 sudu besar kicap manis, 2 sudu besar sos tiram & 2 sudu besar sos cili", "Sawi hijau, tauge & tomato belah"],
+    ["Tumis bawang tumbuk dan cili kisar hingga pecah minyak, masukkan isi ayam hingga masak.", "Tolak ke tepi, pecahkan telur dan hancurkan.", "Masukkan kicap manis, sos tiram, sos cili dan spaghetti rebus; gaul rata.", "Masukkan sawi, tauge dan tomato; kacau 2 minit atas api besar."]],
+  ["i", "Ikan goreng tepung rangup & nasi goreng butter", "Kombinasi nasi mentega harum bersama kepingan ikan goreng rangup untuk anak-anak.",
+    ["4 mangkuk nasi putih sejuk", "400g filet ikan dori (potong memanjang, gaul garam + tepung jagung & goreng garing)", "2 sudu besar mentega, 3 ulas bawang putih (cincang) & 2 tangkai daun kari", "2 biji telur ayam & sayur campur (jagung, kacang pis, lobak merah)", "Garam & lada sulah"],
+    ["Goreng kepingan ikan bersalut tepung hingga garing keemasan dan ketepikan.", "Cairkan mentega, tumis bawang putih dan daun kari hingga wangi, hancurkan telur dan masukkan sayur campur.", "Masukkan nasi putih, garam dan lada sulah; goreng hingga wangi mentega.", "Hidangkan nasi goreng butter bersama ikan goreng rangup."]],
+  ["d", "Burger daging bakar BBQ & salad segar", "Kepingan daging bakar berjus disalut sos barbeku bersama sayur segar.",
+    ["500g daging lembu kisar (gaul serbuk roti, bawang cincang, telur, garam & lada hitam)", "5 biji roti burger & 3 sudu besar sos BBQ", "5 keping keju cheddar", "Daun salad, hirisan tomato & timun", "Mayonis"],
+    ["Panggang 5 kepingan daging burger di atas kuali leper hingga masak, sapukan sos BBQ di kedua-dua belah.", "Letakkan kepingan keju di atas daging hingga sedikit cair.", "Susun roti burger bakar, daun salad, tomato, timun, daging BBQ dan mayonis."]],
+  ["a", "Ayam panggang Rosemary & spaghetti tomato", "Paha ayam panggang berherba dihidangkan bersama pasta sos tomato ringkas.",
+    ["5 ketul paha ayam (perap bawang putih tumbuk, rosemary, minyak zaitun, garam & lada hitam)", "1/2 pek spaghetti (rebus lembut)", "1 cawan sos pasta tomato & 2 ulas bawang putih (cincang)", "1 batang lobak merah (potong baji & panggang bersama ayam)", "Garam & oregano"],
+    ["Bakar paha ayam dan lobak merah dalam air fryer/oven (190°C, 22 minit) hingga keperangan.", "Tumis bawang putih, masukkan sos pasta tomato dan oregano; gaul bersama spaghetti rebus.", "Hidangkan ayam panggang rosemary bersama spaghetti tomato."]],
+  ["i", "Fish burger keju tartar & kentang baji", "Filet ikan rangup dengan keju cheddar dan sos tartar lemon yang menyegarkan.",
+    ["500g filet ikan dori (salut telur + serbuk roti & goreng/air fry garing)", "5 biji roti burger & 5 keping keju cheddar", "3 sudu besar mayonis + 1 sudu kecil jus lemon + bawang cincang (sos tartar)", "2 biji kentang (potong baji & bakar dengan sedikit garam + lada hitam)", "Daun salad"],
+    ["Sediakan filet ikan rangup dan kentang baji bakar.", "Panggang roti burger sebentar, sapu sos tartar di kedua-dua bahagian dalam roti.", "Susun daun salad, filet ikan rangup dan sekeping keju cheddar."]],
+  ["d", "Nasi goreng daging lada hitam", "Nasi goreng beraroma dengan hirisan daging lembu empuk dan lada hitam.",
+    ["4 mangkuk nasi putih sejuk", "300g daging lembu (hiris nipis & rebus lembut)", "4 ulas bawang putih & 4 biji bawang merah (tumbuk)", "2 sudu besar sos tiram, 2 sudu besar kicap manis & 1.5 sudu kecil lada hitam kasar", "Kacang panjang/sawi hiris & timun"],
+    ["Tumis bawang tumbuk hingga wangi, masukkan hirisan daging dan goreng 2 minit.", "Masukkan sayur hijau, nasi putih, sos tiram, kicap manis dan lada hitam.", "Goreng atas api besar hingga berasap dan sebati.", "Hidangkan panas bersama hirisan timun."]],
+  ["a", "Penne / Macaroni baked cheese ayam (kuali/air fryer)", "Pasta berkrim keju dengan isi ayam dan sayur campur yang menjadi kegemaran keluarga.",
+    ["2.5 cawan makaroni atau penne (rebus lembut)", "300g isi ayam (potong dadu) & 1 cawan sayur campur", "1 cawan sos pasta tomato + 1/2 cawan susu segar", "1 cawan keju mozzarella/cheddar parut", "3 ulas bawang putih (cincang), oregano & garam"],
+    ["Tumis bawang putih dan isi ayam hingga masak, masukkan sayur campur, sos tomato, susu segar dan oregano.", "Gaulkan pasta rebus ke dalam sos, taburkan keju parut di bahagian atas.", "Tutup kuali dengan api sangat kecil (atau masukkan ke air fryer 170°C, 6 minit) hingga keju mencair keemasan."]],
+  ["i", "Nasi goreng kampung ikan masin/bilis & telur mata", "Variasi nasi goreng kampung pedas manis dilengkapi telur mata kerbau.",
+    ["4 mangkuk nasi putih sejuk", "1 mangkuk kecil ikan bilis goreng garing & 5 biji telur ayam (goreng mata kerbau)", "6 biji cili padi, 5 biji bawang merah & 3 ulas bawang putih (tumbuk kasar)", "1 ikat sawi atau kangkung (potong)", "1 sudu besar sos tiram & garam"],
+    ["Tumis bahan tumbuk hingga garing naik bau, masukkan nasi putih, sos tiram dan garam.", "Masukkan sayur hijau dan separuh ikan bilis; goreng atas api besar hingga berasap.", "Hidangkan nasi goreng bersama baki ikan bilis rangup dan sebiji telur mata di atasnya."]],
+  ["a", "Chicken chop madu BBQ & coleslaw", "Paha ayam panggang bersalut madu BBQ manis berempah bersama salad kubis rangup.",
+    ["4–5 keping paha ayam tanpa tulang", "2 sudu besar sos BBQ, 1.5 sudu besar madu, 1 sudu besar sos tiram & 3 ulas bawang putih (tumbuk)", "1 cawan kubis & 1/2 batang lobak merah (sagat halus)", "3 sudu besar mayonis & 1 sudu kecil jus lemon", "2 biji kentang (potong jejari & bakar)"],
+    ["Perap ayam bersama sos BBQ, madu, sos tiram dan bawang putih selama 20 minit.", "Panggang atas kuali leper atau air fryer (180°C, 18 minit) hingga berkaramel cantik.", "Gaulkan kubis, lobak merah, mayonis dan jus lemon untuk coleslaw.", "Hidangkan chicken chop madu BBQ bersama kentang bakar dan coleslaw."]]
+];
+
 const SERIES = [
-  { id: 0, name: "Siri 1: Klasik Melayu", data: P1 },
-  { id: 1, name: "Siri 2: Kampung & Pesisir", data: P2 },
-  { id: 2, name: "Siri 3: Moden & Rimba", data: P3 },
-  { id: 3, name: "Siri 4: Cina, Thai, India & Western", data: P4 }
+  { id: 0, short: "1. Klasik Melayu", name: "1. Siri 1: Klasik Melayu", data: P1 },
+  { id: 1, short: "2. Kampung & Pesisir", name: "2. Siri 2: Kampung & Pesisir", data: P2 },
+  { id: 2, short: "3. Moden & Rimba", name: "3. Siri 3: Moden & Rimba", data: P3 },
+  { id: 3, short: "4. Cina, Thai, India & Western", name: "4. Siri 4: Cina, Thai, India & Western", data: P4 },
+  { id: 4, short: "5. Pasta, Burger & Nasi Goreng", name: "5. Siri 5: Pasta, Burger & Aneka Nasi Goreng", data: P5 }
 ];
 
-// Lauk jimat (30 hari): ["Telur", nama lauk, khasiat, bahan-bahan, cara memasak]
 const J = [
-  ["Telur", "Telur kicap bawang", "Kolina dalam telur menyokong memori otak & bawang bantu kawal tekanan darah.",
-    ["6–8 biji telur ayam (goreng mata kerbau)", "2 biji bawang besar (hiris bulat tebal) & 3 ulas bawang putih (hiris)", "5 sudu besar kicap lemak manis & 1 sudu besar sos tiram", "2 biji cili merah atau cili padi (hiris)", "1/2 cawan air & 1 sudu kecil serbuk lada sulah"],
-    ["Goreng telur mata kerbau satu per satu dan susun dalam pinggan.", "Tumis bawang putih dan separuh bawang besar hingga wangi.", "Tuang kicap manis, sos tiram dan air; biarkan mendidih.", "Masukkan baki bawang besar, cili dan lada sulah selama 1 minit, lalu curahkan ke atas telur."]],
-  ["Telur", "Sambal telur", "Protein lengkap 6g sebiji yang membuatkan perut rasa kenyang lebih lama.",
-    ["6–8 biji telur ayam (rebus kupas kulit atau goreng mata)", "4 sudu besar cili kisar", "1 biji bawang besar & 3 ulas bawang putih (kisar)", "1 sudu besar air asam jawa, garam & gula secukup rasa", "Minyak masak secukupnya"],
-    ["Jika guna telur rebus, goreng seketika hingga berkulit keemasan supaya sambal melekat.", "Tumis bahan kisar dan cili kisar hingga pecah minyak.", "Masukkan air asam jawa, garam dan gula; masak hingga sambal pekat.", "Masukkan telur, gaul rata selama 2 minit dan hidang."]],
-  ["Telur", "Telur masak merah", "Gabungan lutein telur & antioksidan tomato bagus untuk kesihatan penglihatan.",
-    ["6–8 biji telur ayam (goreng mata kerbau)", "3 sudu besar cili kisar & 3 sudu besar sos tomato", "1 biji bawang besar & 3 ulas bawang putih (kisar)", "1 batang serai (titik) & 1 biji tomato (belah 4)", "Garam, gula & 1/2 cawan air"],
-    ["Tumis serai, bahan kisar dan cili kisar hingga pecah minyak.", "Masukkan sos tomato, air, garam dan gula; biarkan kuah memekat.", "Masukkan telur goreng dan hirisan tomato; gaul perlahan supaya telur tidak pecah.", "Masak 2 minit dan sedia dihidang."]],
-  ["Telur", "Telur dadar bawang", "Sumber vitamin D semula jadi & prebiotik bawang merah untuk usus sihat.",
-    ["6–8 biji telur ayam", "2 biji bawang besar & 4 biji bawang merah (hiris nipis)", "2 biji cili merah (hiris halus) & daun bawang", "1 sudu kecil serbuk lada sulah & garam secukup rasa", "Minyak masak untuk menggoreng"],
-    ["Pecahkan telur ke dalam mangkuk besar, masukkan garam dan lada sulah; pukul hingga berbuih.", "Masukkan semua hirisan bawang, cili dan daun bawang; kacau sebati.", "Panaskan minyak dalam kuali dan tuang adunan telur.", "Goreng dengan api sederhana hingga kedua-dua belah garing keemasan."]],
-  ["Telur", "Kari telur", "Protein berkualiti tinggi dengan rempah kari yang bantu melancarkan metabolisme.",
-    ["6–8 biji telur ayam (rebus & kupas kulit)", "3 sudu besar serbuk kari ikan/ayam (bancuh dengan air)", "2 biji kentang (belah 4) & 200ml santan", "1 biji bawang besar, 3 ulas bawang putih, 2 tangkai daun kari & rempah tumis", "Garam & 1.5 cawan air"],
-    ["Tumis bawang hiris, rempah tumis dan daun kari hingga wangi.", "Masukkan bancuhan serbuk kari dan tumis hingga pecah minyak.", "Masukkan kentang dan air; masak hingga kentang empuk.", "Masukkan telur rebus, santan dan garam; didihkan perlahan 5 minit."]],
-  ["Telur", "Telur goreng berlada", "Membekalkan asid amino perlu bersama vitamin A dan C daripada cili merah.",
-    ["6–8 biji telur ayam (goreng mata kerbau)", "6 biji cili merah besar & 3 biji cili padi (tumbuk kasar)", "5 biji bawang merah & 3 ulas bawang putih (tumbuk kasar)", "1 sudu besar air perahan limau kasturi", "Garam & sedikit gula"],
-    ["Goreng telur mata hingga bahagian tepinya rangup dan susun di atas pinggan.", "Tumis bahan tumbuk kasar hingga cili masak dan naik bau.", "Perasakan dengan garam, sedikit gula dan perahan limau kasturi.", "Curahkan sambal berlada di atas telur goreng."]],
-  ["Telur", "Telur lemak cili api", "Kunyit hidup sebagai antiradang bersama lemak baik daripada kuning telur.",
-    ["6–8 biji telur ayam", "8 biji cili padi & 1.5 inci kunyit hidup (tumbuk lumat)", "2 batang serai (titik) & 1 keping asam gelugur", "300ml santan segar & 1 helai daun kunyit", "Garam secukup rasa"],
-    ["Didihkan santan cair bersama bahan tumbuk, serai dan asam gelugur sambil dikacau.", "Perlahankan api, pecahkan telur satu per satu ke dalam kuah tanpa dikacau kuat.", "Setelah putih telur mengeras, tuang santan pekat, daun kunyit dan garam.", "Masak 3 minit hingga kuah mendidih lembut dan tutup api."]],
-  ["Telur", "Telur bungkus sayur", "Hidangan seimbang protein telur dan serat sayur untuk sistem penghadaman.",
-    ["6–8 biji telur ayam (dipukul dengan sedikit garam)", "1 mangkuk sayur campur (lobak merah, kacang panjang, kubis dadu)", "1 biji bawang besar & 3 ulas bawang putih (cincang)", "2 sudu besar sos tiram & 2 sudu besar sos cili", "Sedikit lada sulah & minyak masak"],
-    ["Tumis bawang putih dan bawang besar, masukkan sayur campur, sos tiram dan sos cili; masak 3 minit dan ketepikan.", "Dadar telur nipis dalam kuali lebar menggunakan api perlahan.", "Letakkan inti sayur di tengah telur dadar dan lipat keempat-empat penjurunya.", "Telangkupkan ke atas pinggan hidangan dan potong kemas."]],
-  ["Telur", "Telur masak asam pedas", "Rendah lemak tepu tetapi kaya mineral selenium untuk fungsi tiroid.",
-    ["6–8 biji telur ayam (rebus atau goreng mata)", "3 sudu besar cili kisar, 5 biji bawang merah, 3 ulas bawang putih & 1 inci kunyit (kisar)", "1 batang serai (titik) & seikat daun kesum", "1 mangkuk air asam jawa", "Garam secukup rasa"],
-    ["Tumis serai dan bahan kisar hingga pecah minyak.", "Tuang air asam jawa dan 1.5 cawan air; biarkan mendidih.", "Masukkan daun kesum dan garam secukupnya.", "Masukkan telur dan reneh perlahan selama 4 minit sebelum dihidang."]],
-  ["Telur", "Sambal goreng telur dan kentang", "Kalium daripada kentang & protein telur memberi tenaga berpanjangan.",
-    ["5–6 biji telur ayam (rebus belah 2 atau goreng mata)", "3 biji kentang (hiris nipis & goreng garing)", "3 sudu besar cili kisar, 1 biji bawang besar & 3 ulas bawang putih (kisar)", "1 sudu besar air asam jawa & 1 sudu besar kicap manis", "Garam & gula secukup rasa"],
-    ["Goreng hirisan kentang hingga garing keemasan dan ketepikan.", "Tumis bahan kisar dan cili kisar hingga pecah minyak.", "Masukkan air asam jawa, kicap manis, garam dan gula.", "Gaulkan kentang goreng dan telur ke dalam sambal secara lembut."]],
-  ["Telur", "Telur dadar gulung", "Lembut dan mudah dihadam untuk semua peringkat umur serta kaya vitamin B12.",
-    ["6–8 biji telur ayam", "1/2 batang lobak merah (cincang sangat halus)", "2 tangkai daun bawang (hiris halus)", "2 sudu besar air, garam & sedikit lada sulah", "Minyak masak (sapu nipis pada kuali)"],
-    ["Pukul telur bersama air, garam dan lada sulah hingga sebati, masukkan lobak merah dan daun bawang.", "Tuang satu lapisan nipis adunan ke dalam kuali leper berapi kecil.", "Apabila separuh masak, gulung telur ke tepi kuali dan tuang lapisan baharu bersambung dengannya.", "Ulang hingga habis, angkat dan potong bulat-bulat seperti sushi."]],
-  ["Telur", "Telur masak lodeh", "Dilengkapi sayur-sayuran dan tempe/tauhu untuk sumber serat dan kalsium.",
-    ["6 biji telur rebus (belah 2)", "Kubis, lobak merah, kacang panjang & 2 keping tauhu goreng (potong)", "300ml santan, 1 batang serai (titik) & 1 sudu kecil serbuk kunyit", "4 biji bawang merah, 2 ulas bawang putih & 1 sudu besar udang kering/bilis (kisar)", "Garam secukup rasa"],
-    ["Didihkan bahan kisar bersama serai, kunyit dan santan cair.", "Masukkan lobak merah dan kacang panjang; masak 4 minit.", "Masukkan kubis, tauhu, telur rebus, santan pekat dan garam.", "Kacau perlahan hingga mendidih sempurna dan tutup api."]],
-  ["Telur", "Telur bistik", "Kaya likopena tomato, protein telur & vitamin sayur campur dalam satu sajian.",
-    ["6–8 biji telur ayam (goreng dadar tebal)", "1 cawan sayur campur & 1 biji tomato (potong dadu)", "3 sudu besar sos tomato, 2 sudu besar sos cili & 1 sudu besar sos tiram", "1 biji bawang besar & 3 ulas bawang putih (cincang)", "1/2 cawan air, garam & gula"],
-    ["Goreng telur dadar hingga gebu dan letakkan di atas pinggan lebar.", "Tumis bawang putih dan bawang besar hingga wangi, masukkan sayur campur dan tomato.", "Tuang sos tomato, sos cili, sos tiram dan air; perasakan dan masak hingga kuah pekat.", "Curahkan kuah bistik panas ke atas telur dadar."]],
-  ["Telur", "Telur paprik", "Serai, daun limau purut dan sayur campur menyegarkan badan & tambah serat.",
-    ["6–8 biji telur ayam (goreng mata kerbau)", "2 sudu besar cili kisar, 2 sudu besar sos tiram & 2 sudu besar sos cili", "2 batang serai (hiris), 3 ulas bawang putih (ketuk) & 3 helai daun limau purut", "Kacang panjang, lobak merah & bawang besar hiris", "1/2 cawan air"],
-    ["Tumis bawang putih dan serai hingga naik bau, masukkan cili kisar.", "Tuang sos tiram, sos cili dan sedikit air.", "Masukkan sayur-sayuran dan daun limau purut; masak hingga sayur empuk rangup.", "Curahkan kuah paprik ke atas telur mata yang telah disusun."]],
-  ["Telur", "Sup telur bawang", "Sangat ringan di perut, tinggi hidrasi & sesuai untuk memulihkan tenaga.",
-    ["5–6 biji telur ayam (pukul ringan)", "2 biji bawang besar (hiris) & 4 ulas bawang putih (ketuk)", "1 biji kentang & 1 batang lobak merah (hiris nipis)", "1 liter air, 1 sudu kecil lada sulah & garam", "Daun sup & bawang goreng"],
-    ["Tumis bawang putih dan bawang besar dengan sedikit minyak hingga wangi.", "Tuang 1 liter air, masukkan kentang dan lobak merah; didihkan hingga empuk.", "Perlahankan api, tuang telur yang dipukul secara perlahan sambil dikacau lembut.", "Perasakan dengan garam, lada sulah, daun sup dan bawang goreng."]],
-  ["Telur", "Telur masak hitam", "Membekalkan riboflavin (Vitamin B2) yang menukar makanan kepada tenaga.",
-    ["6–8 biji telur rebus (goreng seketika)", "4 sudu besar kicap pekat manis & 1 sudu besar sos tiram", "2 sudu besar cili kisar, 4 biji bawang merah, 3 ulas bawang putih & 1 inci halia (kisar)", "1 batang serai (titik) & 1 sudu kecil serbuk jintan manis", "1/2 cawan air & garam"],
-    ["Tumis serai dan bahan kisar hingga pecah minyak.", "Masukkan kicap pekat, sos tiram, serbuk jintan dan air.", "Masukkan telur dan masak perlahan hingga kuah hitam pekat menyaluti telur.", "Perasakan jika perlu dan hidangkan panas."]],
-  ["Telur", "Telur goreng kunyit", "Gabungan kurkumin kunyit dan protein telur untuk sokong sistem imun harian.",
-    ["6–8 biji telur rebus (belah 2) atau telur dadar potong dadu", "1 sudu besar serbuk kunyit & 1/2 sudu kecil garam", "1 biji bawang besar (hiris bulat) & 3 ulas bawang putih (hiris)", "5 batang kacang panjang & 2 biji cili merah (hiris)", "3 sudu besar minyak masak"],
-    ["Gaul telur bersama serbuk kunyit dan garam secara lembut.", "Panaskan minyak, tumis bawang putih dan goreng telur seketika hingga wangi kunyit.", "Masukkan bawang besar, kacang panjang dan cili merah; kacau pantas 2 minit.", "Angkat dan sedia dihidang."]],
-  ["Telur", "Nasi goreng telur", "Sumber tenaga segera karbohidrat dan protein lengkap untuk keluarga aktif.",
-    ["4 mangkuk nasi putih sejuk", "4–5 biji telur ayam", "4 ulas bawang putih & 5 biji bawang merah (tumbuk)", "2 sudu besar sos tiram, 1 sudu kecil kicap cair & lada sulah", "Kangkung atau sawi hiris & garam"],
-    ["Tumis bawang tumbuk hingga wangi, tolak ke tepi kuali dan pecahkan telur; hancurkan telur.", "Masukkan sayur hijau dan kacau hingga layu.", "Masukkan nasi putih, sos tiram, kicap dan garam; goreng atas api besar hingga berasap.", "Tabur lada sulah dan hidang panas."]],
-  ["Telur", "Telur rendang", "Kaya antioksidan daripada herba tradisional seperti serai dan lengkuas.",
-    ["6–8 biji telur rebus (kelar sedikit)", "250ml santan pekat & 2 sudu besar kerisik", "2 sudu besar cili kisar, 5 biji bawang merah, 3 ulas bawang putih & 1 inci lengkuas (kisar)", "2 batang serai (titik), 1 helai daun kunyit (hiris) & 2 helai daun limau purut", "1 keping asam gelugur, garam & gula melaka"],
-    ["Tumis bahan kisar dan serai hingga pecah minyak.", "Tuang santan, kerisik, asam gelugur, garam dan gula melaka; masak hingga kuah pekat.", "Masukkan telur rebus dan kacau perlahan supaya telur bersalut kuah rendang.", "Taburkan daun kunyit dan daun limau purut sebelum tutup api."]],
-  ["Telur", "Telur masak taucu", "Protein telur bersama kacang soya fermentasi yang baik untuk kesihatan jantung.",
-    ["6–8 biji telur ayam (goreng mata kerbau)", "2.5 sudu besar taucu", "1 biji bawang besar, 3 ulas bawang putih & 1 inci halia (hiris)", "2 biji cili merah, 2 biji cili hijau & 1 sudu besar air asam jawa", "1 cawan air & sedikit gula"],
-    ["Tumis bawang besar, bawang putih dan halia hingga layu.", "Masukkan taucu dan kacau sebati, kemudian tuang air dan air asam jawa.", "Masukkan hirisan cili dan sedikit gula; biarkan mendidih 2 minit.", "Curahkan kuah taucu ke atas telur mata kerbau."]],
-  ["Telur", "Telur dadar cili padi", "Vitamin E dalam telur bantu kesihatan kulit manakala cili rangsang metabolisme.",
-    ["6–8 biji telur ayam", "5–7 biji cili padi (hiris nipis)", "2 biji bawang besar & 3 ulas bawang putih (hiris halus)", "1 sudu kecil sos ikan/kicap cair & garam", "Minyak masak"],
-    ["Pukul telur bersama garam dan sos ikan hingga kembang.", "Masukkan cili padi, bawang besar dan bawang putih hiris.", "Goreng dalam minyak panas hingga garing di tepi dan gebu di tengah.", "Potong dan hidangkan bersama nasi panas."]],
-  ["Telur", "Telur masak lada hitam", "Lada hitam dan bawang membantu melancarkan peredaran darah dalam badan.",
-    ["6–8 biji telur ayam (goreng mata kerbau)", "1.5 sudu besar serbuk lada hitam kasar", "3 sudu besar sos tiram & 2 sudu besar kicap manis", "1 biji bawang besar (hiris bulat), 3 ulas bawang putih & 1 inci halia (hiris)", "1/2 cawan air"],
-    ["Tumis bawang putih dan halia hingga naik bau.", "Tuang sos tiram, kicap manis, lada hitam dan 1/2 cawan air; didihkan hingga pekat.", "Masukkan hirisan bawang besar dan masak 1 minit.", "Curahkan sos lada hitam ke atas telur goreng."]],
-  ["Telur", "Telur asam manis", "Kaya vitamin C daripada capsicum/nenas yang membantu pertahanan tubuh.",
-    ["6–8 biji telur ayam (goreng mata atau dadar tebal)", "3 sudu besar sos tomato, 2 sudu besar sos cili & 1 sudu besar cuka/air limau", "1 biji bawang besar, 1/2 biji capsicum & 1 biji tomato (potong dadu)", "3 ulas bawang putih (cincang) & 1/2 cawan air", "Garam & gula secukup rasa"],
-    ["Tumis bawang putih hingga keperangan, masukkan sos tomato, sos cili dan air.", "Masukkan bawang besar, capsicum, tomato dan air limau; perasakan dengan garam dan gula.", "Masak hingga kuah berkilat dan sedikit pekat.", "Curahkan ke atas telur goreng semasa menghidang."]],
-  ["Telur", "Kerabu telur goreng", "Ulaman segar dan perahan limau membekalkan antioksidan tinggi & kurang minyak.",
-    ["6 biji telur ayam (goreng dadar & hiris memanjang)", "1 kuntum bunga kantan & 2 batang serai (hiris sangat halus)", "5 biji bawang merah & 5 biji cili padi (hiris nipis)", "2 sudu besar sos ikan/garam, 1 sudu kecil gula & 3 biji limau kasturi", "Daun ketumbar & kacang tanah tumbuk (pilihan)"],
-    ["Satukan bahan hirisan (bunga kantan, serai, bawang merah, cili padi) dalam mangkuk besar.", "Perahkan jus limau kasturi, masukkan sos ikan/garam dan gula; gaul sebati.", "Masukkan hirisan telur dadar dan daun ketumbar, gaul mesra.", "Hidangkan segera supaya ulaman kekal segar rangup."]],
-  ["Telur", "Telur masak sup tomato", "Tinggi likopena dan vitamin C yang menyokong kesihatan jantung serta kulit.",
-    ["5–6 biji telur ayam (pukul ringan)", "3 biji tomato masak ranum (potong baji)", "3 ulas bawang putih (ketuk) & 1 biji bawang besar (hiris)", "800ml air, 2 sudu besar sos tomato, garam & lada sulah", "Daun bawang hiris"],
-    ["Tumis bawang putih dan bawang besar hingga layu, masukkan tomato dan lenyek sedikit hingga keluar jus.", "Tuang air dan sos tomato; biarkan mendidih selama 5 minit.", "Perlahankan api, tuang telur secara perlahan sambil dikacau lembut.", "Perasakan dengan garam, lada sulah dan tabur daun bawang."]],
-  ["Telur", "Telur scramble bawang", "Tekstur gebu dengan lemak sihat yang menyokong fungsi otak anak-anak.",
-    ["6–8 biji telur ayam", "2 biji bawang besar (hiris nipis) & 2 ulas bawang putih (cincang)", "3 sudu besar susu segar atau air", "1 sudu besar mentega/minyak masak, garam & lada hitam", "Daun kucai atau daun bawang hiris"],
-    ["Pukul telur bersama susu segar, garam dan lada hitam.", "Tumis bawang besar dan bawang putih dengan mentega hingga layu manis.", "Tuang adunan telur dan kacau perlahan menggunakan spatula dari tepi ke tengah.", "Tutup api ketika telur masih lembap berkrim dan tabur daun bawang."]],
-  ["Telur", "Gulai telur rebus", "Telur rebus mengekalkan 100% nutrisi tanpa tambahan minyak gorengan.",
-    ["6–8 biji telur ayam (rebus & kupas kulit)", "3 sudu besar serbuk kari/gulai & 250ml santan", "2 biji kentang (belah 4) & 1 keping asam gelugur", "5 biji bawang merah, 3 ulas bawang putih & 1 inci halia (kisar)", "Daun kari & garam"],
-    ["Tumis bahan kisar dan daun kari hingga naik bau, masukkan serbuk gulai dan pecah minyak.", "Masukkan kentang dan 1.5 cawan air; masak hingga kentang lembut.", "Masukkan telur rebus, santan, asam gelugur dan garam.", "Didihkan perlahan selama 5 minit sebelum dihidang."]],
-  ["Telur", "Telur mata sambal kicap", "Sajian pantas berprotein tinggi dengan bawang putih sebagai antibakteria alami.",
-    ["6–8 biji telur ayam (goreng mata kerbau)", "6 biji cili padi & 3 ulas bawang putih (tumbuk lumat)", "6 sudu besar kicap lemak manis", "2 biji limau kasturi (ambil jus) & 1 biji bawang besar (hiris)", "Minyak masak"],
-    ["Goreng telur mata kerbau hingga masak sempurna dan susun dalam pinggan.", "Campurkan cili padi dan bawang putih tumbuk dengan kicap manis, hirisan bawang besar dan perahan limau kasturi.", "Kacau sebati sehingga rasa pedas, masam dan manis seimbang.", "Curahkan sambal kicap terus ke atas telur mata."]],
-  ["Telur", "Telur dadar sardin", "Gabungan berganda protein telur & kalsium serta Omega-3 daripada ikan sardin.",
-    ["6 biji telur ayam", "1 tin kecil ikan sardin dalam sos tomato (buang tulang tengah & hancurkan isi)", "1 biji bawang besar & 3 biji cili padi (hiris halus)", "1 biji limau kasturi (perah jus) & sedikit garam", "Minyak masak"],
-    ["Hancurkan isi ikan sardin bersama sedikit sosnya dan perahan limau kasturi.", "Pukul telur dalam mangkuk, masukkan sardin hancur, bawang besar, cili padi dan secubit garam.", "Panaskan minyak dan goreng adunan telur dengan api sederhana hingga masak sepenuhnya.", "Terbalikkan dengan berhati-hati, goreng hingga keperangan dan hidang."]],
-  ["Telur", "Telur masak halia", "Halia segar membantu melegakan kembung perut & menghangatkan tubuh.",
-    ["6–8 biji telur ayam (goreng mata kerbau)", "2 inci halia muda (hiris batang mancis halus)", "3 ulas bawang putih (hiris) & 1 biji bawang besar (hiris)", "2 sudu besar sos tiram, 1 sudu kecil minyak bijan & 1/2 cawan air", "1 sudu kecil tepung jagung (bancuh air) & daun bawang"],
-    ["Tumis halia dan bawang putih hingga garing keemasan dan wangi.", "Masukkan bawang besar, sos tiram, minyak bijan dan 1/2 cawan air; didihkan.", "Tuang bancuhan tepung jagung untuk memekatkan kuah dan tabur daun bawang.", "Curahkan kuah halia panas ke atas telur mata kerbau."]]
+  ["Telur masak kicap", "Kaya kolina untuk memori otak & protein lengkap.", ["6 biji telur ayam (goreng mata kerbau)", "4 sudu besar kicap manis & 1 sudu besar sos tiram", "1 biji bawang besar (hiris bulat), 3 ulas bawang putih & 1 biji cili merah", "1/2 cawan air & sedikit lada sulah"], ["Goreng telur mata kerbau dan ketepikan.", "Tumis bawang putih hingga wangi, tuang kicap manis, sos tiram dan air.", "Masukkan bawang besar, cili merah dan telur; gaul perlahan 2 minit."]],
+  ["Sambal telur", "Vitamin D & antioksidan cili tingkatkan daya tahan.", ["6 biji telur ayam (rebus, kupas & goreng sebentar)", "4 sudu besar cili kisar, 1 biji bawang besar & 3 ulas bawang putih (kisar)", "1 sudu besar air asam jawa, garam & gula"], ["Tumis bahan kisar dan cili kisar hingga pecah minyak.", "Masukkan air asam jawa, garam dan gula.", "Gaulkan telur ke dalam sambal dan masak 3 minit."]],
+  ["Telur dadar bawang & cili", "Mudah dicerna & memberi rasa kenyang berpanjangan.", ["6 biji telur ayam", "1 biji bawang besar (hiris halus) & 2 biji cili merah (hiris)", "Daun sup/bawang hiris, garam & sedikit lada sulah"], ["Pukul telur bersama semua bahan hiris, garam dan lada sulah hingga berbuih.", "Panaskan minyak dan goreng hingga kedua-dua belah garing keemasan."]],
+  ["Telur masak lemak cili api", "Kunyit hidup bantu sistem imun & pencernaan.", ["6 biji telur ayam (rebus & kupas kulit)", "8 biji cili padi & 1.5 inci kunyit hidup (tumbuk lumat)", "2 batang serai (titik), 250ml santan & 1 keping asam gelugur"], ["Masak bahan tumbuk, serai dan santan cair hingga mendidih perlahan.", "Masukkan telur rebus, santan pekat, asam gelugur dan garam; didihkan 4 minit."]],
+  ["Telur kurma", "Rempah lembut tanpa pedas, sesuai untuk semua usia.", ["6 biji telur ayam (rebus & kupas)", "2.5 sudu besar rempah kurma & 150ml santan", "1 biji bawang besar, 3 ulas bawang putih, halia & 1 biji kentang (belah 4)"], ["Tumis bawang hiris dan halia, masukkan bancuhan rempah kurma.", "Masukkan kentang dan air hingga empuk, kemudian masukkan telur rebus, santan dan garam."]],
+  ["Telur masak merah", "Likopena tomato & protein telur yang menyelerakan.", ["6 biji telur ayam (goreng mata kerbau atau rebus goreng)", "3 sudu besar cili kisar & 3 sudu besar sos tomato", "1 biji bawang besar, 3 ulas bawang putih & 1 batang serai"], ["Tumis serai, bawang dan cili kisar hingga pecah minyak.", "Masukkan sos tomato, sedikit air, garam dan gula; gaulkan telur selama 3 minit."]],
+  ["Telur goreng kicap halia", "Halia membantu buang angin & hangatkan badan.", ["6 biji telur ayam (goreng mata kerbau)", "1.5 inci halia (hiris halus), 3 ulas bawang putih & 1 biji bawang besar", "4 sudu besar kicap manis & 1/2 cawan air"], ["Tumis halia dan bawang putih hingga keemasan.", "Tuang kicap manis dan air; masukkan bawang besar dan telur mata kerbau."]],
+  ["Telur dadar sayur campur", "Tambahan serat & vitamin daripada lobak serta daun sup.", ["6 biji telur ayam", "1/2 batang lobak merah (parut halus) & 3 batang kacang panjang (hiris nipis)", "1 biji bawang besar, daun sup & garam"], ["Campurkan semua bahan ke dalam telur yang telah dipukul.", "Goreng atas api sederhana supaya masak sekata hingga ke dalam."]],
+  ["Telur masak taucu", "Probiotik taucu & protein telur untuk kesihatan usus.", ["6 biji telur ayam (goreng mata kerbau)", "2 sudu besar taucu, 1 biji bawang besar, 3 ulas bawang putih & halia hiris", "2 biji cili merah, 1 sudu besar air asam jawa & 1 cawan air"], ["Tumis bawang dan halia, masukkan taucu, air dan air asam jawa.", "Masukkan cili merah dan telur mata kerbau; renihkan 2 minit."]],
+  ["Sup telur & sayur sawi", "Sangat ringan, rendah kalori & menghidratkan badan.", ["4 biji telur ayam (pukul ringan)", "1 ikat sawi hijau (potong) & 1/2 batang lobak merah (hiris)", "3 ulas bawang putih (ketuk), 1 liter air, garam & lada sulah"], ["Tumis bawang putih, tuang air dan didihkan bersama lobak merah.", "Masukkan sawi dan garam, kemudian tuang telur perlahan sambil dikacau."]],
+  ["Telur masak kari", "Rempah kari merangsang metabolisme & selera makan.", ["6 biji telur ayam (rebus & kupas)", "2.5 sudu besar serbuk kari & 150ml santan", "1 biji bawang besar, 3 ulas bawang putih, daun kari & 1 biji tomato"], ["Tumis bawang, daun kari dan serbuk kari hingga pecah minyak.", "Tuang santan, sedikit air, tomato, telur rebus dan garam; didihkan 5 minit."]],
+  ["Telur berlada", "Vitamin C cili segar digabung protein lengkap telur.", ["6 biji telur ayam (rebus & goreng seketika hingga berkulit)", "6 biji cili merah, 4 biji cili padi, 5 biji bawang merah & 3 ulas bawang putih (tumbuk kasar)", "1 sudu besar air limau kasturi, garam & gula"], ["Tumis bahan tumbuk kasar hingga garing wangi.", "Perasakan dengan garam, gula dan jus limau; gaulkan bersama telur."]],
+  ["Telur bungkus ayam & sayur", "Protein berganda dengan sayur dadu yang berkhasiat.", ["6 biji telur ayam (untuk dadar bungkus)", "150g isi ayam cincang, lobak merah dadu, kacang pis & bawang besar dadu", "2 sudu besar sos tiram, 2 sudu besar sos cili & 1 sudu besar sos tomato"], ["Tumis inti ayam, sayur dan semua sos hingga masak pekat.", "Dadar telur nipis dalam kuali, letak inti di tengah, lipat dan telangkupkan di pinggan."]],
+  ["Telur bistik", "Sos tomato & sayur campur yang digemari kanak-kanak.", ["6 biji telur ayam (dadar tebal & potong)", "150g isi ayam dadu, lobak merah, bunga kubis & bawang besar", "3 sudu besar sos tomato, 2 sudu besar sos cili & 1 sudu besar sos tiram"], ["Tumis ayam dan sayur hingga lembut, masukkan semua sos dan sedikit air.", "Curahkan kuah bistik panas ke atas telur dadar."]],
+  ["Telur dadar geprek / sambal", "Ringkas, cepat & memberi tenaga segera.", ["6 biji telur ayam (dadar garing)", "6 biji cili merah, 5 biji cili padi, 4 biji bawang merah & 2 ulas bawang putih (tumbuk)", "1 biji limau kasturi, garam & minyak panas"], ["Siram 2 sudu minyak panas ke atas bahan tumbuk, perah limau dan gaul garam.", "Hidangkan sambal di atas telur dadar rangup."]],
+  ["Telur masak asam pedas", "Kuah masam pedas tanpa minyak berat yang menyegarkan.", ["6 biji telur ayam (pecah terus ke dalam kuah mendidih)", "3 sudu besar cili kisar, 5 biji bawang merah, bawang putih & kunyit (kisar)", "1 mangkuk air asam jawa, daun kesum & 5 batang bendi"], ["Tumis bahan kisar hingga pecah minyak, tuang air asam jawa dan didihkan.", "Pecahkan telur satu per satu ke dalam kuah perlahan, masukkan daun kesum dan bendi."]],
+  ["Telur goreng sos tiram", "Sangat pantas disediakan & kaya asid amino.", ["6 biji telur ayam (goreng mata kerbau)", "3 sudu besar sos tiram, 1 sudu besar kicap manis & 1/2 cawan air", "3 ulas bawang putih (cincang) & daun bawang"], ["Tumis bawang putih hingga keemasan, tuang sos tiram, kicap dan air.", "Curahkan kuah panas ke atas telur mata kerbau dan tabur daun bawang."]],
+  ["Telur dadar cendawan", "Cendawan membekalkan mineral selenium & vitamin B.", ["6 biji telur ayam", "1 pek cendawan tiram atau butang (carik/hiris halus)", "1 biji bawang besar (hiris), lada sulah & garam"], ["Tumis cendawan dan bawang besar 2 minit supaya air cendawan kering.", "Tuang telur yang dipukul bersama garam dan lada sulah; goreng hingga keemasan."]],
+  ["Telur masak sambal hijau", "Cili hijau segar kaya antioksidan tanpa pedas melampau.", ["6 biji telur ayam (rebus & goreng sebentar)", "8 biji cili hijau, 4 biji cili padi hijau, 5 biji bawang merah & bawang putih (tumbuk)", "1 helai daun limau purut, air limau nipis & garam"], ["Tumis bahan tumbuk hijau dan daun limau purut hingga wangi.", "Perasakan dengan garam dan jus limau, kemudian gaul telur rebus goreng."]],
+  ["Telur rebus masak lemak putih", "Lembut di perut & mudah dihadam untuk makan malam.", ["6 biji telur ayam (rebus & kupas)", "250ml santan segar, 4 biji bawang merah & 2 ulas bawang putih (hiris)", "1/2 batang lobak merah & sawi hijau"], ["Didihkan santan cair bersama bawang hiris dan lobak merah.", "Masukkan telur rebus, sawi, santan pekat dan garam; kacau perlahan hingga mendidih."]],
+  ["Telur mata masak cili api", "Pedas menyengat bersama bawang besar yang menyelerakan.", ["6 biji telur ayam (goreng mata kerbau)", "8 biji cili padi (hiris), 1 biji bawang besar (hiris bulat) & 3 ulas bawang putih", "2 sudu besar sos tiram & 1 sudu besar kicap manis"], ["Tumis bawang putih, bawang besar dan cili padi hingga layu.", "Masukkan sos tiram, kicap dan sedikit air; gaulkan telur mata."]],
+  ["Telur dadar bilis rangup", "Tambahan kalsium daripada ikan bilis goreng garing.", ["6 biji telur ayam", "1 genggam ikan bilis kopek (goreng garing terlebih dahulu)", "1 biji bawang besar (hiris) & 2 biji cili merah (hiris)"], ["Pukul telur bersama bawang, cili dan sedikit garam (kurangkan garam kerana bilis masin).", "Masukkan ikan bilis goreng dan dadar hingga garing."]],
+  ["Telur masak kicap lada hitam", "Lada hitam bantu hangatkan badan & lancarkan pencernaan.", ["6 biji telur ayam (goreng mata kerbau)", "4 sudu besar kicap manis & 1 sudu besar serbuk lada hitam", "1 biji bawang besar, 3 ulas bawang putih & 1 inci halia (hiris)"], ["Tumis bawang putih dan halia hingga wangi, tuang kicap, lada hitam dan 1/2 cawan air.", "Masukkan bawang besar dan telur; renihkan 2 minit."]],
+  ["Telur dadar daun kucai / bawang", "Daun kucai kaya folat dan vitamin K yang baik untuk darah.", ["6 biji telur ayam", "1 ikat kecil daun kucai atau daun bawang (potong 1 inci)", "1 biji cili merah (hiris) & garam"], ["Pukul telur dengan garam, masukkan daun kucai dan cili merah.", "Goreng di dalam kuali leper hingga masak kedua-dua belah."]],
+  ["Telur masak paprik", "Gabungan protein telur & sayur-sayuran segar.", ["6 biji telur ayam (goreng mata kerbau)", "2 sudu besar cili kisar, 2 sudu besar sos tiram & 2 sudu besar sos cili", "Lobak merah, kacang panjang, bawang besar & 3 helai daun limau purut"], ["Tumis cili kisar dan sos, masukkan sayur-sayuran dan daun limau purut.", "Masukkan telur mata kerbau dan gaul perlahan."]],
+  ["Telur scramble bawang & tomato", "Tekstur lembut berkrim yang sangat sesuai untuk kanak-kanak.", ["6 biji telur ayam (pukul bersama 2 sudu besar susu segar/air)", "1 biji tomato (buang biji & dadu) & 1 biji bawang besar (dadu)", "1 sudu besar mentega/minyak, garam & lada sulah"], ["Tumis bawang besar dan tomato dengan mentega hingga lembut.", "Tuang telur dan kacau perlahan atas api kecil sehingga masak lembut berkrim."]],
+  ["Telur goreng berlada hijau", "Aroma cili hijau segar yang ringan dan membangkitkan selera.", ["6 biji telur ayam (goreng mata kerbau)", "8 biji cili hijau & 5 biji bawang merah (tumbuk kasar)", "1 sudu besar air limau kasturi & garam"], ["Tumis cili hijau dan bawang tumbuk hingga wangi, perasakan garam dan limau.", "Curahkan di atas telur mata kerbau."]],
+  ["Telur masak opor / kurma putih", "Kuah berempah ringan tanpa cili yang lembut di perut.", ["6 biji telur ayam (rebus & kupas)", "2 sudu besar rempah kurma, 200ml santan & rempah 4 sekawan", "1 biji bawang besar, 3 ulas bawang putih & 1 inci halia"], ["Tumis rempah 4 sekawan, bawang dan halia; masukkan rempah kurma.", "Tuang santan, air, telur rebus dan garam; masak hingga kuah memekat."]],
+  ["Telur dadar kentang (frittata)", "Lebih mengenyangkan dengan hirisan kentang empuk.", ["6 biji telur ayam", "2 biji kentang (kupas, hiris nipis & goreng hingga empuk)", "1 biji bawang besar (hiris), daun sup, lada sulah & garam"], ["Gaulkan kentang goreng empuk, bawang, daun sup dan garam ke dalam telur.", "Masak dalam kuali bertutup dengan api kecil hingga masak sekata."]],
+  ["Telur masak sambal tumis", "Hidangan klasik kegemaran ramai yang kaya protein.", ["6 biji telur ayam (rebus & goreng seketika)", "4 sudu besar cili kisar, 1 biji bawang besar & 3 ulas bawang putih (kisar)", "1 sudu besar air asam jawa, garam & gula"], ["Tumis bahan kisar dan cili kisar hingga benar-benar pecah minyak.", "Perasakan air asam jawa, garam dan gula; masukkan telur dan gaul rata."]]
 ];
 
-const EX = [
-  ["Buah-buahan sebulan", 60],
-  ["Sarapan ringkas (roti, oat, telur)", 90],
-  ["Lauk tambahan (porsi lebih besar)", 70],
-  ["Kuih dan minum petang", 60],
-  ["Stok beku simpanan", 80]
-];
+// Harga anggaran pasaran barang dapur (SGD)
+const G = {
+  beras: ["Beras Jasmine 5kg", 8.20],
+  sayur: ["Sayur campur 1kg", 4.20],
+  telur: ["Telur, dulang 30 biji", 5.50],
+  bawang: ["Bawang besar 700g", 1.80],
+  merah: ["Bawang merah besar 700g", 2.00],
+  ayam: ["Ayam beku 1kg", 3.60],
+  ikan: ["Ikan kembung / selar 1kg", 6.20],
+  daging: ["Daging lembu beku 500g", 6.80],
+  pasta: ["Spaghetti / Makaroni 500g", 2.20],
+  roti: ["Roti burger / kentang 1 pek", 3.20],
+  rempah: ["Rempah, santan, minyak, kicap (peruntukan)", 8.50]
+};
 
-// Susun semula 30 lauk mengikut pilihan siri bulan (s) dan kocokan (shf)
-function getRotatedArrays(s, shf) {
-  const baseP = SERIES[s] ? SERIES[s].data : P1;
-  if (!shf) return { P: baseP, J: J };
-  const idx = Array.from({ length: 30 }, (_, i) => i);
-  let seed = (shf * 9301 + s * 49297 + 233280) % 233280;
-  for (let i = 29; i > 0; i--) {
-    seed = (seed * 9301 + 49297) % 233280;
-    const j = Math.floor((seed / 233280) * (i + 1));
-    [idx[i], idx[j]] = [idx[j], idx[i]];
+const DISH_IMG = {
+  a: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=75",
+  i: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=75",
+  d: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=75",
+  Telur: "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=600&q=75"
+};
+
+const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+    <rect width="600" height="300" fill="#184e35"/>
+    <circle cx="300" cy="135" r="46" fill="#d9f25c" opacity="0.25"/>
+    <text x="300" y="145" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">Hidangan Dapur Saya</text>
+    <text x="300" y="175" font-family="sans-serif" font-size="14" fill="#d9f25c" text-anchor="middle">Sajian Harian Keluarga</text>
+  </svg>`
+);
+
+const $ = id => document.getElementById(id);
+const rm = n => "$" + n.toFixed(2);
+const r10 = n => Math.floor(n / 10) * 10;
+
+let max = 300, p = 4, w = 0, sw = 0, selSeries = [0], shf = 0, cat = "all", q = "", freq = "1w";
+let done = {}, cooked = {}, swaps = {}, customItems = {};
+
+try {
+  done = JSON.parse(localStorage.getItem("ds_sg_v6") || "{}");
+  cooked = JSON.parse(localStorage.getItem("ds_sg_cooked_v1") || "{}");
+  swaps = JSON.parse(localStorage.getItem("ds_sg_swaps_v1") || "{}");
+  customItems = JSON.parse(localStorage.getItem("ds_sg_custom_v1") || "{}");
+} catch (e) {}
+
+try {
+  const params = new URLSearchParams(window.location.search);
+  const qb = Number(params.get("b"));
+  const qp = Number(params.get("p"));
+  const qw = Number(params.get("w"));
+  const qs = params.get("s");
+  const qshf = Number(params.get("shf"));
+  const qfq = params.get("fq");
+  if (budgets.includes(qb)) max = qb;
+  if (paxList.includes(qp)) p = qp;
+  if ([0, 1, 2, 3].includes(qw)) w = qw;
+  if (qs) {
+    const parsedS = qs.split(",").map(Number).filter(n => [0, 1, 2, 3, 4].includes(n));
+    if (parsedS.length >= 1 && parsedS.length <= 4) selSeries = [...new Set(parsedS)];
   }
-  return {
-    P: idx.map(i => baseP[i]),
-    J: idx.map(i => J[i])
-  };
+  if (!Number.isNaN(qshf) && qshf >= 0) shf = qshf;
+  if (["1w", "2w", "1m"].includes(qfq)) freq = qfq;
+} catch (e) {}
+
+let toastTimer;
+function showToast(msg) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
-function plan(p, up, ex, P_arr, J_arr) {
-  const f = p / 5, c = { Telur: 0, a: 0, i: 0, d: 0 };
-  const days = J_arr.map((j, n) => {
-    const u = up.has(n);
-    c[u ? P_arr[n][0] : j[0]]++;
-    return u ? P_arr[n] : j;
+function getShareUrl() {
+  const url = new URL(window.location.href.split("?")[0]);
+  url.searchParams.set("b", max);
+  url.searchParams.set("p", p);
+  url.searchParams.set("w", w);
+  url.searchParams.set("s", selSeries.join(","));
+  if (shf > 0) url.searchParams.set("shf", shf);
+  if (freq !== "1w") url.searchParams.set("fq", freq);
+  return url.toString();
+}
+
+function getSeriesLabel() {
+  if (selSeries.length === 1) return SERIES[selSeries[0]].name;
+  return "Campuran Siri " + selSeries.map(id => id + 1).join(" + ");
+}
+
+function getActiveMenus() {
+  const weeks = [[0, 7], [7, 14], [14, 21], [21, 30]];
+  const baseP = Array.from({ length: 30 }, (_, dayIdx) => {
+    const wi = weeks.findIndex(([a, b]) => dayIdx >= a && dayIdx < b);
+    const sId = selSeries[wi % selSeries.length];
+    return SERIES[sId].data[dayIdx];
   });
-  const rows = [];
-  const END = [7, 14, 21, 30];
-
-  // Pek dibeli bila diperlukan; lebihan dibawa ke minggu depan
-  const add = (name, use, price, est, lump) => {
-    let cum = 0, had = 0, d = 0;
-    const wk = END.map(e => {
-      const s = d;
-      for (; d < e; d++) cum += use(days[d][0]);
-      if (lump) return [1, price * (e - s) / 30];
-      const need = Math.ceil(cum - 1e-9), q = need - had;
-      had = need;
-      return [q, q * price];
-    });
-    const qty = lump ? 1 : had;
-    if (qty > 0) rows.push([name, qty, lump ? price : qty * price, est, wk]);
-  };
-
-  add("Beras Jasmine 5kg", () => 0.075 * f, 9.2);
-  add("Sayur campur 1kg", () => 0.25 * f, 3.5, 1);
-  add("Telur, dulang 30 biji", t => t === "Telur" ? f / 3 : 0, 6.45);
-  add("Bawang besar Chef 700g", () => 0.2 * f / 0.7, 1.7);
-  add("Bawang merah besar Chef 700g", () => 0.08 * f / 0.7, 2.2);
-  add("Ayam beku 1kg", t => t === "a" ? f : 0, 6);
-  add("Ikan kembung / selar 1kg", t => t === "i" ? 0.8 * f : 0, 9, 1);
-  add("Daging lembu beku 500g", t => t === "d" ? 1.2 * f : 0, 8.5, 1);
-  add("Rempah, santan, minyak, kicap (peruntukan)", () => 1 / 30, 12 * f, 1, 1);
-  ex.forEach(([n, v]) => add(n, () => 1 / 30, v * f, 1, 1));
-
-  return { days, rows, total: rows.reduce((s, r) => s + r[2], 0) };
+  let P_out, J_out;
+  if (shf === 0) {
+    P_out = [...baseP];
+    J_out = [...J];
+  } else {
+    const idx = Array.from({ length: 30 }, (_, i) => i);
+    let seed = (selSeries.reduce((a, b) => a + b + 1, 0)) * 101 + shf * 37;
+    for (let i = idx.length - 1; i > 0; i--) {
+      seed = (seed * 9301 + 49297) % 233280;
+      const j = Math.floor((seed / 233280) * (i + 1));
+      [idx[i], idx[j]] = [idx[j], idx[i]];
+    }
+    P_out = idx.map(i => baseP[i]);
+    J_out = idx.map(i => J[i]);
+  }
+  const allP = [...P1, ...P2, ...P3, ...P4, ...P5];
+  Object.entries(swaps || {}).forEach(([dayStr, step]) => {
+    const dIdx = Number(dayStr);
+    if (dIdx >= 0 && dIdx < 30 && step > 0) {
+      const targetP = allP[(selSeries[0] * 30 + dIdx + step * 7) % allP.length];
+      P_out[dIdx] = targetP;
+      J_out[dIdx] = J[(dIdx + step * 3) % J.length];
+    }
+  });
+  return { P_act: P_out, J_act: J_out };
 }
 
-function build(max, p, s = 0, shf = 0) {
-  const { P: P_arr, J: J_arr } = getRotatedArrays(s, shf);
-  const up = new Set(), ex = [];
-  for (let k = 0; k < 30; k++) {
-    const n = (k * 7) % 30;
-    up.add(n);
-    if (plan(p, up, ex, P_arr, J_arr).total > max) up.delete(n);
-  }
-  if (up.size === 30) {
-    EX.forEach(e => {
-      if (plan(p, up, [...ex, e], P_arr, J_arr).total <= max) ex.push(e);
+function scaleIngredients(ingList, paxCount) {
+  const mult = paxCount / 4;
+  if (Math.abs(mult - 1) < 0.01) return ingList;
+  const fmtNum = n => (Math.round(n * 2) / 2).toString().replace(/\.0$/, "");
+  return ingList.map(line => {
+    return line.replace(/(\d+(?:\.\d+)?)\s*(g|ml|biji|ketul|ekor|keping|batang|ulas|sudu besar|cawan|bungkus|tin)\b/gi, (match, numStr, unit) => {
+      const val = parseFloat(numStr) * mult;
+      if (unit.toLowerCase() === "g" || unit.toLowerCase() === "ml") {
+        return `${Math.round(val / 25) * 25}${unit}`;
+      }
+      return `${fmtNum(val)} ${unit}`;
     });
-  }
-  return { ...plan(p, up, ex, P_arr, J_arr), up: up.size };
+  });
 }
 
-if (typeof document !== "undefined") {
-  const DAYS = ["hari 1–7", "hari 8–14", "hari 15–21", "hari 22–30"];
-  let max = 300, p = 5, w = 0, s = 0, shf = 0, done = {};
+function openRecipe(dayNum, catLabel, dishName, benefit, ing, steps) {
+  $("modalMeta").textContent = `Hari ${dayNum} • Kategori ${catLabel} • Sukatan ${p} orang`;
+  $("modalTitle").textContent = dishName;
+  $("modalIngTitle").textContent = `Bahan-bahan memasak (${p} orang)`;
+  $("modalIng").innerHTML = scaleIngredients(ing, p).map(x => `<li>${x}</li>`).join("");
+  $("modalSteps").innerHTML = steps.map(x => `<li>${x}</li>`).join("");
+  $("recipeModal").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
 
-  try {
-    const d = JSON.parse(localStorage.getItem("dapur"));
-    if (d) {
-      max = d.max;
-      p = d.p;
-      w = d.w;
-      s = d.s || 0;
-      shf = d.shf || 0;
-      done = d.done || {};
-    }
-  } catch (e) {}
+function closeRecipe() {
+  $("recipeModal").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
 
-  // Baca tetapan dari URL jika dikongsi oleh pasangan/keluarga (?b=300&p=4&w=0&s=1&shf=0)
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const qb = Number(params.get("b"));
-    const qp = Number(params.get("p"));
-    const qw = Number(params.get("w"));
-    const qs = Number(params.get("s"));
-    const qshf = Number(params.get("shf"));
-    if (budgets.includes(qb)) max = qb;
-    if (paxList.includes(qp)) p = qp;
-    if ([0, 1, 2, 3].includes(qw)) w = qw;
-    if ([0, 1, 2, 3].includes(qs)) s = qs;
-    if (!Number.isNaN(qshf) && qshf >= 0) shf = qshf;
-  } catch (e) {}
-
-  const syncUrl = () => {
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("b", max);
-      url.searchParams.set("p", p);
-      url.searchParams.set("w", w);
-      url.searchParams.set("s", s);
-      if (shf > 0) url.searchParams.set("shf", shf);
-      else url.searchParams.delete("shf");
-      window.history.replaceState({}, "", url.toString());
-    } catch (e) {}
-  };
-
-  const getShareUrl = () => {
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("b", max);
-      url.searchParams.set("p", p);
-      url.searchParams.set("w", w);
-      url.searchParams.set("s", s);
-      if (shf > 0) url.searchParams.set("shf", shf);
-      else url.searchParams.delete("shf");
-      return url.toString();
-    } catch (e) {
-      return window.location.href;
-    }
-  };
-
-  const showToast = msg => {
-    const t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2800);
-  };
-
-  const copyTextSafe = text => {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      showToast("✅ Berjaya disalin! Sedia untuk ditampal & dihantar ke keluarga.");
-    } catch (e) {
-      showToast("Sila salin pautan dari bar pelayar anda.");
-    }
-    document.body.removeChild(ta);
-  };
-
-  const save = () => {
-    syncUrl();
-    try {
-      localStorage.setItem("dapur", JSON.stringify({ max, p, w, s, shf, done }));
-    } catch (e) {}
-  };
-
-  const $ = id => document.getElementById(id);
-
-  const photos = {
-    a: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
-    i: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80",
-    d: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
-    Telur: "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=600&q=80"
-  };
-
-  const label = { a: "Ayam", i: "Ikan", d: "Daging", Telur: "Telur" };
-
-  function chips(id, vals, fmt, cur, set) {
-    vals.forEach(v => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.textContent = fmt(v);
-      b.setAttribute("aria-pressed", v === cur);
-      b.dataset.v = v;
-      b.onclick = () => {
-        const g = id.endsWith("week") ? ["week", "shopweek"] : [id];
-        g.forEach(i => $(i).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === String(v))));
-        set(v);
-        draw();
-        save();
-      };
-      $(id).append(b);
-    });
+$("modalClose").onclick = closeRecipe;
+$("recipeModal").onclick = e => {
+  if (e.target === $("recipeModal")) closeRecipe();
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("recipeModal").getAttribute("aria-hidden") === "false") {
+    closeRecipe();
   }
+});
 
-  function draw() {
-    const r = build(max, p, s, shf), ok = r.total <= max;
-    const seriesName = SERIES[s] ? SERIES[s].name : SERIES[0].name;
-    $("total").textContent = "$" + r.total.toFixed(2);
-    $("note").textContent = ok
-      ? `Baki $${(max - r.total).toFixed(2)}. ${r.up} hari lauk ayam, ikan atau daging; ${30 - r.up} hari lauk telur (${seriesName} • ${p} orang).`
-      : `Bajet $${max} tak cukup untuk ${p} orang. Perlu tambah $${(r.total - max).toFixed(2)}, atau pilih bajet lebih tinggi.`;
+function chips(hostId, list, labelFn, currentVal, onSelect) {
+  const host = $(hostId);
+  host.querySelectorAll("button").forEach(b => b.remove());
+  list.forEach(v => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = labelFn(v);
+    b.setAttribute("aria-pressed", v === currentVal);
+    b.onclick = () => {
+      onSelect(v);
+      render();
+    };
+    host.appendChild(b);
+  });
+}
 
-    const from = w * 7, to = w === 3 ? 30 : from + 7;
-    $("days").innerHTML = r.days.slice(from, to).map(([t, n, khasiat], i) => {
-      const idx = from + i;
-      return `
-      <article class="day">
-        <div class="day-img">
-          <img src="${photos[t]}" alt="${n}" loading="lazy" onerror="this.src='https://placehold.co/500x260/0b5d3b/ffffff?text=${encodeURIComponent(label[t])}'">
-          <span class="day-badge">Hari ${idx + 1}</span>
-        </div>
-        <p>
-          <small>${label[t]}</small>
-          <b>${n}</b>
-          <span class="day-benefit"><strong>Khasiat:</strong> ${khasiat}</span>
-          <button type="button" class="btn-recipe" data-day="${idx}">📖 Bahan &amp; Cara Masak</button>
-        </p>
-      </article>
-    `;
-    }).join("");
-
-    const sums = [0, 1, 2, 3].map(k => r.rows.reduce((t, x) => t + x[4][k][1], 0));
-    let spent = 0;
-    $("plan4").innerHTML = sums.map((v, k) => {
-      spent += v;
-      const left = max / 4 * (k + 1) - spent;
-      return `<tr><td>Minggu ${k + 1} (${DAYS[k]})</td><td>$${(max / 4).toFixed(2)}</td><td>$${v.toFixed(2)}</td><td>${left < 0 ? "Kurang $" + (-left).toFixed(2) : "$" + left.toFixed(2)}</td></tr>`;
-    }).join("");
-
-    $("weektotal").textContent = `Senarai belanja minggu ${w + 1} (${DAYS[w]}): $${sums[w].toFixed(2)}`;
-    $("list").innerHTML = r.rows.filter(x => x[4][w][0] > 0).map(x => {
-      const [q, c] = x[4][w];
-      return `<li><label><input type="checkbox" data-k="${w}|${x[0]}" ${done[w + "|" + x[0]] ? "checked" : ""}> <span>${q > 1 ? q + " × " : ""}${x[0]}${x[3] ? " *" : ""}</span></label><b>$${c.toFixed(2)}</b></li>`;
-    }).join("");
-
-    $("wa").href = "https://wa.me/?text=" + encodeURIComponent(
-      `Menu 30 hari — ${seriesName} (${p} orang)\n` +
-      `${r.days.map((d, i) => `${i + 1}. ${d[1]} — ${d[2]}`).join("\n")}\n\n` +
-      `${[0, 1, 2, 3].map(k => `Belanja minggu ${k + 1} ($${sums[k].toFixed(2)}):\n${r.rows.filter(x => x[4][k][0] > 0).map(x => `- ${x[4][k][0]} x ${x[0]}`).join("\n")}`).join("\n\n")}\n` +
-      `Anggaran $${r.total.toFixed(2)}\n\nBuka laman web interaktif: ${getShareUrl()}`
-    );
-
-    const shareUrl = getShareUrl();
-    $("shareSummaryText").textContent = `Aktif: ${seriesName} • Bajet $${max} • ${p} orang • Minggu ${w + 1}. Kongsi pautan terus ke WhatsApp keluarga:`;
-    $("shareSiteWa").href = "https://wa.me/?text=" + encodeURIComponent(
-      `Assalamualaikum! Ini laman web Dapur Saya (${seriesName}) untuk pelan lauk 30 hari & senarai barang dapur kita (Bajet $${max}, ${p} orang):\n${shareUrl}`
-    );
-  }
-
-  $("copyLinkBtn").onclick = () => copyTextSafe(getShareUrl());
-  $("shareTopBtn").onclick = () => copyTextSafe(getShareUrl());
-  $("printPlanBtn").onclick = () => window.print();
-  $("shuffleBtn").onclick = () => {
-    shf = (shf + 1) % 999;
-    draw();
-    save();
-    showToast("🔀 Susunan 30 hari telah dikocok semula untuk variasi baharu!");
-  };
-  $("copyListBtn").onclick = () => {
-    const r = build(max, p, s, shf);
-    const sums = [0, 1, 2, 3].map(k => r.rows.reduce((t, x) => t + x[4][k][1], 0));
-    const items = r.rows.filter(x => x[4][w][0] > 0).map(x => `- ${x[4][w][0]} x ${x[0]} ($${x[4][w][1].toFixed(2)})`).join("\n");
-    copyTextSafe(`Senarai Belanja Minggu ${w + 1} (${DAYS[w]}) [${p} orang] — $${sums[w].toFixed(2)}:\n${items}`);
-  };
-  syncUrl();
-
+function render() {
   chips("budget", budgets, v => "$" + v, max, v => max = v);
   chips("pax", paxList, v => v + " orang", p, v => p = v);
-  chips("series", [0, 1, 2, 3], v => SERIES[v].name, s, v => { s = v; shf = 0; });
-  ["week", "shopweek"].forEach(id => chips(id, [0, 1, 2, 3], v => "Minggu " + (v + 1), w, v => w = v));
-  $("list").onchange = e => {
-    const k = e.target.dataset.k;
-    if (!k) return;
-    if (e.target.checked) done[k] = 1;
-    else delete done[k];
-    save();
-  };
 
-  // Modal interaksi untuk Bahan-bahan & Cara Memasak setiap hari (diskalakan 3–10 orang)
-  const scaleIngredient = (text, pax) => {
-    const ratio = pax / 5;
-    if (Math.abs(ratio - 1) < 0.01) return text;
-    return text.replace(/(\d+(?:\.\d+)?)\s*(g|kg|ml|biji|ketul|ekor|keping|ulas|batang|sudu besar|sudu kecil|cawan|liter|pek|tin)\b/gi, (m, num, unit) => {
-      const val = parseFloat(num) * ratio;
-      const formatted = Number.isInteger(val) ? val : (val >= 10 ? Math.round(val) : Number(val.toFixed(1)));
-      return `${formatted} ${unit}`;
-    });
-  };
-
-  const modal = $("recipeModal");
-  const openRecipe = idx => {
-    const r = build(max, p, s, shf);
-    const dish = r.days[idx];
-    if (!dish) return;
-    const [t, nama, khasiat, bahan, langkah] = dish;
-    const scaleNote = p !== 5 ? ` • Sukatan automatik ${(p / 5).toFixed(1)}× untuk ${p} orang` : "";
-    $("modalMeta").textContent = `Hari ${idx + 1} • Lauk ${label[t]} • Saiz Keluarga ${p} Orang`;
-    $("modalTitle").textContent = nama;
-    $("modalBenefit").innerHTML = `<strong>Khasiat:</strong> ${khasiat}`;
-    $("modalIngTitle").textContent = `Bahan-bahan memasak (${p} orang${scaleNote})`;
-    $("modalIng").innerHTML = bahan.map(b => `<li>${scaleIngredient(b, p)}</li>`).join("");
-    $("modalSteps").innerHTML = langkah.map(st => `<li>${st}</li>`).join("");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  };
-
-  const closeRecipe = () => {
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  };
-
-  $("days").onclick = e => {
-    const btn = e.target.closest(".btn-recipe");
-    if (btn) openRecipe(Number(btn.dataset.day));
-  };
-
-  $("modalClose").onclick = closeRecipe;
-  modal.onclick = e => {
-    if (e.target === modal) closeRecipe();
-  };
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && modal.getAttribute("aria-hidden") === "false") closeRecipe();
+  // Pemilih multi-siri (1 hingga 4 siri sekaligus daripada 5 siri)
+  const seriesHost = $("series");
+  seriesHost.querySelectorAll("button").forEach(b => b.remove());
+  [0, 1, 2, 3, 4].forEach(v => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    const orderIdx = selSeries.indexOf(v);
+    const isSelected = orderIdx !== -1;
+    b.textContent = isSelected && selSeries.length > 1
+      ? `✓ ${SERIES[v].short} (M${orderIdx + 1})`
+      : SERIES[v].name;
+    b.setAttribute("aria-pressed", isSelected);
+    b.onclick = () => {
+      if (isSelected) {
+        if (selSeries.length === 1) {
+          showToast("Minimum 1 siri menu mesti dipilih.");
+          return;
+        }
+        selSeries = selSeries.filter(id => id !== v);
+      } else {
+        if (selSeries.length >= 4) {
+          showToast("Maksimum 4 siri boleh dipilih sekaligus (1 siri seminggu).");
+          return;
+        }
+        selSeries = [...selSeries, v];
+      }
+      shf = 0;
+      swaps = {};
+      render();
+    };
+    seriesHost.appendChild(b);
   });
 
-  draw();
+  chips("catFilter", ["all", "a", "i", "d", "Telur"], v => ({ all: "Semua", a: "🍗 Ayam", i: "🐟 Ikan", d: "🥩 Daging", Telur: "🥚 Telur" }[v]), cat, v => cat = v);
+
+  const cookedCount = Object.values(cooked).filter(Boolean).length;
+  const mixSummary = selSeries.length > 1
+    ? ` (${selSeries.map((id, i) => `M${i + 1}: Siri ${id + 1}`).join(", ")})`
+    : "";
+  $("cookedStats").textContent = `${getSeriesLabel()}${mixSummary} • ${cookedCount}/30 hari siap masak.`;
+
+  const { P_act, J_act } = getActiveMenus();
+
+  const weeks = [[0, 7], [7, 14], [14, 21], [21, 30]];
+  const wLabel = i => `Minggu ${i + 1} (Hari ${weeks[i][0] + 1}–${weeks[i][1]})`;
+
+  // Pilih kekerapan belanja
+  const freqList = ["1w", "2w", "1m"];
+  const freqLabels = { "1w": "📅 Sekali Seminggu (1 Minggu)", "2w": "📆 2 Minggu Sekali (2 Minggu)", "1m": "🗓️ Sekali Sebulan (1 Bulan Penuh)" };
+  chips("shopfreq", freqList, v => freqLabels[v], freq, v => {
+    freq = v;
+    sw = 0;
+  });
+
+  let periodCount = 4;
+  let periodLabel = i => wLabel(i);
+  if (freq === "2w") {
+    periodCount = 2;
+    periodLabel = i => i === 0 ? "Minggu 1 & 2 (Hari 1–14)" : "Minggu 3 & 4 (Hari 15–30)";
+  } else if (freq === "1m") {
+    periodCount = 1;
+    periodLabel = () => "1 Bulan Penuh (Hari 1–30)";
+  }
+  if (sw >= periodCount) sw = 0;
+
+  chips("week", [0, 1, 2, 3], wLabel, w, v => w = v);
+  chips("shopweek", Array.from({ length: periodCount }, (_, i) => i), periodLabel, sw, v => sw = v);
+
+  const f = p / 4;
+  const fixed = G.beras[1] * 3 + G.sayur[1] * 8 + G.telur[1] * 2 + G.bawang[1] * 8 + G.merah[1] * 4 + G.rempah[1] * 4;
+  const protAvg = ((G.ayam[1] + G.ikan[1] + G.daging[1]) / 3) * f;
+  const pDays = Math.min(30, Math.max(0, Math.floor((max - fixed) / protAvg)));
+
+  const menu = Array.from({ length: 30 }, (_, i) =>
+    i < pDays
+      ? [P_act[i][0], P_act[i][1], P_act[i][2], P_act[i][3], P_act[i][4]]
+      : ["Telur", J_act[i][0], J_act[i][1], J_act[i][2], J_act[i][3]]
+  );
+
+  let berasLeft = 0, telurLeft = 0;
+  const shop = weeks.map(([a, b], wi) => {
+    const slice = menu.slice(a, b);
+    const d = slice.length;
+    const cnt = k => slice.filter(x => x[0] === k).length;
+
+    const berasNeed = d * f * 0.48;
+    const berasBuy = berasLeft >= berasNeed ? 0 : Math.ceil((berasNeed - berasLeft) / 5);
+    berasLeft = berasLeft + berasBuy * 5 - berasNeed;
+
+    const telurNeed = d * 1.4;
+    const telurBuy = telurLeft >= telurNeed ? 0 : Math.ceil((telurNeed - telurLeft) / 30);
+    telurLeft = telurLeft + telurBuy * 30 - telurNeed;
+
+    const weekSeriesId = selSeries[wi % selSeries.length];
+    const extras = weekSeriesId === 4
+      ? [["pasta", Math.max(1, Math.ceil(p / 4))], ["roti", Math.max(1, Math.ceil(p / 5))]]
+      : [];
+
+    const items = [
+      ["beras", berasBuy],
+      ["sayur", 2],
+      ["telur", telurBuy],
+      ["bawang", 2],
+      ["merah", 1],
+      ["ayam", Math.ceil(cnt("a") * 0.6 * f)],
+      ["ikan", Math.ceil(cnt("i") * 0.65 * f)],
+      ["daging", Math.ceil(cnt("d") * f)],
+      ...extras,
+      ["rempah", 1]
+    ].filter(([, q]) => q > 0).map(([k, q]) => ({
+      k,
+      name: G[k][0],
+      q,
+      cost: G[k][1] * q
+    }));
+
+    return {
+      items,
+      total: items.reduce((sum, x) => sum + x.cost, 0)
+    };
+  });
+
+  const grand = shop.reduce((sum, x) => sum + x.total, 0);
+  $("total").textContent = rm(grand);
+  $("note").textContent = `${getSeriesLabel()} • ${p} orang • ${pDays} hari ayam/ikan/daging${pDays < 30 ? " + " + (30 - pDays) + " hari lauk telur" : ""}. ${grand <= max ? "Dalam bajet " + rm(max) + " (baki " + rm(max - grand) + ")." : "Lebih " + rm(grand - max) + " daripada bajet " + rm(max) + "."}`;
+
+  // Papar kad menu
+  const [a, b] = weeks[w];
+  const catNames = { a: "Ayam", i: "Ikan", d: "Daging", Telur: "Telur" };
+  const daysHost = $("days");
+  daysHost.innerHTML = "";
+  const queryLower = q.trim().toLowerCase();
+  const isFiltered = cat !== "all" || queryLower.length > 0;
+  const visibleEntries = menu
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item, idx }) => {
+      if (!isFiltered && (idx < a || idx >= b)) return false;
+      if (cat !== "all" && item[0] !== cat) return false;
+      if (queryLower && !item[1].toLowerCase().includes(queryLower)) return false;
+      return true;
+    });
+
+  if (visibleEntries.length === 0) {
+    daysHost.innerHTML = `<div style="grid-column:1/-1; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; text-align:center; color:var(--mute);">Tiada menu yang sepadan dengan carian atau tapisan anda. Cuba tukar kata kunci atau tekan <strong>Semua</strong>.</div>`;
+  } else {
+    visibleEntries.forEach(({ item: [k, name, benefit, ing, steps], idx }) => {
+      const card = document.createElement("article");
+      const cookKey = `${selSeries.join("-")}-${idx}`;
+      const isCooked = !!cooked[cookKey];
+      card.className = "day" + (isCooked ? " cooked" : "");
+      const imgUrl = DISH_IMG[k] || FALLBACK_IMG;
+      card.innerHTML = `
+        <div class="day-img">
+          <img src="${imgUrl}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+          <span class="day-badge">Hari ${idx + 1}</span>
+          ${isCooked ? `<span class="day-cooked-tag">✓ Dah Masak</span>` : ""}
+        </div>
+        <p>
+          <small>${catNames[k]}</small>
+          <b>${name}</b>
+          <button type="button" class="btn-recipe">📖 Bahan &amp; Cara Masak</button>
+          <div class="card-mini-actions">
+            <button type="button" class="btn-mini btn-swap">🔄 Tukar Lauk</button>
+            <button type="button" class="btn-mini btn-cook ${isCooked ? "active-cooked" : ""}">${isCooked ? "✓ Siap" : "○ Tandai Masak"}</button>
+          </div>
+        </p>
+      `;
+      card.querySelector(".btn-recipe").onclick = () => openRecipe(idx + 1, catNames[k], name, benefit, ing, steps);
+      card.querySelector(".btn-swap").onclick = () => {
+        swaps[idx] = (swaps[idx] || 0) + 1;
+        try { localStorage.setItem("ds_sg_swaps_v1", JSON.stringify(swaps)); } catch (e) {}
+        showToast(`Lauk Hari ${idx + 1} ditukar!`);
+        render();
+      };
+      card.querySelector(".btn-cook").onclick = () => {
+        cooked[cookKey] = !isCooked;
+        try { localStorage.setItem("ds_sg_cooked_v1", JSON.stringify(cooked)); } catch (e) {}
+        render();
+      };
+      daysHost.appendChild(card);
+    });
+  }
+
+  // Jadual 4 trip mingguan
+  const alloc = [r10(max / 4), r10(max / 4), r10(max / 4), max - r10(max / 4) * 3];
+  let bal = 0;
+  $("plan4").innerHTML = shop.map((x, i) => {
+    bal += alloc[i] - x.total;
+    return `<tr>
+      <td><b>Minggu ${i + 1}</b></td>
+      <td>${rm(alloc[i])}</td>
+      <td>${rm(x.total)}</td>
+      <td style="color:${bal < 0 ? "var(--danger)" : "var(--brand)"};font-weight:700">${bal < 0 ? "Kurang " + rm(-bal) : "Baki " + rm(bal)}</td>
+    </tr>`;
+  }).join("");
+
+  // Gabung senarai belanja mengikut kekerapan (1 Minggu / 2 Minggu / 1 Bulan Penuh)
+  const targetWeekIndices = freq === "1w"
+    ? [sw]
+    : freq === "2w"
+      ? (sw === 0 ? [0, 1] : [2, 3])
+      : [0, 1, 2, 3];
+
+  const mergedMap = new Map();
+  targetWeekIndices.forEach(wi => {
+    shop[wi].items.forEach(item => {
+      if (mergedMap.has(item.k)) {
+        const existing = mergedMap.get(item.k);
+        existing.q += item.q;
+        existing.cost += item.cost;
+      } else {
+        mergedMap.set(item.k, { ...item });
+      }
+    });
+  });
+
+  const periodItems = Array.from(mergedMap.values());
+  const periodCost = periodItems.reduce((sum, x) => sum + x.cost, 0);
+  const periodTitle = periodLabel(sw);
+
+  const periodKey = `${freq}-${sw}`;
+  const currentCustoms = customItems[periodKey] || [];
+  const customTotal = currentCustoms.reduce((s, x) => s + (Number(x.price) || 0), 0);
+  const combinedTotal = periodCost + customTotal;
+
+  $("weektotal").textContent = `Belanja ${periodTitle}: ${rm(combinedTotal)}`;
+  const baseListHtml = periodItems.map(x => {
+    const key = `${periodKey}-${x.k}`;
+    return `<li>
+      <label>
+        <input type="checkbox" data-k="${key}" ${done[key] ? "checked" : ""}>
+        <span><b>${x.q} ×</b> ${x.name}</span>
+      </label>
+      <b>${rm(x.cost)}</b>
+    </li>`;
+  }).join("");
+
+  const customListHtml = currentCustoms.map((cItem, cIdx) => {
+    const cKey = `${periodKey}-cust-${cIdx}`;
+    const priceNum = Number(cItem.price) || 0;
+    return `<li>
+      <label>
+        <input type="checkbox" data-k="${cKey}" ${done[cKey] ? "checked" : ""}>
+        <span><b>1 ×</b> ${cItem.name} <small style="color:var(--mute)">(Tambahan)</small></span>
+      </label>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <b>${priceNum > 0 ? rm(priceNum) : "-"}</b>
+        <button type="button" class="btn-del-custom" data-cidx="${cIdx}" aria-label="Padam item">✕</button>
+      </div>
+    </li>`;
+  }).join("");
+
+  $("list").innerHTML = baseListHtml + customListHtml;
+  $("list").querySelectorAll(".btn-del-custom").forEach(btn => {
+    btn.onclick = () => {
+      const idxToRemove = Number(btn.dataset.cidx);
+      customItems[periodKey].splice(idxToRemove, 1);
+      try { localStorage.setItem("ds_sg_custom_v1", JSON.stringify(customItems)); } catch (e) {}
+      render();
+    };
+  });
+
+  // Teks WhatsApp mengikut tempoh dipilih (Hanya senarai nama lauk & senarai barang dibeli)
+  const dayStart = weeks[targetWeekIndices[0]][0];
+  const dayEnd = weeks[targetWeekIndices[targetWeekIndices.length - 1]][1];
+  const menuLines = menu
+    .slice(dayStart, dayEnd)
+    .map((x, i) => `${dayStart + i + 1}. ${x[1]}`)
+    .join("\n");
+
+  const groceryLines = [
+    ...periodItems.map(x => `- ${x.q} x ${x.name}`),
+    ...currentCustoms.map(c => `- 1 x ${c.name}`)
+  ].join("\n");
+
+  const waGroceryText = `${menuLines}\n\nBelanja ${periodTitle} (${rm(combinedTotal)}):\n${groceryLines}`;
+  $("wa").href = "https://wa.me/?text=" + encodeURIComponent(waGroceryText);
+
+  const shareUrl = getShareUrl();
+  const shareSiteMsg = `Jom tengok & pilih menu 30 hari keluarga kita (${getSeriesLabel()} • Bajet ${rm(max)} • ${p} orang):\n${shareUrl}`;
+  $("shareSiteWa").href = "https://wa.me/?text=" + encodeURIComponent(shareSiteMsg);
+  $("shareSummaryText").textContent = `Tetapan semasa: ${getSeriesLabel()} • Bajet ${rm(max)} • ${p} orang • ${periodTitle}`;
+  window._latestGroceryText = waGroceryText;
+
+  try {
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", shareUrl);
+    }
+  } catch (e) {}
 }
+
+$("shuffleBtn").onclick = () => {
+  shf += 1;
+  swaps = {};
+  showToast(`Susunan menu 30 hari telah dikocok (Variasi #${shf})!`);
+  render();
+};
+
+$("dishSearch").oninput = e => {
+  q = e.target.value;
+  render();
+};
+
+$("customItemForm").onsubmit = e => {
+  e.preventDefault();
+  const nameVal = $("customItemName").value.trim();
+  const priceVal = parseFloat($("customItemPrice").value) || 0;
+  if (!nameVal) return;
+  const periodKey = `${freq}-${sw}`;
+  if (!customItems[periodKey]) customItems[periodKey] = [];
+  customItems[periodKey].push({ name: nameVal, price: priceVal });
+  try { localStorage.setItem("ds_sg_custom_v1", JSON.stringify(customItems)); } catch (err) {}
+  $("customItemName").value = "";
+  $("customItemPrice").value = "";
+  showToast(`"${nameVal}" ditambah ke senarai!`);
+  render();
+};
+
+$("list").onchange = e => {
+  if (e.target.type === "checkbox") {
+    done[e.target.dataset.k] = e.target.checked;
+    try {
+      localStorage.setItem("ds_sg_v6", JSON.stringify(done));
+    } catch (err) {}
+  }
+};
+
+function copyTextSafe(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast(successMsg))
+      .catch(() => fallbackCopy(text, successMsg));
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast(successMsg);
+  } catch (e) {
+    showToast("Sila salin pautan dari bar pelayar anda.");
+  }
+  document.body.removeChild(ta);
+}
+
+$("copyLinkBtn").onclick = () => copyTextSafe(getShareUrl(), "Pautan laman web disalin! Sedia untuk ditampal di WhatsApp.");
+$("shareTopBtn").onclick = async () => {
+  const url = getShareUrl();
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Dapur Saya: Menu 30 Hari & Bajet Barang Dapur",
+        text: `Jom semak pelan menu 30 hari keluarga (${getSeriesLabel()} • Bajet ${rm(max)} • ${p} orang):`,
+        url
+      });
+      return;
+    } catch (e) {}
+  }
+  copyTextSafe(url, "Pautan laman web disalin! Boleh terus kongsi ke WhatsApp.");
+};
+
+$("copyListBtn").onclick = () => copyTextSafe(window._latestGroceryText || "", "Senarai belanja disalin ke papan keratan!");
+$("printPlanBtn").onclick = () => window.print();
+
+render();
+
+// PWA Offline Mode (Service Worker + Manifest dinamik)
+(function setupOfflinePWA() {
+  try {
+    const manifest = {
+      name: "Dapur Saya: Menu 30 Hari & Bajet Barang Dapur",
+      short_name: "Dapur Saya",
+      start_url: "./",
+      display: "standalone",
+      background_color: "#fbfdf8",
+      theme_color: "#0b5d3b",
+      icons: [{ src: "icon.jpg", sizes: "512x512", type: "image/jpeg" }]
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const mLink = document.createElement("link");
+    mLink.rel = "manifest";
+    mLink.href = URL.createObjectURL(mBlob);
+    document.head.appendChild(mLink);
+
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      const swCode = `
+        const CACHE = 'dapur-saya-v7';
+        self.addEventListener('install', e => {
+          self.skipWaiting();
+          e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html']).catch(() => {})));
+        });
+        self.addEventListener('activate', e => {
+          e.waitUntil(
+            caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+              .then(() => self.clients.claim())
+          );
+        });
+        self.addEventListener('fetch', e => {
+          if (e.request.method !== 'GET') return;
+          e.respondWith(
+            fetch(e.request).then(res => {
+              const copy = res.clone();
+              caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+              return res;
+            }).catch(() => caches.match(e.request))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    }
+  } catch (err) {}
+})();
 </script>
 </body>
 </html>
