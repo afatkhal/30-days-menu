@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dapur Saya: Menu 30 Hari &amp; Bajet Barang Dapur FairPrice ($100–$700)</title>
+<title>Dapur Saya: Menu 30 Hari &amp; Bajet Barang Dapur ($100–$1200)</title>
 <link rel="icon" type="image/jpeg" href="icon.jpg">
 <link rel="apple-touch-icon" href="icon.jpg">
 <meta name="theme-color" content="#b8860b">
-<meta name="description" content="Perancang menu makan malam halal Melayu 30 hari dan senarai semak barang dapur mingguan NTUC FairPrice di Singapura untuk 3 hingga 5 orang (bajet $100–$700 SGD).">
-<meta name="keywords" content="menu 30 hari halal singapore, dapur saya, bajet barang dapur fairprice, lauk melayu 30 hari, senarai belanja mingguan">
+<meta name="description" content="Perancang menu makan malam 30 hari (4 Siri: Melayu, Kampung, Cina, Thai, India &amp; Western) dan senarai belanja barang dapur untuk 3 hingga 10 orang.">
+<meta name="keywords" content="menu 30 hari, masakan cina, masakan thai, masakan india, western, dapur saya, bajet barang dapur">
 <meta name="geo.region" content="SG">
 <meta name="geo.placename" content="Singapore">
-<meta name="claude:search" content="A personal Malay-language 30-day halal dinner planner and weekly grocery checklist. Pick a monthly budget and family size, then tick items off while shopping.">
+<meta name="claude:search" content="A personal Malay-language 30-day dinner planner with 4 monthly menu rotations and weekly grocery checklist for 3 to 10 people. Pick a monthly budget, menu series, and family size, then tick items off while shopping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,39 +20,14 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "name": "Dapur Saya: Menu 30 Hari",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "Web Browser",
-      "inLanguage": "ms-SG",
-      "areaServed": { "@type": "Country", "name": "Singapore" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
-      "description": "Perancang lauk makan malam Melayu Halal 30 hari dan jadual belanja barang dapur 4 minggu NTUC FairPrice untuk 3 hingga 5 orang ($100–$700 SGD)."
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Bagaimanakah agihan belanja 4 minggu dalam Dapur Saya dikira?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Belanja dibahagikan kepada 4 trip mingguan (Hari 1–7, 8–14, 15–21, 22–30). Minggu pertama biasanya melebihi peruntukan purata kerana beras 5kg dan dulang telur 30 biji dibeli dalam pek besar untuk kegunaan minggu seterusnya."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Apa berlaku jika bajet bulanan saya rendah seperti $100 atau $200?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sistem secara automatik mengimbangkan bilangan hari lauk utama (ayam, ikan, daging) dan menggantikan baki hari dengan 30 variasi lauk telur Melayu yang berkhasiat supaya jumlah keseluruhan kekal dalam bajet anda."
-          }
-        }
-      ]
-    }
-  ]
+  "@type": "WebApplication",
+  "name": "Dapur Saya: Menu 30 Hari",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web Browser",
+  "inLanguage": "ms-SG",
+  "areaServed": { "@type": "Country", "name": "Singapore" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SGD" },
+  "description": "Perancang lauk makan malam 30 hari dengan 4 pilihan siri menu bulanan berbeza dan jadual belanja barang dapur 4 minggu untuk 3 hingga 10 orang ($100–$1200 SGD)."
 }
 </script>
 
@@ -303,7 +278,7 @@
   }
 
   @media print {
-    .topbar, .hero-wrap, .family-bar, .sticky-cta, #faq, .btn-recipe, #wa, .toast {
+    .topbar, .hero-wrap, .family-bar, .sticky-cta, .btn-recipe, #wa, .toast, .menu-controls {
       display: none !important;
     }
     body {
@@ -315,6 +290,7 @@
       grid-template-columns: repeat(2, 1fr) !important;
     }
   }
+
   /* Visual-First Immersive Hero Banner */
   .hero-wrap {
     padding: 24px max(20px, calc((100% - 1080px) / 2)) 12px;
@@ -459,6 +435,44 @@
     display: block;
     font-size: 0.98rem;
     color: rgba(255, 255, 255, 0.92);
+  }
+
+  /* Month Series & Shuffle Toolbar */
+  .menu-controls {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+
+  .menu-controls-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .btn-shuffle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid var(--brand);
+    background: var(--brand);
+    color: #ffffff;
+    border-radius: 99px;
+    padding: 9px 16px;
+    font: 700 0.88rem 'Figtree', system-ui, sans-serif;
+    cursor: pointer;
+    min-height: 40px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn-shuffle:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
   }
 
   /* 30-Day Visual Meal Cards Grid */
@@ -775,27 +789,6 @@
     color: var(--mute);
   }
 
-  /* FAQ Accordion */
-  details {
-    border-bottom: 1px solid var(--line);
-    padding: 16px 0;
-  }
-
-  summary {
-    font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  details p {
-    margin-top: 10px;
-    color: var(--mute);
-    font-size: 0.96rem;
-  }
-
   /* Sticky Floating Jump CTA */
   .sticky-cta {
     position: fixed;
@@ -823,17 +816,17 @@
     <strong>Dapur Saya</strong>
   </a>
   <div class="top-actions">
-    <span class="badge-halal">🇸🇬 Halal • FairPrice</span>
+    <span class="badge-halal">🇸🇬 Menu • Bajet</span>
     <button type="button" class="btn-share-top" id="shareTopBtn">🔗 Kongsi Famili</button>
   </div>
 </header>
 
 <div class="hero-wrap">
   <div class="hero">
-    <span class="hero-eyebrow">Pelan Lauk Makan Malam 30 Hari • 3–5 Orang</span>
+    <span class="hero-eyebrow">3–10 Orang • Melayu • Cina • Thai • India • Western</span>
     <h1>Rancang lauk 30 hari ikut bajet anda.</h1>
     <p>
-      Pilih bajet bulanan dari <strong>$100 hingga $700 SGD</strong> dan saiz keluarga. Dapatkan 30 menu masakan Melayu Halal serta senarai semak belanja mingguan NTUC FairPrice yang boleh ditanda terus di pasar raya.
+      Pilih bajet bulanan dari <strong>$100 hingga $1,200 SGD</strong>, saiz keluarga (<strong>3 hingga 10 orang</strong>), dan <strong>4 Siri Menu Bulan</strong> termasuk <strong>Cina, Thai, India &amp; Western</strong> yang ringkas dimasak di rumah!
     </p>
     <div class="hero-actions">
       <a href="#kira" class="btn">Kira Bajet &amp; Menu Sekarang ↓</a>
@@ -845,7 +838,7 @@
 <div class="family-bar" aria-label="Kongsi laman web dengan pasangan dan keluarga">
   <div class="family-bar-text">
     <strong>👨‍👩‍👧‍👦 Kongsi Laman Web Ini Dengan Isteri &amp; Keluarga</strong>
-    <span id="shareSummaryText">Pautan akan menyimpan pilihan bajet &amp; saiz keluarga anda secara automatik.</span>
+    <span id="shareSummaryText">Pautan akan menyimpan pilihan bajet, siri bulan &amp; saiz keluarga anda secara automatik.</span>
   </div>
   <div class="family-bar-btns">
     <button type="button" class="btn-secondary" id="copyLinkBtn">📋 Salin Pautan (Copy Link)</button>
@@ -858,15 +851,26 @@
   <section id="kira">
     <h2>1. Pilih bajet &amp; bilangan orang</h2>
     <div class="pick" id="budget"><b>Bajet sebulan (SGD)</b></div>
-    <div class="pick" id="pax"><b>Bilangan orang (1 hidangan utama / hari)</b></div>
+    <div class="pick" id="pax"><b>Bilangan orang (3 hingga 10 orang • 1 hidangan utama / hari)</b></div>
 
     <div class="sum" aria-live="polite">
-      Anggaran belanja sebulan (NTUC FairPrice)
+      Anggaran belanja sebulan (Barang Dapur)
       <strong id="total">$0.00</strong>
       <span id="note"></span>
     </div>
 
     <h2>2. Menu 30 hari anda</h2>
+    <div class="menu-controls">
+      <div class="menu-controls-top">
+        <div>
+          <strong style="font-size:1rem;">📅 Tukar Siri Menu Bulan (Supaya Tidak Jemu!)</strong>
+          <div style="font-size:0.86rem; color:var(--mute);">Setiap siri mempunyai 30 lauk berlainan dengan pengiraan barang dapur yang sama.</div>
+        </div>
+        <button type="button" class="btn-shuffle" id="shuffleBtn">🔀 Kocok Susunan Hari</button>
+      </div>
+      <div class="pick" id="series" style="margin-bottom:0;" aria-label="Pilih siri menu bulanan"></div>
+    </div>
+
     <div class="pick" id="week" aria-label="Pilih minggu menu"></div>
     <div class="days" id="days"></div>
   </section>
@@ -895,33 +899,17 @@
       <ul id="list"></ul>
     </div>
 
-    <p style="margin-top:12px; color:var(--mute)"><small>* Harga anggaran rujukan NTUC FairPrice Singapura, belum disahkan. Harga boleh berubah mengikut promosi semasa. Sentiasa semak logo Halal MUIS / diiktiraf pada setiap bungkusan.</small></p>
+    <p style="margin-top:12px; color:var(--mute)"><small>* Harga anggaran rujukan barang dapur, belum disahkan. Harga boleh berubah mengikut promosi semasa.</small></p>
     <p style="margin-top:22px; display:flex; flex-wrap:wrap; gap:10px;">
       <a class="btn" id="wa" target="_blank" rel="noopener">📲 Hantar menu &amp; senarai ke WhatsApp</a>
       <button type="button" class="btn-secondary" id="copyListBtn">📋 Salin Teks Senarai Belanja</button>
     </p>
   </section>
-
-  <section id="faq">
-    <h2>Soalan lazim (FAQ)</h2>
-    <details open>
-      <summary>Bagaimanakah agihan belanja 4 minggu dikira?</summary>
-      <p>Belanja dibahagikan kepada 4 trip mingguan (Hari 1–7, 8–14, 15–21, dan 22–30). Pek besar seperti beras 5kg atau papan telur 30 biji dibeli apabila stok diperlukan dan lebihannya dibawa ke minggu hadapan.</p>
-    </details>
-    <details>
-      <summary>Bagaimanakah cara berkongsi pelan ini dengan pasangan atau keluarga?</summary>
-      <p>Tekan butang <strong>Salin Pautan</strong> atau <strong>Hantar Link ke WhatsApp</strong>. Pautan tersebut membawa tetapan bajet, bilangan orang, dan minggu aktif anda supaya pasangan anda terus melihat pelan yang sama.</p>
-    </details>
-    <details>
-      <summary>Adakah tanda semak barang belanja disimpan jika saya tutup pelayar?</summary>
-      <p>Ya! Pilihan bajet, saiz keluarga, minggu aktif, dan setiap barang yang anda tandakan di pasar raya disimpan secara automatik dalam peranti anda.</p>
-    </details>
-  </section>
 </main>
 
 <footer class="site-footer">
-  <span><strong>Dapur Saya</strong> — Perancang Lauk Halal 30 Hari &amp; Barang Dapur NTUC FairPrice (Singapura)</span>
-  <span>Dibina untuk kegunaan keluarga • 100% Mesra Telefon &amp; Cetakan</span>
+  <span><strong>Dapur Saya</strong> — Perancang Lauk 30 Hari &amp; Bajet Barang Dapur</span>
+  <span>3–10 Orang • 120+ Resipi Keluarga • 100% Mesra Telefon</span>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -950,10 +938,11 @@
 </div>
 
 <script>
-const budgets = [100, 200, 300, 400, 500, 600, 700];
+const budgets = [100, 200, 300, 400, 500, 600, 700, 800, 1000, 1200];
+const paxList = [3, 4, 5, 6, 7, 8, 9, 10];
 
-// Lauk utama (30 hari): [jenis, nama lauk, khasiat, bahan-bahan, cara memasak]
-const P = [
+// SIRI 1: KLASIK MELAYU (30 Hari)
+const P1 = [
   ["a", "Ayam masak merah", "Tinggi protein untuk bina otot & likopena tomato bantu kesihatan jantung.",
     ["Ayam potong 12 ketul (lumur garam & kunyit)", "4 sudu besar cili kisar & 3 sudu besar sos tomato", "2 biji bawang besar, 4 ulas bawang putih & 1 inci halia (kisar)", "1 batang serai (dititik) & 1 biji tomato (belah 4)", "Garam, gula melaka & minyak masak secukupnya"],
     ["Goreng ayam separuh masak hingga keperangan, angkat dan ketepikan.", "Tumis serai dan bahan kisar hingga naik bau, masukkan cili kisar dan masak hingga pecah minyak.", "Masukkan sos tomato, sedikit air, garam dan gula secukup rasa.", "Gaul rata ayam goreng dan hirisan tomato selama 5 minit sebelum dihidang."]],
@@ -964,7 +953,7 @@ const P = [
     ["600g isi ayam (potong dadu kecil)", "1.5 sudu besar serbuk kunyit & 1 sudu kecil garam", "1 biji bawang besar (hiris bulat) & 2 ulas bawang putih (ketuk)", "1 batang lobak merah & 5 batang kacang panjang (potong serong)", "3 biji cili merah atau cili padi (hiris)"],
     ["Gaul isi ayam dengan serbuk kunyit dan garam, perap 10 minit.", "Panaskan minyak dan goreng ayam hingga garing di luar tetapi kekal lembut di dalam.", "Masukkan lobak merah, kacang panjang, bawang besar dan cili; kacau pantas 2 minit.", "Angkat dan hidangkan panas bersama nasi putih."]],
   ["d", "Daging masak kicap", "Sumber zat besi tinggi untuk cegah lesu & tambah tenaga harian keluarga.",
-    ["500g daging lembu halal (hiris nipis lawan urat)", "5 sudu besar kicap lemak manis & 2 sudu besar kicap pekat", "2 biji bawang besar, 4 ulas bawang putih & 1 inci halia (hiris)", "1 batang kulit kayu manis & 2 kuntum bunga lawang", "1 sudu kecil serbuk lada hitam & 1 biji cili merah"],
+    ["500g daging lembu (hiris nipis lawan urat)", "5 sudu besar kicap lemak manis & 2 sudu besar kicap pekat", "2 biji bawang besar, 4 ulas bawang putih & 1 inci halia (hiris)", "1 batang kulit kayu manis & 2 kuntum bunga lawang", "1 sudu kecil serbuk lada hitam & 1 biji cili merah"],
     ["Rebus hirisan daging hingga empuk dan simpan sedikit air rebusannya.", "Tumis rempah 4 sekawan, bawang dan halia hingga layu wangi.", "Masukkan daging, kicap manis, kicap pekat dan sedikit air rebusan daging.", "Renihkan hingga kuah memekat, tabur lada hitam dan hirisan cili sebelum hidang."]],
   ["a", "Kari ayam", "Rempah ratus seperti ketumbar dan jintan bantu panaskan badan & penghadaman.",
     ["1 ekor ayam kecil (potong 12)", "3 sudu besar serbuk kari ayam/daging (bancuh dengan sedikit air)", "2 biji kentang (belah 4) & 200ml santan pekat", "1 biji bawang besar, 3 ulas bawang putih, 1 inci halia & 2 tangkai daun kari", "Rempah tumis (kulit kayu manis, buah pelaga, bunga lawang) & garam"],
@@ -974,9 +963,9 @@ const P = [
     ["Goreng ikan hingga garing keemasan, angkat dan susun di atas pinggan.", "Keluarkan lebihan minyak, tumis bahan tumbuk kasar hingga cili masak dan garing.", "Perasakan dengan garam, sedikit gula dan perahan limau kasturi.", "Curahkan sambal berlada terus ke atas ikan goreng."]],
   ["a", "Ayam percik", "Dipanggang kurang minyak dengan serai dan halia yang bantu buang angin.",
     ["5 ketul paha atau kepak ayam", "250ml santan pekat & 1 keping asam gelugur", "6 biji bawang merah, 3 ulas bawang putih, 1 inci halia & 2 batang serai (kisar)", "1 sudu besar cili kisar & 1 sudu kecil serbuk kunyit", "Garam & gula melaka secukup rasa"],
-    ["Masak semua bahan kisar bersama santan, asam gelugur, garam dan gula hingga kuah pekat.", "Celup ayam dalam kuah percik dan bakar/panggang di atas kuali leper atau air fryer.", "Sapu lebihan kuah percik berulang kali semasa memanggang hingga sedikit berkaramel.", "Tuang baki kuah percik ke atas ayam semasa menghidang."]],
+    ["Masak semua bahan kisar bersama santan, asam gelugur, garam dan gula hingga kuah pekat.", "Celup ayam dalam kuah percik dan bakar/panggang di atas kuali leper atau air fryer.", "Sapu lebihan bahan perapan berulang kali semasa memanggang hingga sedikit berkaramel.", "Tuang baki kuah percik ke atas ayam semasa menghidang."]],
   ["d", "Rendang daging", "Zink dan vitamin B12 daripada daging sokong fungsi saraf & ketahanan tubuh.",
-    ["600g daging lembu halal (potong kiub sederhana)", "300ml santan pekat & 2 sudu besar kerisik", "2 sudu besar cili kisar, 6 biji bawang merah, 4 ulas bawang putih & 1 inci lengkuas (kisar)", "2 batang serai (ketuk), 2 helai daun kunyit (hiris halus) & 3 helai daun limau purut", "1 keping asam gelugur, garam & gula melaka"],
+    ["600g daging lembu (potong kiub sederhana)", "300ml santan pekat & 2 sudu besar kerisik", "2 sudu besar cili kisar, 6 biji bawang merah, 4 ulas bawang putih & 1 inci lengkuas (kisar)", "2 batang serai (ketuk), 2 helai daun kunyit (hiris halus) & 3 helai daun limau purut", "1 keping asam gelugur, garam & gula melaka"],
     ["Masukkan daging, bahan kisar, serai dan santan ke dalam kuali; masak dengan api sederhana.", "Kacau sekali-sekala sehingga daging empuk dan kuah mula menyusut.", "Masukkan kerisik, asam gelugur, daun limau purut, garam dan gula melaka.", "Masak hingga kuah kering bersalut pada daging, tabur daun kunyit sebelum hidang."]],
   ["a", "Sup ayam", "Hidrasi elektrolit hangat & kolagen semula jadi yang legakan keletihan.",
     ["600g ayam (potong kecil)", "2 biji kentang & 1 batang lobak merah (potong kiub)", "1 bungkus sup bunjut, 3 ulas bawang putih & 1 inci halia (ketuk)", "1 biji bawang besar (belah 4) & 1.2 liter air", "Daun sup, bawang goreng, garam & serbuk lada sulah"],
@@ -988,7 +977,7 @@ const P = [
     ["500g isi ayam (hiris nipis)", "2 sudu besar cili kisar, 2 sudu besar sos tiram, 2 sudu besar sos cili & 1 sudu besar kicap manis", "3 ulas bawang putih (ketuk), 1 biji bawang besar & 2 batang serai (hiris serong)", "4 helai daun limau purut (koyakkan)", "Bunga kubis, lobak merah, kacang panjang & cili padi"],
     ["Tumis bawang putih dan serai hingga wangi, masukkan cili kisar dan masak seketika.", "Masukkan isi ayam dan gaul hingga ayam berubah warna.", "Tuang sos tiram, sos cili, kicap dan sedikit air.", "Masukkan semua sayur, bawang besar dan daun limau purut; kacau 3 minit dan hidang."]],
   ["d", "Daging masak hitam", "Membekalkan asid amino penting & mineral fosforus untuk kekuatan tulang.",
-    ["500g daging lembu halal (hiris nipis)", "4 sudu besar kicap pekat manis & 2 sudu besar sos tiram", "2 sudu besar cili kisar, 5 biji bawang merah, 3 ulas bawang putih & 1 inci halia (kisar)", "1 sudu kecil serbuk jintan manis, 1 sudu kecil serbuk ketumbar & 1 batang serai", "1 sudu besar kerisik & garam secukupnya"],
+    ["500g daging lembu (hiris nipis)", "4 sudu besar kicap pekat manis & 2 sudu besar sos tiram", "2 sudu besar cili kisar, 5 biji bawang merah, 3 ulas bawang putih & 1 inci halia (kisar)", "1 sudu kecil serbuk jintan manis, 1 sudu kecil serbuk ketumbar & 1 batang serai", "1 sudu besar kerisik & garam secukupnya"],
     ["Perap daging bersama bahan kisar, serbuk rempah, kicap dan sos tiram selama 20 minit.", "Tumis serai hingga wangi dan masukkan daging yang diperap tadi.", "Tambah 1 cawan air dan masak dengan api perlahan sehingga daging lembut.", "Masukkan kerisik dan kacau hingga kuah hitam pekat menyaluti daging."]],
   ["i", "Ikan masak lemak", "Kunyit hidup & lemak santan bantu penyerapan vitamin larut lemak (A, D, E, K).",
     ["4–5 ekor ikan kembung atau selar", "250ml santan pekat & 1 cawan air", "1.5 inci kunyit hidup, 5 biji bawang merah & 4 biji cili padi (tumbuk lumat)", "2 batang serai (titik) & 1 keping asam gelugur", "1 helai daun kunyit (simpul) & garam"],
@@ -997,7 +986,7 @@ const P = [
     ["600g ayam (potong sederhana)", "8–10 biji cili padi kampung & 2 inci kunyit hidup (tumbuk lumat)", "2 batang serai (dititik) & 2 biji kentang (belah 4)", "300ml santan segar & 1 keping asam gelugur", "1 helai daun kunyit & garam secukup rasa"],
     ["Kecutkan ayam di dalam periuk bersama bahan tumbuk dan serai sehingga air ayam kering.", "Masukkan kentang dan santan cair, masak hingga kentang separuh empuk.", "Tuang santan pekat, asam gelugur dan daun kunyit sambil terus dikacau perlahan.", "Perasakan dengan garam dan masak hingga kuah mendidih sempurna."]],
   ["d", "Sup daging", "Kaldu tulang kaya mineral & glisin yang menyokong kesihatan sendi dan usus.",
-    ["500g daging lembu halal (potong kiub)", "2 biji kentang & 1 batang lobak merah (potong dadu besar)", "1 bungkus sup bunjut, 4 ulas bawang putih, 1 inci halia & 1 batang kulit kayu manis", "1.5 liter air & 1 sudu besar perahan limau nipis", "Daun sup, daun bawang, bawang goreng & garam"],
+    ["500g daging lembu (potong kiub)", "2 biji kentang & 1 batang lobak merah (potong dadu besar)", "1 bungkus sup bunjut, 4 ulas bawang putih, 1 inci halia & 1 batang kulit kayu manis", "1.5 liter air & 1 sudu besar perahan limau nipis", "Daun sup, daun bawang, bawang goreng & garam"],
     ["Rebus daging bersama halia, bawang putih, kayu manis dan sup bunjut hingga daging empuk.", "Masukkan kentang dan lobak merah, teruskan mereneh 10 minit.", "Perasakan dengan garam secukup rasa.", "Hidangkan panas dengan taburan daun sup, bawang goreng dan perahan limau nipis."]],
   ["i", "Ikan sambal", "Omega-3 ikan laut bantu kawal kolesterol baik & kurangkan radang sendi.",
     ["4–5 ekor ikan selar atau kembung (goreng garam kunyit)", "4 sudu besar cili kisar", "1 biji bawang besar & 3 ulas bawang putih (kisar)", "1/2 biji bawang besar (hiris bulat) & 1 sudu besar air asam jawa", "Garam, gula & minyak masak"],
@@ -1012,7 +1001,7 @@ const P = [
     ["4–5 ekor ikan kembung (goreng garam kunyit)", "2.5 sudu besar taucu (bilas sedikit jika terlalu masin)", "1 biji bawang besar, 3 ulas bawang putih & 1 inci halia (hiris memanjang)", "2 biji cili merah, 2 biji cili hijau & 1 sudu besar air asam jawa", "1 cawan air & sedikit gula"],
     ["Tumis bawang besar, bawang putih dan halia hingga layu wangi.", "Masukkan taucu dan kacau 1 minit sebelum tuang 1 cawan air serta air asam jawa.", "Masukkan hirisan cili merah, cili hijau dan sedikit gula untuk seimbangkan rasa.", "Masukkan ikan goreng, gaul perlahan selama 2 minit dan sedia dihidang."]],
   ["d", "Daging paprik", "Zat besi daging digabung vitamin C sayur bantu penyerapan nutrisi optimum.",
-    ["500g daging lembu halal (hiris nipis & rebus lembut)", "2 sudu besar cili kisar, 2 sudu besar sos tiram & 2 sudu besar sos cili", "3 ulas bawang putih (ketuk), 1 biji bawang besar & 3 helai daun limau purut", "Kacang panjang, lobak merah & bunga kubis", "1/2 cawan air rebusan daging & sedikit garam"],
+    ["500g daging lembu (hiris nipis & rebus lembut)", "2 sudu besar cili kisar, 2 sudu besar sos tiram & 2 sudu besar sos cili", "3 ulas bawang putih (ketuk), 1 biji bawang besar & 3 helai daun limau purut", "Kacang panjang, lobak merah & bunga kubis", "1/2 cawan air rebusan daging & sedikit garam"],
     ["Tumis bawang putih hingga keemasan, masukkan cili kisar dan masak hingga garing.", "Masukkan daging rebus bersama sos tiram, sos cili dan sedikit air rebusan daging.", "Masukkan sayur-sayuran dan daun limau purut; kacau rata hingga sayur lembut rangup.", "Perasakan jika perlu dan angkat untuk dihidang panas."]],
   ["a", "Ayam kicap", "Menu mesra kanak-kanak yang kaya protein & halia untuk keselesaan perut.",
     ["600g ayam (lumur garam kunyit & goreng separuh masak)", "5 sudu besar kicap lemak manis & 1 sudu besar sos tiram", "1 biji bawang besar (hiris bulat), 3 ulas bawang putih & 1 inci halia (hiris)", "1 biji kentang (hiris bulat & goreng) & 1 biji tomato (belah 4)", "1/2 cawan air & sedikit serbuk lada sulah"],
@@ -1021,7 +1010,7 @@ const P = [
     ["4–5 ekor ikan selar atau kembung segar", "4 ulas bawang putih, 3 biji bawang merah & 1 inci lengkuas (hiris nipis)", "1/2 inci kunyit hidup (hiris) & 2 keping asam gelugur", "3 biji cili padi (ketuk) & 5 batang bendi", "800ml air & garam secukup rasa"],
     ["Masukkan air bersama semua bahan hiris, cili padi dan asam gelugur ke dalam periuk; didihkan.", "Setelah mendidih dan keluar aroma herba, masukkan ikan dan bendi.", "Perasakan dengan garam secukupnya.", "Masak selama 6–7 minit hingga ikan masak sempurna dan hidangkan panas."]],
   ["d", "Daging masak lada hitam", "Piperina lada hitam bantu tingkatkan penyerapan nutrien & peredaran darah.",
-    ["500g daging lembu halal (hiris nipis)", "1.5 sudu besar serbuk lada hitam kasar", "3 sudu besar sos tiram & 2 sudu besar kicap manis", "1 biji bawang besar (hiris tebal), 3 ulas bawang putih & 1 inci halia (hiris)", "1 biji capsicum atau cili merah & 1/2 cawan air"],
+    ["500g daging lembu (hiris nipis)", "1.5 sudu besar serbuk lada hitam kasar", "3 sudu besar sos tiram & 2 sudu besar kicap manis", "1 biji bawang besar (hiris tebal), 3 ulas bawang putih & 1 inci halia (hiris)", "1 biji capsicum atau cili merah & 1/2 cawan air"],
     ["Perap daging dengan lada hitam, sos tiram dan kicap manis selama 15 minit.", "Tumis bawang putih dan halia hingga naik bau.", "Masukkan daging perap dan kacau atas api sederhana hingga daging empuk (tambah sedikit air jika perlu).", "Masukkan bawang besar dan capsicum; kacau pantas 2 minit sebelum dihidang."]],
   ["a", "Soto ayam", "Sup berempah ringan dengan suhun & tauge yang segar serta mudah dicerna.",
     ["500g ayam (dada atau paha bertulang)", "1 bungkus rempah sup/soto, 4 ulas bawang putih, 5 biji bawang merah & 1 inci halia (kisar)", "1 batang serai (titik) & 1.5 liter air", "Nasi impit (potong kiub) atau bihun celur", "Tauge, kacang tanah goreng, suhun goreng, daun sup & sambal kicap"],
@@ -1030,7 +1019,7 @@ const P = [
     ["1 ekor ikan siakap atau 4 ekor ikan kembung (lumur garam kunyit & tepung jagung)", "3 sudu besar sos cili, 2 sudu besar sos tomato & 1 sudu besar sos ikan/tiram", "3 ulas bawang putih (cincang), 1 inci halia (hiris) & 1 biji bawang besar (dadu)", "1/2 cawan nenas dadu, 1 biji tomato dadu & cili padi hiris", "1/2 cawan air & daun ketumbar"],
     ["Goreng ikan dalam minyak panas hingga garing luar dan dalam, ketepikan.", "Tumis bawang putih dan halia hingga wangi; masukkan semua sos dan sedikit air.", "Masukkan bawang besar, nenas, tomato dan cili padi; masak hingga kuah pekat berkilat.", "Curahkan sos tiga rasa ke atas ikan dan taburkan daun ketumbar."]],
   ["d", "Asam pedas daging", "Keseimbangan zat besi daging & bahan herba kesum yang tinggi antioksidan.",
-    ["500g daging lembu halal (hiris nipis atau tetel lembut)", "3 sudu besar cili kisar, 6 biji bawang merah, 3 ulas bawang putih & 1 inci kunyit hidup (kisar)", "1 batang serai (titik) & 1 sudu kecil halba/lada hitam tumbuk", "1 mangkuk air asam jawa & seikat daun kesum", "Garam & minyak masak"],
+    ["500g daging lembu (hiris nipis atau tetel lembut)", "3 sudu besar cili kisar, 6 biji bawang merah, 3 ulas bawang putih & 1 inci kunyit hidup (kisar)", "1 batang serai (titik) & 1 sudu kecil halba/lada hitam tumbuk", "1 mangkuk air asam jawa & seikat daun kesum", "Garam & minyak masak"],
     ["Tumis serai dan bahan kisar hingga pecah minyak dan garing.", "Masukkan daging dan kacau rata hingga daging kecut.", "Tuang air asam jawa bersama 2 cawan air dan reneh hingga daging lembut.", "Masukkan daun kesum dan garam; biarkan mendidih 5 minit sebelum dihidang."]],
   ["a", "Ayam rendang", "Rempah lengkuas, serai dan kunyit membekalkan fitonutrien pelindung sel.",
     ["600g ayam (potong 10)", "250ml santan pekat & 2 sudu besar kerisik", "2 sudu besar cili kisar, 6 biji bawang merah, 3 ulas bawang putih, 1 inci halia & lengkuas (kisar)", "2 batang serai (titik), 1 helai daun kunyit (hiris) & 3 helai daun limau purut", "1 keping asam gelugur, garam & gula melaka"],
@@ -1039,11 +1028,300 @@ const P = [
     ["4–5 ekor ikan kembung atau cencaru (lumur sedikit garam & kunyit)", "1 mangkuk air asam jawa pekat", "1 biji bawang besar, 1 biji tomato & 5 biji cili padi (hiris nipis untuk air asam)", "1 sudu kecil belacan bakar & 2 biji limau kasturi", "Daun pisang atau foil aluminium untuk memanggang"],
     ["Lapik ikan dengan daun pisang/foil dan panggang atas kuali leper hingga kedua-dua belah masak.", "Satukan air asam jawa, belacan hancur, garam dan sedikit gula hingga larut.", "Masukkan bawang besar, tomato, cili padi dan perahan limau kasturi ke dalam air asam.", "Hidangkan ikan bakar panas bersama pencicah air asam segar."]],
   ["d", "Daging goreng kunyit", "Cepat dimasak untuk kekalkan zat besi, zink & manfaat antiradang kunyit.",
-    ["500g daging lembu halal (hiris nipis & gaul 1.5 sudu besar serbuk kunyit + garam)", "1 biji bawang besar (hiris bulat) & 3 ulas bawang putih (hiris)", "5 batang kacang panjang & 1/2 batang lobak merah (potong serong)", "2 biji cili merah (hiris) & 1/2 cawan air", "3 sudu besar minyak masak"],
+    ["500g daging lembu (hiris nipis & gaul 1.5 sudu besar serbuk kunyit + garam)", "1 biji bawang besar (hiris bulat) & 3 ulas bawang putih (hiris)", "5 batang kacang panjang & 1/2 batang lobak merah (potong serong)", "2 biji cili merah (hiris) & 1/2 cawan air", "3 sudu besar minyak masak"],
     ["Masukkan daging kunyit ke dalam kuali bersama 1/2 cawan air; masak hingga air kering dan daging empuk.", "Tuang minyak masak dan goreng daging seketika hingga sedikit garing.", "Masukkan bawang putih, bawang besar, kacang panjang, lobak merah dan cili.", "Kacau rata selama 2–3 minit dan sedia dihidang."]],
   ["a", "Nasi ayam", "Sup rebusan ayam tulen bersama halia dan bawang putih yang menyegarkan badan.",
     ["600g ayam, 3 cawan beras, 4 ulas bawang putih & 2 inci halia", "3 sudu besar kicap manis, 2 sudu besar sos tiram & 1 sudu kecil minyak bijan (perapan ayam)", "5 biji cili merah, 3 ulas bawang putih, 1 biji limau nipis & sedikit gula (sos cili)", "1 bungkus sup bunjut, daun sup & bawang goreng", "Timun & tomato hiris sebagai hiasan"],
     ["Rebus ayam bersama halia, bawang putih dan sup bunjut; angkat ayam dan simpan air rebusan.", "Gunakan air rebusan ayam untuk menanak nasi bersama sedikit bawang putih dan halia.", "Perap ayam rebus dengan kicap, sos tiram dan minyak bijan, lalu goreng seketika hingga berkilat.", "Kisar bahan sos cili dengan sedikit air rebusan panas; hidang lengkap bersama sup."]]
+];
+
+// SIRI 2: KAMPUNG & PESISIR (30 Lauk Berbeza Sepenuhnya!)
+const P2 = [
+  ["a", "Ayam kurma kentang", "Rempah kurma tanpa cili sesuai untuk perut sensitif & kanak-kanak.",
+    ["600g ayam (potong 12)", "3 sudu besar rempah kurma (bancuh dengan air)", "2 biji kentang (belah 4) & 200ml santan", "1 biji bawang besar, 3 ulas bawang putih, 1 inci halia & rempah 4 sekawan", "1 biji tomato (belah 4), 2 biji cili hijau & garam"],
+    ["Tumis bawang hiris, halia dan rempah 4 sekawan hingga wangi.", "Masukkan bancuhan rempah kurma dan masak hingga pecah minyak.", "Masukkan ayam, kentang dan 1.5 cawan air; masak hingga kentang lembut.", "Tuang santan, tomato, cili hijau dan garam; didihkan perlahan 5 minit."]],
+  ["i", "Ikan patin / kembung masak tempoyak", "Fermentasi durian semula jadi yang kaya probiotik & vitamin C.",
+    ["4–5 ekor ikan kembung atau potongan patin", "3 sudu besar tempoyak asli", "8 biji cili padi & 1.5 inci kunyit hidup (tumbuk lumat)", "2 batang serai (titik) & seikat daun kesum", "700ml air, 1 keping asam gelugur & garam"],
+    ["Gaulkan tempoyak bersama bahan tumbuk dan air di dalam periuk hingga larut.", "Masukkan serai dan didihkan kuah selama 5 minit.", "Masukkan ikan dan daun kesum; masak dengan api sederhana selama 7 minit.", "Perasakan dengan garam dan tutup api apabila ikan masak sempurna."]],
+  ["a", "Ayam masak halia", "Halia tua membuang angin badan & melancarkan peredaran darah.",
+    ["600g isi ayam (hiris nipis)", "2.5 inci halia muda (hiris batang mancis)", "3 ulas bawang putih (ketuk) & 1 biji bawang besar (hiris bulat)", "3 sudu besar sos tiram, 1 sudu besar kicap manis & 1 sudu kecil minyak bijan", "1 sudu kecil tepung jagung (bancuh air) & daun bawang"],
+    ["Tumis halia dan bawang putih hingga wangi keemasan.", "Masukkan isi ayam dan goreng hingga berubah warna.", "Tuang sos tiram, kicap manis, minyak bijan dan 1/2 cawan air.", "Masukkan bawang besar dan air tepung jagung; kacau hingga kuah berkilat."]],
+  ["d", "Daging salai masak lemak", "Aroma salai tradisional dengan kunyit hidup & santan yang menyelerakan.",
+    ["500g daging lembu (hiris nipis & panggang sebentar di kuali)", "10 biji cili padi & 2 inci kunyit hidup (tumbuk lumat)", "2 batang serai (titik) & 300ml santan", "2 biji kentang atau rebung/bacang & 1 keping asam gelugur", "1 helai daun kunyit & garam"],
+    ["Masukkan daging, bahan tumbuk, serai dan santan cair ke dalam periuk; didihkan hingga daging lembut.", "Masukkan kentang dan asam gelugur; masak hingga kentang empuk.", "Tuang santan pekat dan daun kunyit sambil dikacau perlahan.", "Perasakan dengan garam dan masak 3 minit lagi."]],
+  ["a", "Ayam ungkep berempah", "Rempah ketumbar dan jintan tinggi antioksidan & harum tanpa santan.",
+    ["600g ayam (potong 10)", "2 sudu besar ketumbar biji, 1 sudu kecil jintan manis & 1 sudu kecil jintan putih (kisar)", "5 biji bawang merah, 3 ulas bawang putih, 1 inci halia, kunyit & lengkuas (kisar)", "2 batang serai (titik) & 2 helai daun salam/limau purut", "1 cawan air, garam & sedikit gula"],
+    ["Tumis bahan kisar dan serai hingga pecah minyak wangi.", "Masukkan ayam dan gaul rata hingga kecut.", "Tuang 1 cawan air, daun limau purut, garam dan gula.", "Tutup kuali dan masak dengan api sederhana hingga kuah kering bersalut."]],
+  ["i", "Ikan cencaru sumbat sambal", "Kaya protein laut & serat kelapa/cili yang mengenyangkan.",
+    ["4 ekor ikan cencaru (belah belakang & lumur garam kunyit)", "6 biji cili merah, 4 biji cili padi, 5 biji bawang merah & 2 ulas bawang putih (tumbuk)", "1 batang serai (hiris halus & tumbuk) & 1 sudu kecil belacan", "1 sudu besar air asam jawa, garam & gula", "Minyak untuk menggoreng"],
+    ["Tumis bahan tumbuk hingga garing wangi, perasakan dengan air asam jawa, garam dan gula.", "Sejukkan sambal sebentar dan sumbatkan ke dalam belahan belakang ikan cencaru.", "Goreng ikan dengan api sederhana hingga kedua-dua belah masak garing.", "Angkat, toskan minyak dan hidangkan bersama nasi panas."]],
+  ["a", "Ayam bakar madu berempah", "Dipanggang tanpa minyak berlebihan dengan antioksidan madu asli.",
+    ["5 ketul paha atau kepak ayam", "3 sudu besar madu, 2 sudu besar sos tiram & 2 sudu besar kicap manis", "4 ulas bawang putih, 1 inci halia & 1 batang serai (kisar)", "1 sudu kecil serbuk lada hitam & 1 sudu kecil serbuk ketumbar", "Sedikit garam & minyak zaitun/masak"],
+    ["Perap ayam bersama semua bahan sekurang-kurangnya 30 minit.", "Bakar di dalam air fryer (180°C selama 20 minit) atau panggang atas kuali bertutup.", "Sapu lebihan bahan perapan di pertengahan masa membakar.", "Hidangkan bersama salad timun dan tomato."]],
+  ["d", "Daging kerutuk", "Rempah ratus Pantai Timur yang kaya mineral & menguatkan ketahanan badan.",
+    ["500g daging lembu (potong kiub)", "2.5 sudu besar rempah kerutuk & 1 sudu besar cili kisar", "250ml santan pekat & 1 sudu besar kerisik", "5 biji bawang merah, 3 ulas bawang putih, 1 inci halia & lengkuas (kisar)", "1 keping asam gelugur, gula melaka & garam"],
+    ["Tumis bahan kisar, cili kisar dan rempah kerutuk hingga pecah minyak.", "Masukkan daging dan kacau rata hingga air daging kering.", "Tuang santan, kerisik, asam gelugur, garam dan gula melaka.", "Masak perlahan hingga daging empuk dan kuah pekat berminyak."]],
+  ["a", "Ayam masak palembang", "Kuah kicap bersantan yang lembut dan kaya zat tenaga untuk seisi keluarga.",
+    ["600g ayam (goreng separuh masak)", "5 sudu besar kicap lemak manis & 150ml santan pekat", "2 sudu besar cili kisar, 6 biji bawang merah, 3 ulas bawang putih & 1 inci halia (kisar)", "2 batang serai (titik) & rempah 4 sekawan", "1 sudu besar kerisik & garam"],
+    ["Tumis rempah 4 sekawan, serai dan bahan kisar hingga pecah minyak.", "Masukkan ayam goreng dan kicap lemak manis; gaul sebati.", "Tuang santan pekat dan kerisik; masak dengan api perlahan.", "Kacau hingga kuah memekat dan tutup api."]],
+  ["i", "Ikan stim limau bawang putih", "Bebas minyak gorengan; kaya vitamin C limau & allicin bawang putih.",
+    ["1 ekor ikan siakap atau 4 ekor ikan kembung segar", "5 ulas bawang putih (cincang halus) & 4 biji cili padi (hiris)", "3 biji limau nipis (ambil jus) & 2 sudu besar sos ikan/tiram", "1 batang serai (hiris) & 1 inci halia (hiris halus)", "Daun ketumbar & 1/2 cawan air panas"],
+    ["Kukus ikan bersama hirisan halia dan serai selama 10 minit hingga masak.", "Satukan jus limau nipis, sos ikan, bawang putih cincang, cili padi dan air panas.", "Curahkan kuah limau bawang putih ke atas ikan yang telah dikukus.", "Tabur daun ketumbar dan hidangkan segera."]],
+  ["a", "Ayam masak serai", "Aroma serai wangi membantu menenangkan saraf & melancarkan pencernaan.",
+    ["600g ayam (potong kecil & lumur garam kunyit)", "4 batang serai (2 batang kisar, 2 batang hiris serong)", "2 sudu besar cili kisar, 5 biji bawang merah & 3 ulas bawang putih (kisar)", "3 helai daun limau purut & 1 sudu besar sos tiram", "Garam & sedikit gula"],
+    ["Goreng ayam separuh masak dan ketepikan.", "Tumis bahan kisar (termasuk serai kisar) hingga wangi dan pecah minyak.", "Masukkan hirisan serai, daun limau purut, sos tiram, garam dan gula.", "Gaulkan ayam ke dalam tumisan selama 4 minit dan hidang."]],
+  ["d", "Daging dendeng berlada", "Protein padat dengan bawang goreng dan cili yang membangkitkan selera.",
+    ["500g daging lembu (rebus empuk & hiris nipis)", "3 sudu besar kicap manis & 1 sudu besar sos tiram (untuk perap daging)", "8 biji cili merah, 5 biji bawang merah & 3 ulas bawang putih (tumbuk kasar)", "1 sudu besar air asam jawa", "Garam, gula & minyak masak"],
+    ["Gaul daging rebus dengan kicap manis, kemudian goreng seketika hingga keperangan.", "Tumis bahan tumbuk kasar hingga garing dan naik bau.", "Masukkan air asam jawa, garam dan gula secukup rasa.", "Gaulkan daging goreng bersama sambal berlada hingga rata."]],
+  ["i", "Sup ikan berhalia", "Sangat ringan, tinggi Omega-3 & menghangatkan badan pada waktu malam.",
+    ["4–5 ekor ikan kembung atau potongan ikan merah", "2 inci halia (hiris nipis) & 4 ulas bawang putih (ketuk)", "1 biji tomato (belah 4) & 5 batang sawi/bendi", "1 liter air & 1 sudu kecil serbuk lada sulah", "Daun sup, bawang goreng & garam"],
+    ["Tumis bawang putih dan halia dengan sedikit minyak hingga wangi.", "Tuang 1 liter air dan biarkan mendidih.", "Masukkan ikan, tomato dan sayur; masak selama 6 minit.", "Perasakan dengan garam, lada sulah, daun sup dan bawang goreng."]],
+  ["a", "Ayam kung pao", "Kacang gajus/tanah & capsicum membekalkan lemak sihat dan vitamin C.",
+    ["500g isi ayam (potong dadu)", "6 tangkai cili kering (potong & goreng garing)", "3 ulas bawang putih & 1 inci halia (hiris)", "3 sudu besar kicap manis, 2 sudu besar sos tiram & 1 sudu kecil minyak bijan", "1 biji capsicum (potong dadu) & segenggam kacang tanah panggang"],
+    ["Tumis bawang putih, halia dan cili kering hingga wangi.", "Masukkan isi ayam dan goreng hingga masak.", "Tuang campuran kicap, sos tiram, minyak bijan dan sedikit air tepung jagung.", "Masukkan capsicum dan kacang tanah; kacau pantas 2 minit dan angkat."]],
+  ["d", "Daging masak lemak cili api", "Kombinasi zat besi daging & antioksidan kunyit hidup untuk tenaga.",
+    ["500g daging lembu (hiris nipis)", "10 biji cili padi & 2 inci kunyit hidup (tumbuk lumat)", "2 batang serai (titik) & 2 biji kentang (belah 4)", "300ml santan segar & 1 keping asam gelugur", "1 helai daun kunyit & garam"],
+    ["Rebus daging bersama bahan tumbuk dan serai hingga daging empuk.", "Masukkan kentang dan santan cair; masak hingga kentang lembut.", "Tuang santan pekat, asam gelugur dan daun kunyit sambil dikacau perlahan.", "Perasakan dengan garam dan tutup api apabila mendidih."]],
+  ["i", "Ikan keli / selar goreng berlada hijau", "Cili hijau segar kaya vitamin K & antioksidan untuk kesihatan sel.",
+    ["4–5 ekor ikan selar atau keli (lumur garam kunyit)", "8 biji cili hijau besar & 5 biji cili padi hijau (tumbuk kasar)", "5 biji bawang merah & 3 ulas bawang putih (tumbuk kasar)", "2 biji limau kasturi (ambil jus)", "Garam & sedikit gula"],
+    ["Goreng ikan hingga garing keemasan dan susun dalam pinggan.", "Tumis bahan tumbuk hijau dengan api sederhana supaya warna hijau kekal cantik.", "Perasakan dengan garam, sedikit gula dan perahan limau kasturi.", "Curahkan sambal cili hijau ke atas ikan goreng."]],
+  ["a", "Ayam masak bali", "Serai, daun kari dan kicap menghasilkan aroma herba yang sangat menyelerakan.",
+    ["600g ayam (lumur garam kunyit & goreng separuh masak)", "4 batang serai (titik) & 3 tangkai daun kari", "3 sudu besar cili kisar, 6 biji bawang merah, 4 ulas bawang putih & 1 inci halia (kisar)", "4 sudu besar kicap lemak manis & 1 sudu besar sos tiram", "Garam & sedikit gula"],
+    ["Tumis serai dan daun kari hingga garing wangi, masukkan bahan kisar dan cili kisar.", "Masak hingga pecah minyak, kemudian tuang kicap manis dan sos tiram.", "Masukkan ayam goreng dan gaul rata hingga kuah bersalut.", "Masak 4 minit lagi dan sedia dihidang."]],
+  ["a", "Mee / Bihun goreng ayam", "Variasi karbohidrat ringan bersama ayam dan sayur sawi berserat.",
+    ["1 bungkus bihun (rendam lembut) atau mee kuning (bilas)", "250g isi ayam (hiris nipis)", "2 sudu besar cili kisar, 4 ulas bawang putih & 4 biji bawang merah (tumbuk)", "3 sudu besar kicap manis, 2 sudu besar sos tiram & 1 sudu besar sos cili", "Sawi hijau, tauge & 2 biji telur"],
+    ["Tumis bawang tumbuk dan cili kisar hingga garing, masukkan isi ayam hingga masak.", "Tolak ke tepi, pecahkan telur dan hancurkan.", "Masukkan kicap, sos tiram, sos cili dan sedikit air, kemudian masukkan bihun/mee.", "Masukkan sawi dan tauge; gaul rata atas api besar hingga lembut dan berasap."]],
+  ["i", "Ikan pindang kunyit", "Kuah jernih bebas santan dan minyak; sangat baik untuk kawal kolesterol.",
+    ["4–5 ekor ikan kembung atau selar segar", "1.5 inci kunyit hidup & 1/2 inci lengkuas (hiris nipis)", "4 ulas bawang putih & 4 biji bawang merah (hiris)", "2 batang serai (titik) & 2 keping asam gelugur", "5 batang bendi, 2 biji cili merah & 800ml air"],
+    ["Didihkan air bersama semua bahan hiris, serai dan asam gelugur selama 5 minit.", "Masukkan ikan, bendi dan cili merah.", "Perasakan dengan garam secukup rasa.", "Masak selama 7 minit hingga ikan masak sempurna dan hidang panas."]],
+  ["d", "Daging kicap berempah", "Rempah kari & kicap membekalkan zat besi serta aroma menyelerakan.",
+    ["500g daging lembu (hiris nipis)", "2 sudu besar serbuk kari daging & 5 sudu besar kicap manis", "1 biji bawang besar, 3 ulas bawang putih & 1 inci halia (hiris)", "2 tangkai daun kari & rempah 4 sekawan", "1 cawan air & garam"],
+    ["Tumis bahan hiris, daun kari dan rempah 4 sekawan hingga wangi.", "Masukkan serbuk kari dan daging; kacau hingga air daging keluar.", "Tuang kicap manis dan 1 cawan air; reneh hingga daging lembut dan kuah pekat.", "Perasakan jika perlu dan angkat."]],
+  ["a", "Ayam stim halia", "Kaedah kukus mengekalkan 100% protein tulen tanpa minyak gorengan.",
+    ["600g ayam (potong kecil)", "2 inci halia muda (hiris halus) & 4 ulas bawang putih (cincang)", "2 sudu besar sos tiram, 1 sudu besar kicap cair & 1 sudu kecil minyak bijan", "1 sudu kecil tepung jagung & 1/2 sudu kecil lada sulah", "Daun bawang & cili merah hiris"],
+    ["Gaul potongan ayam dengan halia, bawang putih, sos tiram, kicap cair, minyak bijan dan tepung jagung; perap 15 minit.", "Susun dalam pinggan tahan panas dan kukus selama 20 minit hingga ayam masak empuk.", "Taburkan daun bawang dan cili merah hiris.", "Hidangkan panas bersama nasi putih."]],
+  ["i", "Sambal tumis ikan bilis & kentang", "Kalsium tinggi daripada ikan bilis rangup bersama tenaga kentang.",
+    ["150g ikan bilis kopek (goreng garing)", "3 biji kentang (hiris nipis & goreng garing)", "4 sudu besar cili kisar, 1 biji bawang besar & 3 ulas bawang putih (kisar)", "1/2 biji bawang besar (hiris bulat) & 1 sudu besar air asam jawa", "Garam & gula secukup rasa"],
+    ["Tumis bahan kisar dan cili kisar hingga pecah minyak.", "Masukkan air asam jawa, hirisan bawang besar, garam dan gula; masak hingga sambal pekat dan sejukkan sedikit.", "Gaulkan ikan bilis goreng dan kentang goreng ke dalam sambal supaya kekal rangup.", "Sedia dihidang bersama nasi hangat."]],
+  ["d", "Daging masak merah ala Thai", "Kaya likopena tomato dan protein daging untuk pemulihan tenaga.",
+    ["500g daging lembu (rebus lembut dengan sedikit pewarna merah/sos tomato & hiris)", "3 sudu besar sos cili, 2 sudu besar sos tomato & 2 sudu besar sos tiram", "3 ulas bawang putih (ketuk), 1 biji bawang besar (hiris) & 2 helai daun limau purut", "Kacang panjang, lobak merah & bunga kubis", "1/2 cawan air rebusan daging"],
+    ["Tumis bawang putih hingga wangi, masukkan hirisan daging rebus.", "Tuang sos cili, sos tomato, sos tiram dan air rebusan daging.", "Masukkan sayur-sayuran, bawang besar dan daun limau purut.", "Kacau 3 minit hingga sayur rangup lembut dan hidang."]],
+  ["a", "Ayam buttermilk", "Kalsium susu segar & daun kari harum yang menjadi kegemaran anak-anak.",
+    ["500g isi ayam (gaul tepung jagung, garam & goreng garing)", "1 tin susu cair atau 250ml susu segar", "2 sudu besar mentega/marjerin & 3 tangkai daun kari", "4 ulas bawang putih (cincang) & 4 biji cili padi (hiris)", "1 keping keju cheddar (pilihan) & garam"],
+    ["Cairkan mentega, tumis bawang putih, daun kari dan cili padi hingga wangi.", "Tuang susu cair/segar dan keju; kacau perlahan hingga mendidih lembut.", "Perasakan dengan sedikit garam dan gula.", "Masukkan ayam goreng rangup, gaul pantas dan hidang segera."]],
+  ["i", "Ikan masak kicap berhalia", "Omega-3 ikan digabung halia dan bawang putih yang baik untuk pencernaan.",
+    ["4–5 ekor ikan kembung atau selar (goreng garam kunyit)", "5 sudu besar kicap lemak manis & 1 sudu besar sos tiram", "1.5 inci halia (hiris batang mancis), 3 ulas bawang putih & 1 biji bawang besar (hiris)", "2 biji cili merah (hiris) & 1/2 cawan air", "Sedikit lada sulah"],
+    ["Tumis halia dan bawang putih hingga keemasan.", "Tuang kicap manis, sos tiram dan 1/2 cawan air; biarkan mendidih.", "Masukkan bawang besar, cili merah dan ikan goreng.", "Gaul perlahan selama 2 minit dan tutup api."]],
+  ["d", "Sup tulang / daging berempah", "Kaldu berempah kayu manis dan bunga lawang bantu hangatkan badan.",
+    ["500g daging lembu (potong kiub)", "2 biji kentang & 1 batang lobak merah", "1 bungkus rempah sup, 4 ulas bawang putih, 5 biji bawang merah & 1 inci halia (kisar)", "Rempah 4 sekawan & 1.5 liter air", "Daun sup, bawang goreng, limau nipis & garam"],
+    ["Tumis rempah 4 sekawan dan bahan kisar hingga naik bau.", "Masukkan daging dan air; reneh sehingga daging empuk.", "Masukkan kentang dan lobak merah; masak 10 minit lagi.", "Perasakan dengan garam dan hidang bersama daun sup serta perahan limau."]],
+  ["a", "Ayam masak cili kering", "Cili kering sangai bersama sos tiram memberi rasa manis pedas seimbang.",
+    ["600g ayam (goreng garam kunyit)", "8 tangkai cili kering (gunting serong & goreng garing sebentar)", "3 ulas bawang putih & 1 inci halia (hiris)", "3 sudu besar sos tiram, 2 sudu besar kicap manis & 1 biji bawang besar (hiris bulat)", "1/2 cawan air"],
+    ["Tumis bawang putih dan halia hingga wangi.", "Masukkan sos tiram, kicap manis dan sedikit air; kacau sebati.", "Masukkan ayam goreng, bawang besar dan cili kering goreng.", "Gaul rata selama 2 minit dan angkat."]],
+  ["i", "Ikan goreng kunyit berkuah asam", "Sajian ringkas tinggi protein dengan pencicah air asam segar.",
+    ["4–5 ekor ikan selar atau kembung (lumur kunyit & garam)", "1 mangkuk air asam jawa", "1 biji bawang besar, 1 biji tomato & 5 biji cili padi (hiris dadu kecil)", "1 sudu kecil belacan bakar & 2 biji limau kasturi", "Garam & gula"],
+    ["Goreng ikan hingga garing keemasan dan ketepikan.", "Bancuh air asam jawa bersama belacan, garam dan gula.", "Masukkan bawang besar, tomato, cili padi dan perahan limau kasturi.", "Hidangkan ikan goreng bersama kuah air asam di sisi."]],
+  ["d", "Daging goreng berlada", "Daging empuk bersama cili segar dan bawang yang tinggi antioksidan.",
+    ["500g daging lembu (rebus lembut & hiris nipis)", "6 biji cili merah, 4 biji cili padi & 5 biji bawang merah (tumbuk kasar)", "3 ulas bawang putih (tumbuk) & 1 sudu besar air asam jawa", "1/2 cawan air rebusan daging", "Garam & gula secukup rasa"],
+    ["Goreng hirisan daging rebus seketika dalam minyak panas dan ketepikan.", "Tumis bahan tumbuk hingga garing dan masak.", "Masukkan air asam jawa, air rebusan daging, garam dan gula.", "Gaulkan daging ke dalam sambal berlada hingga sebati."]],
+  ["a", "Nasi tomato & ayam", "Likopena tomato dimasak bersama rempah 4 sekawan untuk sajian istimewa hujung minggu.",
+    ["600g ayam, 3 cawan beras, 3 sudu besar puri/sos tomato & 100ml susu cair", "4 ulas bawang putih, 5 biji bawang merah & 1 inci halia (hiris/kisar)", "Rempah 4 sekawan, 2 sudu besar marjerin & garam", "4 sudu besar cili kisar & 2 sudu besar sos cili (untuk ayam)", "Kismis, bawang goreng & timun hiris"],
+    ["Tumis rempah 4 sekawan dan bahan hiris dengan marjerin, masukkan beras, sos tomato, susu cair dan air; tanak hingga masak.", "Untuk lauk ayam, tumis bahan kisar dan cili kisar hingga pecah minyak, masukkan sos cili dan ayam goreng separuh masak.", "Masak ayam hingga kuah memekat dan perasakan garam gula.", "Hidangkan nasi tomato panas bersama ayam masak tomato dan timun."]]
+];
+
+// SIRI 3: MODEN & RIMBA (30 Lauk Berbeza Sepenuhnya!)
+const P3 = [
+  ["a", "Ayam panggang blackpepper", "Lada hitam merangsang metabolisme & kaedah panggang kurangkan lemak tepu.",
+    ["5 ketul paha ayam atau 600g ayam potong", "2 sudu besar serbuk lada hitam kasar", "3 sudu besar sos tiram, 2 sudu besar kicap manis & 1 sudu besar madu/gula", "4 ulas bawang putih & 1 inci halia (tumbuk lumat)", "1 biji kentang & 1 batang lobak merah (potong baji untuk panggang sekali)"],
+    ["Perap ayam, kentang dan lobak merah bersama semua bahan selama 25 minit.", "Bakar di dalam air fryer (180°C selama 22 minit) atau panggang dalam kuali bertutup.", "Terbalikkan di pertengahan masa supaya masak sekata.", "Hidangkan panas bersama sayur panggang."]],
+  ["i", "Ikan siakap / kembung stim halia", "Sangat ringan dan bersih; halia dan bawang putih menguatkan sistem imun.",
+    ["4–5 ekor ikan kembung atau 1 ekor siakap", "2 inci halia muda (hiris halus) & 4 ulas bawang putih (cincang)", "2 sudu besar kicap cair, 1 sudu besar sos tiram & 1 sudu kecil minyak bijan", "1 biji tomato (belah 4) & 2 biji cili merah (hiris)", "Daun bawang & 1/2 cawan air"],
+    ["Susun ikan dan tomato di dalam bekas tahan panas, taburkan halia dan bawang putih.", "Campurkan kicap cair, sos tiram, minyak bijan dan air; tuang ke atas ikan.", "Kukus selama 10–12 minit hingga ikan masak lembut.", "Taburkan daun bawang dan cili merah sebelum dihidang."]],
+  ["a", "Ayam masak kicap lada hitam", "Gabungan protein ayam, halia dan lada hitam untuk tenaga berpanjangan.",
+    ["600g ayam (lumur garam kunyit & goreng separuh masak)", "5 sudu besar kicap manis & 1.5 sudu besar lada hitam tumbuk", "1 biji bawang besar (hiris bulat), 3 ulas bawang putih & 1 inci halia (hiris)", "1 biji capsicum atau cili merah & 1/2 cawan air", "Garam secukup rasa"],
+    ["Tumis bawang putih dan halia hingga naik bau.", "Tuang kicap manis, lada hitam dan 1/2 cawan air; biarkan mendidih.", "Masukkan ayam goreng, bawang besar dan capsicum.", "Kacau rata selama 3 minit hingga kuah memekat dan hidang."]],
+  ["d", "Daging bulgogi", "Perapan buah/bawang yang melembutkan daging secara semula jadi & kaya zat besi.",
+    ["500g daging lembu (hiris sangat nipis)", "4 sudu besar kicap cair/manis, 1 sudu besar sos tiram & 1 sudu kecil minyak bijan", "1/2 biji bawang besar & 3 ulas bawang putih (parut/kisar halus)", "1 sudu besar gula perang/madu & 1 sudu kecil lada hitam", "Bijan sangai & daun bawang hiris"],
+    ["Perap hirisan daging nipis dengan semua bahan selama 20 minit.", "Panaskan kuali leper dengan sedikit minyak, masak daging atas api besar selama 4–5 minit.", "Kacau pantas sehingga daging berkaramel lembut dan kuah kering.", "Taburkan bijan sangai serta daun bawang; sedia dihidang bersama salad dan nasi."]],
+  ["a", "Tomyam ayam", "Serai, lengkuas dan daun limau purut kaya antioksidan serta menyegarkan badan.",
+    ["500g isi ayam (potong kecil)", "2 sudu besar pes tomyam & 1 batang serai (ketuk)", "3 hiris lengkuas, 4 helai daun limau purut & 2 biji tomato (belah 4)", "Bunga kubis, lobak merah & cendawan tiram", "1 liter air, 2 biji limau nipis (jus) & daun ketumbar"],
+    ["Didihkan air bersama serai, lengkuas, daun limau purut dan pes tomyam.", "Masukkan isi ayam dan sayur-sayuran keras (lobak merah, bunga kubis); masak 6 minit.", "Masukkan cendawan dan tomato; masak 2 minit lagi.", "Tutup api, perah jus limau nipis dan tabur daun ketumbar."]],
+  ["i", "Ikan masak masam manis", "Vitamin C daripada nenas, tomato dan capsicum membantu penyerapan nutrisi.",
+    ["4–5 ekor ikan kembung atau selar (lumur garam kunyit & tepung jagung)", "3 sudu besar sos tomato, 2 sudu besar sos cili & 1 sudu besar sos tiram", "1/2 cawan nenas dadu, 1 biji tomato dadu & 1 biji bawang besar (dadu)", "3 ulas bawang putih (cincang) & 1/2 cawan air", "Garam & gula secukup rasa"],
+    ["Goreng ikan hingga garing keemasan dan susun di atas pinggan.", "Tumis bawang putih hingga wangi, masukkan sos tomato, sos cili, sos tiram dan air.", "Masukkan nenas, tomato dan bawang besar; perasakan dan masak hingga kuah pekat.", "Curahkan kuah masam manis ke atas ikan goreng."]],
+  ["a", "Ayam teriyaki", "Sajian mesra kanak-kanak tanpa pedas dengan protein tulen yang lazat.",
+    ["600g isi ayam bahagian paha (potong kiub)", "4 sudu besar kicap manis, 2 sudu besar sos tiram & 1 sudu besar madu", "2 ulas bawang putih & 1 inci halia (parut halus)", "1 sudu kecil minyak bijan & 1/2 cawan air", "Bijan sangai & brokoli/sawi celur sebagai pelengkap"],
+    ["Masak isi ayam di dalam kuali dengan sedikit minyak hingga keperangan.", "Tuangkan campuran kicap, sos tiram, madu, bawang putih, halia dan air.", "Renihkan dengan api sederhana hingga kuah memekat berkilat menyaluti ayam.", "Taburkan bijan sangai dan hidangkan bersama sayur hijau celur."]],
+  ["d", "Daging masak stew kentang", "Hidangan satu periuk lengkap protein daging, karbohidrat kentang & serat lobak.",
+    ["500g daging lembu (potong kiub)", "2 biji kentang & 1 batang lobak merah (potong besar)", "2 sudu besar sos tomato, 2 sudu besar sos tiram & 1 sudu kecil lada hitam", "1 biji bawang besar (belah 4), 3 ulas bawang putih & 1 batang kayu manis", "2.5 cawan air & garam"],
+    ["Tumis bawang besar, bawang putih dan kayu manis hingga wangi, masukkan daging dan perang seketika.", "Masukkan sos tomato, sos tiram, lada hitam dan air; reneh hingga daging lembut.", "Masukkan kentang dan lobak merah; masak 12 minit lagi hingga empuk.", "Perasakan dengan garam dan hidangkan panas."]],
+  ["a", "Ayam goreng berempah", "Serai, ketumbar dan jintan membekalkan minyak pati semula jadi yang harum.",
+    ["600g ayam (potong 10)", "2 batang serai, 1 inci halia, 1 inci lengkuas & 4 ulas bawang putih (kisar)", "1 sudu besar serbuk ketumbar, 1 sudu kecil serbuk jintan manis & 1 sudu besar serbuk kari", "1 sudu besar tepung beras & 2 tangkai daun kari", "Garam & minyak untuk menggoreng"],
+    ["Gaul ayam dengan semua bahan kisar, serbuk rempah, tepung beras dan garam; perap 20 minit.", "Panaskan minyak dan goreng ayam dengan api sederhana hingga masak garing.", "Masukkan daun kari di saat akhir gorengan supaya rangup wangi.", "Toskan minyak dan hidang panas."]],
+  ["i", "Ikan kari hijau / berempah", "Kaya Omega-3 dan herba segar yang membantu menurunkan keradangan.",
+    ["4–5 ekor ikan kembung atau potongan tenggiri", "2 sudu besar serbuk kari ikan & 1 sudu kecil serbuk kunyit", "200ml santan, 1 batang serai (titik) & 3 helai daun limau purut", "5 batang bendi & 1 biji tomato", "4 biji bawang merah, 2 ulas bawang putih & garam"],
+    ["Tumis bawang hiris dan serai hingga naik bau, masukkan serbuk kari dan kunyit.", "Tuang 1 cawan air dan santan; kacau perlahan hingga mendidih.", "Masukkan ikan, bendi dan daun limau purut; masak 7 minit.", "Masukkan tomato dan garam; tutup api selepas 2 minit."]],
+  ["a", "Ayam masak sambal hijau", "Cili hijau segar membekalkan vitamin C tinggi tanpa rasa terlalu pedas.",
+    ["600g ayam (lumur garam kunyit & goreng separuh masak)", "8 biji cili hijau besar, 5 biji cili padi hijau & 1 biji tomato hijau/muda (tumbuk kasar)", "5 biji bawang merah & 3 ulas bawang putih (tumbuk kasar)", "2 helai daun limau purut & 1 sudu besar air limau nipis", "Garam & sedikit gula"],
+    ["Tumis bahan tumbuk hijau dan daun limau purut hingga wangi dan cili masak.", "Perasakan dengan garam, sedikit gula dan air limau nipis.", "Masukkan ayam goreng dan gaul rata selama 3 minit.", "Angkat dan sedia dihidang."]],
+  ["d", "Daging goreng halia & daun bawang", "Sangat pantas dimasak; halia dan daun bawang bantu penghadaman malam.",
+    ["500g daging lembu (hiris nipis)", "2 inci halia muda (hiris batang mancis) & 3 ulas bawang putih (ketuk)", "3 tangkai daun bawang (potong 1.5 inci)", "3 sudu besar sos tiram, 1 sudu besar kicap cair & 1 sudu kecil minyak bijan", "1 sudu kecil tepung jagung (bancuh air)"],
+    ["Goreng hirisan daging dalam kuali panas hingga berubah warna dan lembut.", "Masukkan halia dan bawang putih; tumis 1 minit hingga naik bau.", "Tuang sos tiram, kicap cair, minyak bijan dan air tepung jagung.", "Masukkan daun bawang, kacau pantas 30 saat dan angkat."]],
+  ["i", "Ikan sambal petai / bendi", "Serat tinggi daripada bendi membantu kawal gula darah & pencernaan.",
+    ["4–5 ekor ikan selar atau kembung (goreng garam kunyit)", "6 batang bendi (potong serong & celur/goreng sebentar)", "4 sudu besar cili kisar, 1 biji bawang besar & 3 ulas bawang putih (kisar)", "1 sudu besar air asam jawa", "Garam & gula secukup rasa"],
+    ["Tumis bahan kisar dan cili kisar hingga pecah minyak.", "Masukkan air asam jawa, garam dan gula; masak hingga sambal pekat.", "Masukkan bendi dan ikan goreng; gaul perlahan supaya sambal sekata.", "Hidangkan panas bersama nasi putih."]],
+  ["a", "Sup ayam cendawan", "Cendawan membekalkan beta-glukan dan vitamin D untuk menguatkan imuniti.",
+    ["500g ayam (potong kecil)", "1 pek cendawan tiram atau cendawan butang (carik/hiris)", "1 batang lobak merah, 3 ulas bawang putih & 1 inci halia (ketuk)", "1.2 liter air & 1 sudu kecil minyak bijan", "Daun sup, bawang goreng, garam & lada sulah"],
+    ["Didihkan air bersama ayam, bawang putih dan halia selama 15 minit.", "Masukkan lobak merah dan cendawan; reneh selama 6 minit.", "Perasakan dengan garam, lada sulah dan minyak bijan.", "Taburkan daun sup dan bawang goreng sebelum dihidang."]],
+  ["d", "Daging rendang minang", "Rempah lengkuas dan serai kaya antioksidan yang melindungi sel tubuh.",
+    ["500g daging lembu (potong kiub)", "250ml santan pekat & 2 sudu besar kerisik", "2 sudu besar cili kisar, 6 biji bawang merah, 4 ulas bawang putih, halia & lengkuas (kisar)", "2 batang serai, 1 helai daun kunyit & 3 helai daun limau purut", "1 keping asam gelugur, garam & gula melaka"],
+    ["Masak daging bersama bahan kisar, serai dan santan di dalam kuali hingga daging lembut.", "Masukkan kerisik, asam gelugur, garam dan gula melaka.", "Masak dengan api perlahan sambil dikacau hingga kuah kering berminyak.", "Taburkan hirisan daun kunyit dan daun limau purut."]],
+  ["i", "Ikan goreng tepung rangup & sos thai", "Protein ikan yang rangup di luar dan lembut di dalam untuk anak-anak.",
+    ["500g isi ikan dori/siakap atau ikan kembung (gaul garam & lada sulah)", "4 sudu besar tepung jagung + 2 sudu besar tepung gandum (salutan kering)", "4 sudu besar sos cili Thai", "1 biji timun & 1 biji tomato (potong dadu kecil)", "Minyak untuk menggoreng"],
+    ["Salutkan ikan dengan campuran tepung kering hingga rata.", "Goreng dalam minyak panas hingga garing keemasan dan toskan.", "Susun di atas pinggan bersama timun dan tomato dadu.", "Hidangkan bersama sos cili Thai sebagai pencicah."]],
+  ["a", "Ayam masak lemang / opor", "Kuah berempah ringan tanpa cili yang harum ketumbar dan jintan.",
+    ["600g ayam (potong 10)", "250ml santan & 1 sudu besar kerisik", "1 sudu besar ketumbar, 1 sudu kecil jintan manis, 5 biji bawang merah, 3 ulas bawang putih & lengkuas (kisar)", "2 batang serai (titik) & rempah 4 sekawan", "Garam & sedikit gula"],
+    ["Tumis rempah 4 sekawan, serai dan bahan kisar hingga naik bau wangi.", "Masukkan ayam dan kacau hingga kecut.", "Tuang santan dan kerisik; masak dengan api sederhana hingga kuah memekat.", "Perasakan dengan garam dan gula secukup rasa."]],
+  ["a", "Bubur ayam berempah", "Sajian malam yang sangat mudah dihadam, hangat dan memulihkan tenaga.",
+    ["1.5 cawan beras (basuh bersih)", "400g isi ayam (rebus & carik halus)", "1.5 liter air rebusan ayam & 1 inci halia (hiris halus)", "Kacang tanah goreng, bawang goreng, daun sup & daun bawang", "Sambal kicap cili padi & garam"],
+    ["Masak beras bersama air rebusan ayam dan hirisan halia dengan api sederhana sambil dikacau hingga menjadi bubur lembut.", "Perasakan bubur dengan garam secukup rasa.", "Cedok bubur ke dalam mangkuk dan susun isi ayam carik di atasnya.", "Taburkan kacang tanah, daun sup, bawang goreng dan titikkan sambal kicap."]],
+  ["i", "Ikan masak asam rebus", "Bebas minyak sepenuhnya; asam gelugur dan serai bantu segarkan badan.",
+    ["4–5 ekor ikan kembung atau selar segar", "3 sudu besar cili kisar, 5 biji bawang merah & 1/2 inci belacan (kisar)", "2 batang serai (titik) & 2 keping asam gelugur", "5 batang bendi & seikat daun kesum", "800ml air & garam"],
+    ["Masukkan air, bahan kisar, serai dan asam gelugur ke dalam periuk; didihkan 5 minit.", "Masukkan ikan, bendi dan daun kesum.", "Perasakan dengan garam secukup rasa.", "Masak selama 7 minit hingga ikan masak sempurna dan hidang panas."]],
+  ["d", "Daging masak kari kering", "Zat besi tinggi daripada daging bersama rempah kari yang menghangatkan.",
+    ["500g daging lembu (hiris nipis)", "3 sudu besar serbuk kari daging & 1 sudu besar cili kisar", "5 biji bawang merah, 3 ulas bawang putih & 1 inci halia (kisar)", "2 tangkai daun kari & 1 batang serai", "1/2 cawan santan pekat & garam"],
+    ["Tumis serai, daun kari, bahan kisar dan serbuk kari hingga pecah minyak.", "Masukkan daging dan 1 cawan air; masak hingga daging empuk.", "Tuang santan pekat dan garam; teruskan memasak hingga kuah kering bersalut pada daging.", "Angkat dan hidangkan panas."]],
+  ["a", "Ayam masak kicap madu", "Gabungan madu asli dan bawang putih yang meningkatkan ketahanan tubuh.",
+    ["600g ayam (lumur garam kunyit & goreng separuh masak)", "4 sudu besar kicap manis & 2 sudu besar madu", "4 ulas bawang putih (ketuk), 1 biji bawang besar (hiris) & 1 inci halia (hiris)", "1 sudu besar sos tiram & 1/2 cawan air", "Bijan sangai (pilihan)"],
+    ["Tumis bawang putih dan halia hingga wangi.", "Masukkan kicap manis, madu, sos tiram dan air; biarkan mendidih.", "Masukkan ayam goreng dan bawang besar; gaul rata hingga kuah berkilat.", "Taburkan bijan dan sedia dihidang."]],
+  ["i", "Ikan kerabu mangga / timun", "Ulaman timun rangup dan perahan limau kaya serat serta vitamin C.",
+    ["4–5 ekor ikan kembung (goreng garing & ambil isi atau hidang seekor)", "1 batang timun (sagat halus) & 1/2 biji lobak merah (sagat)", "4 biji bawang merah, 4 biji cili padi & 1 batang serai (hiris sangat halus)", "2 biji limau kasturi (jus), 1 sudu besar sos ikan/garam & 1 sudu kecil gula", "Kacang tanah tumbuk"],
+    ["Satukan timun sagat, lobak merah, bawang merah, cili padi dan serai dalam mangkuk.", "Perahkan jus limau kasturi, masukkan sos ikan/garam dan gula; gaul rata.", "Curahkan kerabu segar ke atas ikan goreng garing dan tabur kacang tanah.", "Hidangkan segera supaya kekal rangup."]],
+  ["d", "Daging masak lemak putih sayur", "Hidangan lembut bersayur kubis dan lobak merah yang kaya serat.",
+    ["400g daging lembu (hiris nipis & rebus lembut)", "250ml santan segar & 1 cawan air rebusan daging", "4 biji bawang merah & 2 ulas bawang putih (hiris)", "1/4 biji kubis & 1 batang lobak merah (potong)", "1 biji cili merah (hiris) & garam"],
+    ["Didihkan santan cair bersama air rebusan daging, bawang hiris dan daging lembut.", "Masukkan lobak merah; masak 3 minit sebelum masukkan kubis dan cili merah.", "Tuang pati santan pekat dan garam sambil dikacau perlahan supaya tidak pecah minyak.", "Tutup api apabila sayur lembut rangup."]],
+  ["a", "Ayam goreng berempah madu", "Luar garing berempah, dalam kekal lembut berjus untuk seisi keluarga.",
+    ["600g ayam (potong 10)", "2 sudu besar sos tiram, 2 sudu besar madu & 1 sudu besar serbuk kari", "4 ulas bawang putih & 1 inci halia (kisar)", "2 sudu besar tepung jagung & 1 sudu kecil serbuk lada hitam", "Garam & minyak masak"],
+    ["Perap ayam bersama semua bahan selama 20 minit.", "Goreng dalam minyak sederhana panas hingga masak keperangan.", "Angkat, toskan minyak dan hidangkan bersama sos cili atau sambal kicap."]],
+  ["i", "Ikan masak taucu pedas", "Probiotik taucu semula jadi digabung pedas cili padi yang menyelerakan.",
+    ["4–5 ekor ikan selar atau kembung (goreng garam kunyit)", "2.5 sudu besar taucu & 5 biji cili padi (ketuk)", "1 biji bawang besar, 3 ulas bawang putih & 1 inci halia (hiris)", "1 sudu besar air asam jawa & 1 cawan air", "Sedikit gula"],
+    ["Tumis bawang besar, bawang putih dan halia hingga layu.", "Masukkan taucu dan cili padi; kacau 1 minit sebelum tuang air dan air asam jawa.", "Tambah sedikit gula dan masukkan ikan goreng.", "Renihkan 2 minit supaya kuah meresap ke dalam ikan."]],
+  ["d", "Daging sambal hijau", "Cili hijau segar dan bawang merah yang membangkitkan selera makan malam.",
+    ["500g daging lembu (rebus empuk & hiris nipis)", "8 biji cili hijau, 5 biji cili padi hijau & 5 biji bawang merah (tumbuk kasar)", "3 ulas bawang putih (tumbuk) & 1 helai daun limau purut", "1 sudu besar air limau nipis", "Garam & sedikit gula"],
+    ["Goreng hirisan daging rebus seketika dan ketepikan.", "Tumis bahan tumbuk hijau dan daun limau purut hingga wangi.", "Perasakan dengan garam, gula dan air limau nipis.", "Gaulkan daging ke dalam sambal hijau dan hidang panas."]],
+  ["a", "Ayam masak kurma telur", "Gabungan dua sumber protein (ayam & telur) dalam kuah berempah lembut.",
+    ["500g ayam & 4 biji telur rebus (kupas kulit)", "3 sudu besar rempah kurma (bancuh air)", "200ml santan & 1 biji kentang (belah 4)", "1 biji bawang besar, 3 ulas bawang putih, halia & rempah 4 sekawan", "1 biji tomato & garam"],
+    ["Tumis bahan hiris dan rempah 4 sekawan hingga naik bau, masukkan bancuhan rempah kurma.", "Masukkan ayam, kentang dan air; masak hingga empuk.", "Masukkan telur rebus, santan, tomato dan garam.", "Didihkan perlahan 5 minit sebelum tutup api."]],
+  ["i", "Ikan bakar sambal kicap", "Panggang bebas minyak dengan pencicah sambal kicap pedas manis.",
+    ["4–5 ekor ikan kembung atau cencaru (lumur garam kunyit)", "6 sudu besar kicap lemak manis", "6 biji cili padi & 3 ulas bawang putih (tumbuk)", "1 biji bawang besar (hiris) & 2 biji limau kasturi", "Daun pisang/foil untuk memanggang"],
+    ["Panggang ikan atas kuali leper hingga masak kedua-dua belah.", "Campurkan kicap manis, cili padi tumbuk, bawang putih, hirisan bawang besar dan jus limau.", "Hidangkan ikan bakar panas bersama sambal kicap."]],
+  ["d", "Nasi goreng daging", "Karbohidrat tenaga & hirisan daging empuk dalam satu hidangan lengkap.",
+    ["4 mangkuk nasi putih sejuk", "250g daging lembu (hiris nipis & rebus lembut)", "4 ulas bawang putih & 4 biji bawang merah (tumbuk)", "2 sudu besar sos tiram, 2 sudu besar kicap manis & 1 sudu kecil lada hitam", "Sawi hijau hiris & timun"],
+    ["Tumis bawang tumbuk hingga wangi, masukkan hirisan daging dan sawi.", "Masukkan nasi putih, sos tiram, kicap manis dan lada hitam.", "Goreng atas api besar hingga berasap dan sebati.", "Hidangkan panas bersama hirisan timun."]],
+  ["a", "Ayam masak merah madu", "Sajian istimewa penutup bulan yang kaya protein dan aroma rempah Melayu.",
+    ["600g ayam (lumur garam kunyit & goreng separuh masak)", "4 sudu besar cili kisar, 3 sudu besar sos tomato & 2 sudu besar madu", "2 biji bawang besar, 4 ulas bawang putih & 1 inci halia (kisar)", "1 batang serai & 1 biji tomato (belah 4)", "Garam & kacang pis (pilihan)"],
+    ["Tumis serai dan bahan kisar hingga naik bau, masukkan cili kisar hingga pecah minyak.", "Masukkan sos tomato, madu, sedikit air dan garam.", "Gaulkan ayam goreng dan tomato selama 5 minit hingga kuah bersalut cantik.", "Hidangkan panas bersama nasi putih atau nasi minyak."]]
+];
+
+// SIRI 4: CINA, THAI, INDIA & WESTERN RINGKAS (30 Lauk Berbeza!)
+const P4 = [
+  ["a", "Ayam Hainan kukus & sos halia (Cina)", "Rendah lemak & tinggi protein tulen dengan halia yang melancarkan peredaran darah.",
+    ["600g ayam (paha atau dada bertulang)", "3 inci halia muda (2 inci kisar halus, 1 inci ketuk untuk rebusan)", "4 ulas bawang putih (cincang halus) & 4 tangkai daun bawang (hiris halus)", "2 sudu besar kicap cair, 1 sudu besar minyak bijan & 1.5 liter air", "Timun hiris & sambal cili limau"],
+    ["Didihkan air bersama halia ketuk dan garam; masukkan ayam dan reneh perlahan 20 minit hingga masak, kemudian rendam seketika dalam air sejuk supaya isi lembut.", "Panaskan 3 sudu besar minyak masak dan tuang terus ke atas mangkuk berisi halia kisar, daun bawang hiris dan secubit garam untuk sos halia wangi.", "Potong ayam dan curahkan campuran kicap cair serta minyak bijan.", "Hidangkan bersama hirisan timun, sos halia dan kuah sup ayam."]],
+  ["i", "Ikan siakap / kembung stim Teochew (Cina)", "Sangat ringan dan segar; kaya Omega-3, vitamin C tomato dan probiotik sawi jeruk.",
+    ["1 ekor ikan siakap atau 4–5 ekor ikan kembung segar", "2 biji tomato (belah 4) & 3 keping sawi jeruk manis (hiris & bilas)", "2 inci halia (hiris halus), 3 ulas bawang putih & 2 biji cili merah (hiris)", "2 sudu besar kicap cair, 1 sudu besar sos tiram & 1 sudu kecil minyak bijan", "1/2 cawan air & daun ketumbar"],
+    ["Susun ikan di dalam bekas kukus bersama tomato, sawi jeruk dan hirisan halia.", "Campurkan kicap cair, sos tiram, minyak bijan dan air; tuang ke sekeliling ikan.", "Kukus selama 10–12 minit hingga ikan masak sempurna.", "Taburkan cili merah dan daun ketumbar sebelum dihidang panas."]],
+  ["a", "Chicken chop panggang lada hitam (Western)", "Protein tanpa tulang yang dipanggang kurang minyak bersama sayur kukus berserat.",
+    ["4–5 keping paha ayam tanpa tulang (buang kulit jika mahu lebih sihat)", "2 sudu besar sos tiram, 1 sudu besar kicap manis & 1 sudu kecil serbuk lada hitam", "3 ulas bawang putih (tumbuk) & 1 sudu kecil herba campuran (mixed herbs)", "2 biji kentang (potong wedges & bakar/air fry) & brokoli/lobak merah celur", "Sos lada hitam siap guna atau 1 sudu besar tepung jagung + lada hitam + air rebusan"],
+    ["Perap kepingan ayam dengan sos tiram, kicap manis, bawang putih, lada hitam dan herba selama 20 minit.", "Panggang di atas kuali leper atau dalam air fryer (180°C, 16–18 minit) hingga keperangan.", "Didihkan sos lada hitam bersama sedikit air dan lada hitam kasar hingga pekat.", "Hidangkan chicken chop bersama kentang bakar, sayur celur dan curahan sos lada hitam."]],
+  ["d", "Daging masak pad kra pao (Thai)", "Daun selasih (basil) kaya antioksidan eugenol & tinggi zat besi daripada daging.",
+    ["500g daging lembu cincang atau hiris sangat halus", "1 mangkuk daun selasih (Thai basil) segar", "5 ulas bawang putih & 6 biji cili padi (tumbuk kasar)", "2 sudu besar sos tiram, 1.5 sudu besar kicap manis & 1 sudu besar sos ikan", "1 sudu kecil gula & 1/3 cawan air"],
+    ["Tumis bawang putih dan cili padi tumbuk hingga naik bau wangi.", "Masukkan daging dan kacau atas api besar hingga air daging kering.", "Tuang sos tiram, kicap manis, sos ikan, gula dan sedikit air; kacau rata.", "Masukkan daun selasih, gaul pantas selama 30 saat hingga layu dan terus angkat."]],
+  ["a", "Ayam tikka masala ringkas (India)", "Rempah garam masala, kunyit dan yogurt membekalkan probiotik serta antiradang.",
+    ["600g isi ayam (potong kiub)", "3 sudu besar yogurt asli (plain yogurt) & 1 sudu besar serbuk garam masala", "1 sudu kecil serbuk kunyit, 1 sudu kecil serbuk cili & 3 sudu besar puri tomato", "1 biji bawang besar, 4 ulas bawang putih & 1 inci halia (kisar)", "1/2 cawan susu cair/santan & daun ketumbar"],
+    ["Perap isi ayam dengan yogurt, garam masala, kunyit dan garam selama 20 minit.", "Masak ayam dalam kuali dengan sedikit minyak hingga keperangan dan ketepikan.", "Tumis bahan kisar hingga wangi, masukkan puri tomato, serbuk cili dan sedikit air.", "Masukkan ayam dan susu cair; renihkan 5 minit hingga kuah pekat berkrim."]],
+  ["i", "Pan-seared ikan dori lemon butter (Western)", "Asid lemak Omega-3 ikan digabung vitamin C perahan lemon segar untuk kesihatan jantung.",
+    ["500g filet ikan dori atau siakap (lap kering & tabur garam + lada hitam)", "2 sudu besar mentega & 1 sudu besar minyak zaitun/masak", "3 ulas bawang putih (cincang halus) & 1 biji lemon (ambil jus & parut sedikit kulit)", "1 sudu kecil herba parsley kering atau daun ketumbar cincang", "Kentang lenyek atau sayur campur tumis mentega sebagai pelengkap"],
+    ["Panaskan minyak dan 1 sudu mentega atas kuali leper; goreng filet ikan 3–4 minit setiap belah hingga keemasan, angkat.", "Dalam kuali sama, cairkan baki mentega dan tumis bawang putih hingga wangi.", "Perahkan jus lemon, masukkan parsley dan secubit garam.", "Curahkan sos lemon butter ke atas filet ikan dan hidang segera."]],
+  ["a", "Ayam masak gajus ala Cina (Cina)", "Kacang gajus membekalkan lemak mono-tak-tepu baik untuk jantung & tenaga otak.",
+    ["500g isi ayam (potong dadu & gaul 1 sudu kecil tepung jagung)", "1/2 cawan kacang gajus panggang", "1 biji capsicum & 1 biji bawang besar (potong dadu)", "3 ulas bawang putih & 1 inci halia (hiris)", "3 sudu besar sos tiram, 1 sudu besar kicap manis & 1 sudu kecil minyak bijan"],
+    ["Tumis bawang putih dan halia hingga wangi, masukkan isi ayam dan goreng hingga masak.", "Tuang sos tiram, kicap manis, minyak bijan dan 1/3 cawan air.", "Masukkan capsicum dan bawang besar; kacau 2 minit supaya kekal rangup.", "Masukkan kacang gajus panggang, gaul rata dan angkat."]],
+  ["d", "Spaghetti bolognese daging (Western)", "Likopena tomato dimasak bersama protein daging dan karbohidrat tenaga untuk keluarga.",
+    ["1 pek spaghetti (rebus lembut dengan sedikit garam & minyak)", "400g daging lembu kisar", "1 tin sos pasta tomato tradisional & 2 biji tomato segar (cincang)", "1 biji bawang besar & 4 ulas bawang putih (cincang halus)", "1 batang lobak merah (cincang halus), 1 sudu kecil oregano kering & garam"],
+    ["Tumis bawang besar dan bawang putih hingga layu wangi.", "Masukkan daging kisar dan lobak merah; masak hingga daging keperangan.", "Tuang sos pasta tomato, tomato cincang, oregano dan 1/2 cawan air; reneh 12 minit.", "Perasakan dengan garam dan hidangkan di atas spaghetti hangat."]],
+  ["i", "Tomyam ikan & cendawan (Thai)", "Bebas santan dan rendah kalori; lengkuas dan serai menguatkan sistem ketahanan badan.",
+    ["4–5 ekor ikan kembung atau potongan ikan merah", "2 sudu besar pes tomyam & 2 batang serai (ketuk)", "4 hiris lengkuas, 5 helai daun limau purut & 1 pek cendawan tiram", "2 biji tomato (belah 4), 1 liter air & 2 biji limau nipis (jus)", "Daun ketumbar & 3 biji cili padi (ketuk)"],
+    ["Didihkan air bersama serai, lengkuas, daun limau purut dan pes tomyam selama 5 minit.", "Masukkan ikan dan cendawan; masak dengan api sederhana selama 6 minit.", "Masukkan tomato dan cili padi; masak 1 minit lagi.", "Tutup api, perah jus limau nipis dan tabur daun ketumbar."]],
+  ["a", "Ayam varuval berempah (India)", "Rempah ketumbar, jintan dan lada hitam membantu pencernaan dan membuang angin.",
+    ["600g ayam (potong kecil)", "2 sudu besar serbuk kari daging, 1 sudu kecil serbuk ketumbar & 1 sudu kecil lada hitam", "5 biji bawang merah, 3 ulas bawang putih & 1 inci halia (kisar)", "3 tangkai daun kari & 4 tangkai cili kering (gunting)", "1 biji tomato (cincang), 1/2 cawan air & garam"],
+    ["Tumis daun kari, cili kering dan bahan kisar hingga naik bau wangi.", "Masukkan serbuk kari, serbuk ketumbar dan lada hitam bersama sedikit air; masak hingga pecah minyak.", "Masukkan ayam dan tomato; gaul rata dan masak hingga air ayam menyusut.", "Teruskan memasak dengan api sederhana hingga kuah kering bersalut pada ayam."]],
+  ["d", "Daging masak brokoli sos tiram (Cina)", "Brokoli kaya vitamin C, K dan sulforaphane manakala daging membekalkan zat besi.",
+    ["500g daging lembu (hiris nipis & perap 1 sudu besar sos tiram + 1 sudu kecil tepung jagung)", "1 jambak brokoli (potong kecil & celur 1 minit dalam air mendidih)", "4 ulas bawang putih & 1 inci halia (hiris)", "2 sudu besar sos tiram, 1 sudu besar kicap cair & 1 sudu kecil minyak bijan", "1/2 cawan air"],
+    ["Goreng hirisan daging dalam kuali panas selama 3 minit hingga empuk dan ketepikan.", "Tumis bawang putih dan halia hingga keemasan.", "Tuang sos tiram, kicap cair, minyak bijan dan air; biarkan mendidih.", "Masukkan daging dan brokoli celur; gaul pantas 1 minit dan hidang."]],
+  ["a", "Phad Thai ayam & telur (Thai)", "Gabungan protein ayam, telur, tauge rangup dan kacang tanah yang seimbang.",
+    ["1 pek kuetiau halus/pad thai (rendam lembut & toskan)", "300g isi ayam (hiris nipis) & 3 biji telur ayam", "3 ulas bawang putih (cincang) & 2 sudu besar udang kering/bilis tumbuk (pilihan)", "3 sudu besar sos ikan, 2 sudu besar air asam jawa & 2 sudu besar gula melaka/perang", "Tauge, daun kucai, kacang tanah tumbuk & limau nipis"],
+    ["Tumis bawang putih hingga wangi, masukkan isi ayam dan goreng hingga masak.", "Tolak ke tepi kuali, pecahkan telur dan hancurkan.", "Masukkan kuetiau bersama sos ikan, air asam jawa dan gula; gaul rata hingga lembut.", "Masukkan tauge dan daun kucai, gaul 30 saat dan hidang bersama kacang tanah serta limau nipis."]],
+  ["i", "Fish & chips panggang / rangup & coleslaw (Western)", "Protein ikan tanpa tulang bersama salad kubis dan lobak merah yang kaya serat.",
+    ["500g filet ikan dori (potong memanjang & lumur garam + lada sulah)", "1 cawan serbuk roti (breadcrumbs) & 1 biji telur (pukul untuk salutan)", "2 biji kentang (potong jejari fries & bakar dalam air fryer/oven)", "1 cawan kubis & 1/2 batang lobak merah (sagat halus untuk coleslaw)", "2 sudu besar mayonis & 1 sudu kecil jus lemon"],
+    ["Celup filet ikan ke dalam telur, kemudian salutkan dengan serbuk roti hingga rata.", "Bakar dalam air fryer (190°C selama 12–14 minit) atau goreng hingga keemasan.", "Gaulkan kubis sagat, lobak merah, mayonis, jus lemon dan secubit garam untuk coleslaw.", "Hidangkan ikan rangup bersama kentang dan coleslaw segar."]],
+  ["a", "Ayam tandoori air fryer / kuali (India)", "Kaedah panggang bebas minyak dengan perapan yogurt dan rempah antioksidan tinggi.",
+    ["5 ketul paha atau dada ayam (kelar isinya)", "4 sudu besar yogurt asli & 2 sudu besar rempah tandoori", "1 sudu kecil serbuk kunyit, 1 sudu kecil serbuk cili & 1 sudu besar jus limau nipis", "4 ulas bawang putih & 1 inci halia (kisar halus)", "Garam & hirisan bawang besar + timun sebagai pelengkap"],
+    ["Gaul ayam bersama yogurt, rempah tandoori, bahan kisar, jus limau dan garam; perap 30 minit.", "Bakar di dalam air fryer (185°C selama 20 minit) atau panggang dalam kuali bertutup.", "Sapu sedikit minyak/mentega cair di pertengahan masa supaya tidak kering.", "Hidangkan panas bersama salad bawang besar, timun dan limau nipis."]],
+  ["d", "Daging stim halia & kicap cair (Cina)", "Sangat lembut di perut tanpa minyak gorengan; kaya zat besi dan zink.",
+    ["450g daging lembu (hiris sangat nipis melawan urat)", "2 inci halia muda (hiris halus batang mancis) & 3 ulas bawang putih (cincang)", "2 sudu besar kicap cair, 1 sudu besar sos tiram & 1 sudu kecil minyak bijan", "1 sudu besar tepung jagung & 1/2 sudu kecil lada sulah", "Daun bawang hiris"],
+    ["Gaul hirisan daging nipis dengan semua bahan perapan (kecuali daun bawang) selama 15 minit.", "Ratakan daging di dalam pinggan tahan panas dan kukus selama 12–15 minit hingga empuk.", "Taburkan hirisan daun bawang segar di atasnya.", "Hidangkan panas bersama nasi putih."]],
+  ["a", "Kari hijau ayam Thai (Thai)", "Herba serai, daun limau purut dan terung/bendi membekalkan fitonutrien dan serat.",
+    ["500g isi ayam (potong kecil)", "2.5 sudu besar pes kari hijau Thai", "250ml santan & 1 cawan air", "4 helai daun limau purut, 1 batang serai (titik) & daun selasih", "1 biji terung bulat atau 6 batang bendi & sos ikan/garam"],
+    ["Tumis pes kari hijau dengan 3 sudu besar santan pekat hingga naik bau wangi.", "Masukkan isi ayam dan kacau hingga berubah warna.", "Tuang baki santan, air, serai, daun limau purut dan sayur terung/bendi; masak 8 minit.", "Perasakan dengan sos ikan/garam, masukkan daun selasih dan tutup api."]],
+  ["d", "Beef stroganoff cendawan ringkas (Western)", "Cendawan butang kaya vitamin B & selenium digabung daging lembu lembut.",
+    ["500g daging lembu (hiris nipis)", "1 pek cendawan butang (hiris) & 1 biji bawang besar (cincang)", "2 ulas bawang putih (cincang) & 1 sudu besar mentega", "2 sudu besar sos tiram/worcestershire, 1 sudu kecil serbuk lada hitam & 1 sudu besar tepung gandum", "1 cawan air rebusan daging + 3 sudu besar yogurt asli/susu segar"],
+    ["Cairkan mentega, goreng hirisan daging seketika hingga keperangan dan ketepikan.", "Tumis bawang besar, bawang putih dan cendawan hingga layu.", "Taburkan tepung gandum, kacau rata sebelum tuang air rebusan, sos dan lada hitam.", "Masukkan daging semula dan kacau dengan yogurt/susu selama 2 minit; hidang dengan nasi atau pasta."]],
+  ["i", "Ikan masak masala berempah (India)", "Kaya Omega-3 dan kunyit yang membantu mengurangkan keradangan dalam badan.",
+    ["4–5 ekor ikan kembung atau potongan tenggiri (lumur garam kunyit & goreng separuh masak)", "2 sudu besar serbuk kari ikan & 1 sudu kecil garam masala", "2 biji tomato (cincang halus) & 1 biji bawang besar (hiris)", "3 ulas bawang putih, 1 inci halia (kisar) & 2 tangkai daun kari", "1 cawan air & garam"],
+    ["Tumis bawang hiris, bahan kisar dan daun kari hingga keemasan.", "Masukkan serbuk kari, garam masala dan tomato cincang; masak hingga tomato hancur pekat.", "Tuang 1 cawan air dan garam; biarkan mendidih.", "Masukkan ikan dan masak perlahan selama 5 minit hingga kuah meresap."]],
+  ["a", "Sup ayam jagung & telur (Cina)", "Sangat mudah dihadam, kaya protein berganda dan serat jagung manis.",
+    ["400g isi ayam (cincang halus atau carik)", "1 tin kecil jagung manis berkrim (sweet cream corn)", "2 biji telur ayam (pukul ringan) & 1 inci halia (ketuk)", "1.2 liter air rebusan ayam & 2 sudu besar tepung jagung (bancuh air)", "1 sudu kecil minyak bijan, lada sulah, garam & daun bawang"],
+    ["Didihkan air rebusan bersama halia dan isi ayam selama 8 minit.", "Masukkan jagung manis berkrim, garam dan lada sulah.", "Tuang bancuhan tepung jagung untuk memekatkan sup, kemudian tuang telur secara perlahan sambil dikacau.", "Titiskan minyak bijan dan tabur daun bawang sebelum dihidang."]],
+  ["a", "Ayam pandan / goreng serai Thai (Thai)", "Herba serai dan daun pandan memberi aroma semula jadi yang menyelerakan.",
+    ["600g isi ayam (potong ketulan sederhana)", "3 batang serai (kisar halus) & 4 ulas bawang putih (kisar)", "2 sudu besar sos tiram, 1 sudu besar sos ikan & 1 sudu besar madu/gula", "1 sudu kecil serbuk lada sulah & 1 sudu besar tepung jagung", "Daun pandan (untuk balut jika suka) & minyak masak"],
+    ["Perap ketulan ayam dengan semua bahan selama 25 minit.", "Balut dengan daun pandan atau goreng terus dalam minyak sederhana panas hingga masak keperangan.", "Angkat, toskan minyak dan hidangkan bersama sos cili Thai."]],
+  ["d", "Meatball panggang & sos kentang lenyek (Western)", "Bebola daging buatan sendiri yang tinggi protein dan bebas bahan pengawet.",
+    ["500g daging lembu kisar", "1/2 biji bawang besar (cincang halus), 2 ulas bawang putih & 3 sudu besar serbuk roti", "1 biji telur, 1 sudu kecil lada hitam & garam (untuk adunan bebola)", "3 biji kentang (rebus empuk & lenyek dengan sedikit mentega + susu)", "Sos lada hitam/gravy coklat untuk curahan"],
+    ["Gaul daging kisar bersama bawang cincang, serbuk roti, telur, lada hitam dan garam; bulatkan menjadi bebola.", "Bakar dalam air fryer (180°C selama 15 minit) atau masak atas kuali hingga keperangan.", "Lenyek kentang rebus bersama mentega dan susu hingga gebu.", "Hidangkan bebola daging di atas kentang lenyek bersama sos gravy panas."]],
+  ["i", "Ikan goreng rangup sambal mangga / epal Thai (Thai)", "Buah masam manis segar membekalkan vitamin C tinggi dan enzim penghadaman.",
+    ["4–5 ekor ikan kembung atau 1 ekor siakap (lumur garam kunyit & goreng garing)", "1 biji mangga muda atau epal hijau (sagat halus)", "5 biji bawang merah, 4 biji cili padi & 1 batang serai (hiris halus)", "2 biji limau kasturi (jus), 1 sudu besar sos ikan & 1 sudu kecil gula", "Kacang tanah tumbuk"],
+    ["Goreng ikan hingga garing keemasan dan letakkan di atas pinggan.", "Gaulkan mangga/epal sagat bersama bawang merah, cili padi, serai, sos ikan, gula dan jus limau.", "Curahkan kerabu mangga segar ke atas ikan goreng.", "Taburkan kacang tanah tumbuk dan hidang segera."]],
+  ["a", "Ayam keema kacang pis (India)", "Gabungan protein ayam cincang, serat kacang pis dan rempah jintan yang menyihatkan.",
+    ["500g ayam kisar/cincang", "1 cawan kacang pis hijau", "1 biji bawang besar, 4 ulas bawang putih & 1 inci halia (kisar)", "2 sudu besar serbuk kari daging, 1 sudu kecil serbuk jintan manis & 2 biji tomato (cincang)", "1/2 cawan air, garam & daun ketumbar"],
+    ["Tumis bahan kisar hingga keperangan wangi.", "Masukkan serbuk kari, jintan manis dan tomato; masak hingga pecah minyak.", "Masukkan ayam cincang dan kacau hingga berderai masak.", "Tuang kacang pis, 1/2 cawan air dan garam; masak 6 minit hingga kuah memekat."]],
+  ["d", "Kuetiau kungfu / ladna daging (Cina)", "Hidangan satu pinggan lengkap sayur sawi, lobak merah, telur dan protein daging.",
+    ["1 pek kuetiau (gaul 1 sudu besar kicap manis & goreng sebentar dalam kuali)", "350g daging lembu (hiris nipis & rebus lembut)", "4 ulas bawang putih (ketuk), sawi hijau, lobak merah & bunga kubis", "2 sudu besar sos tiram, 1 sudu besar kicap cair & 2.5 cawan air rebusan daging", "2 sudu besar tepung jagung (bancuh air) & 1 biji telur (pukul ringan)"],
+    ["Susun kuetiau yang telah digoreng kilas di dalam pinggan hidangan.", "Tumis bawang putih hingga wangi, tuang air rebusan daging, sos tiram dan kicap cair.", "Masukkan daging dan sayur-sayuran; bila mendidih, tuang air tepung jagung supaya kuah pekat.", "Tuang telur perlahan sambil dikacau, kemudian curahkan kuah panas ke atas kuetiau."]],
+  ["a", "Ayam panggang rosemary & kentang (Western)", "Herba rosemary kaya antioksidan manakala kaedah panggang mengurangkan kalori.",
+    ["5 ketul paha ayam", "1 sudu besar daun rosemary kering/segar & 4 ulas bawang putih (tumbuk)", "2 sudu besar minyak zaitun/masak, 1 sudu besar jus lemon & 1 sudu kecil lada hitam", "2 biji kentang & 1 batang lobak merah (potong baji)", "Garam secukup rasa"],
+    ["Gaul ayam, kentang dan lobak merah bersama rosemary, bawang putih, minyak zaitun, jus lemon, lada hitam dan garam.", "Perap selama 20 minit supaya herba meresap.", "Bakar di dalam air fryer atau oven (190°C selama 22–25 minit) hingga kulit keperangan.", "Hidangkan panas terus dari dulang pembakar."]],
+  ["i", "Ikan masak stim asam boi / limau (Cina)", "Bebas minyak gorengan; gabungan asam boi dan halia menyegarkan deria rasa.",
+    ["4–5 ekor ikan kembung atau 1 ekor siakap segar", "4 biji asam boi putih (lenyek sedikit)", "2 inci halia (hiris halus), 3 ulas bawang putih (cincang) & 2 biji cili padi (hiris)", "1 biji tomato (belah 4), 1 sudu besar kicap cair & 1/2 cawan air", "Daun ketumbar & jus 1 biji limau kasturi"],
+    ["Letakkan ikan di dalam bekas kukus bersama asam boi, halia, bawang putih dan tomato.", "Tuangkan air dan kicap cair di sekeliling ikan.", "Kukus selama 10–12 minit hingga ikan masak lembut.", "Perahkan jus limau kasturi dan tabur daun ketumbar sebelum dihidang."]],
+  ["d", "Daging masak nam tok / salad daging bakar (Thai)", "Tinggi zat besi dengan herba pudina, serai dan perahan limau yang sangat segar.",
+    ["500g daging lembu (lumur sedikit garam & lada hitam, panggang masak & hiris nipis)", "5 biji bawang merah, 2 batang serai & daun pudina/ketumbar (hiris halus)", "2 sudu besar sos ikan, 3 biji limau nipis (jus) & 1 sudu kecil serbuk cili", "1 sudu besar beras sangai tumbuk (pilihan untuk aroma asli Thai)", "Daun salad & timun sebagai alas"],
+    ["Panggang daging di atas kuali leper hingga masak, rehatkan 5 minit dan hiris nipis.", "Satukan hirisan daging bersama bawang merah, serai, jus limau, sos ikan dan serbuk cili.", "Masukkan daun pudina dan ketumbar; gaul mesra.", "Hidangkan di atas daun salad segar."]],
+  ["a", "Ayam korma badam / gajus (India)", "Kuah berempah lembut tanpa pedas yang kaya mineral dan sesuai untuk anak-anak.",
+    ["600g ayam (potong 10)", "2.5 sudu besar rempah kurma & 2 sudu besar yogurt asli", "10 biji kacang gajus/badam (kisar halus dengan sedikit air untuk memekatkan kuah)", "1 biji bawang besar, 4 ulas bawang putih, 1 inci halia & rempah 4 sekawan", "1 biji kentang (belah 4) & garam"],
+    ["Tumis rempah 4 sekawan, bawang hiris dan halia hingga wangi.", "Masukkan rempah kurma dan ayam; kacau hingga ayam kecut.", "Masukkan kentang, yogurt, pes gajus/badam dan 1.5 cawan air.", "Masak dengan api sederhana hingga kentang empuk dan kuah berkrim."]],
+  ["a", "Macaroni goreng daging & sayur (Western-Melayu)", "Karbohidrat pasta bersama daging cincang dan sayur campur dalam satu kuali.",
+    ["1 pek makaroni (rebus lembut & toskan)", "300g daging lembu kisar", "3 sudu besar sos tomato, 2 sudu besar sos cili & 2 sudu besar sos tiram", "1 biji bawang besar & 4 ulas bawang putih (cincang)", "Sayur campur (lobak merah, kacang pis) & daun sup"],
+    ["Tumis bawang besar dan bawang putih hingga naik bau wangi.", "Masukkan daging kisar dan goreng hingga masak keperangan.", "Masukkan sayur campur, sos tomato, sos cili dan sos tiram; kacau rata.", "Masukkan makaroni rebus, gaul sebati selama 3 minit dan tabur daun sup."]],
+  ["i", "Nasi goreng ikan masin / bilis & ayam ala Cina (Cina)", "Wok hei harum bawang putih dengan protein ikan dan ayam untuk penutup bulan.",
+    ["4 mangkuk nasi putih sejuk", "200g isi ayam (potong dadu kecil) & 2 sudu besar ikan bilis goreng rangup", "4 ulas bawang putih (cincang) & 2 biji telur ayam", "2 sudu besar kicap cair, 1 sudu kecil minyak bijan & 1/2 sudu kecil lada sulah", "Kailan atau sawi hijau (hiris halus)"],
+    ["Tumis bawang putih hingga keemasan wangi, masukkan isi ayam dan goreng hingga masak.", "Tolak ke tepi, pecahkan telur dan hancurkan.", "Masukkan nasi putih, sayur hijau, kicap cair dan lada sulah; goreng atas api besar.", "Titiskan minyak bijan, tabur ikan bilis rangup dan hidangkan panas."]]
+];
+
+const SERIES = [
+  { id: 0, name: "Siri 1: Klasik Melayu", data: P1 },
+  { id: 1, name: "Siri 2: Kampung & Pesisir", data: P2 },
+  { id: 2, name: "Siri 3: Moden & Rimba", data: P3 },
+  { id: 3, name: "Siri 4: Cina, Thai, India & Western", data: P4 }
 ];
 
 // Lauk jimat (30 hari): ["Telur", nama lauk, khasiat, bahan-bahan, cara memasak]
@@ -1092,7 +1370,7 @@ const J = [
     ["Tumis bawang putih dan serai hingga naik bau, masukkan cili kisar.", "Tuang sos tiram, sos cili dan sedikit air.", "Masukkan sayur-sayuran dan daun limau purut; masak hingga sayur empuk rangup.", "Curahkan kuah paprik ke atas telur mata yang telah disusun."]],
   ["Telur", "Sup telur bawang", "Sangat ringan di perut, tinggi hidrasi & sesuai untuk memulihkan tenaga.",
     ["5–6 biji telur ayam (pukul ringan)", "2 biji bawang besar (hiris) & 4 ulas bawang putih (ketuk)", "1 biji kentang & 1 batang lobak merah (hiris nipis)", "1 liter air, 1 sudu kecil lada sulah & garam", "Daun sup & bawang goreng"],
-    ["Tumis bawang putih dan bawang besar dengan sedikit minyak hingga wangi.", "Tuang 1 liter air, masukkan kentang dan lobak merah; didihkan hingga empuk.", "Perlahankan api, tuang telur yang dipukul secara perlahan sambil dikacau membentuk jalur halus.", "Perasakan dengan garam, lada sulah, daun sup dan bawang goreng."]],
+    ["Tumis bawang putih dan bawang besar dengan sedikit minyak hingga wangi.", "Tuang 1 liter air, masukkan kentang dan lobak merah; didihkan hingga empuk.", "Perlahankan api, tuang telur yang dipukul secara perlahan sambil dikacau lembut.", "Perasakan dengan garam, lada sulah, daun sup dan bawang goreng."]],
   ["Telur", "Telur masak hitam", "Membekalkan riboflavin (Vitamin B2) yang menukar makanan kepada tenaga.",
     ["6–8 biji telur rebus (goreng seketika)", "4 sudu besar kicap pekat manis & 1 sudu besar sos tiram", "2 sudu besar cili kisar, 4 biji bawang merah, 3 ulas bawang putih & 1 inci halia (kisar)", "1 batang serai (titik) & 1 sudu kecil serbuk jintan manis", "1/2 cawan air & garam"],
     ["Tumis serai dan bahan kisar hingga pecah minyak.", "Masukkan kicap pekat, sos tiram, serbuk jintan dan air.", "Masukkan telur dan masak perlahan hingga kuah hitam pekat menyaluti telur.", "Perasakan jika perlu dan hidangkan panas."]],
@@ -1148,12 +1426,29 @@ const EX = [
   ["Stok beku simpanan", 80]
 ];
 
-function plan(p, up, ex) {
+// Susun semula 30 lauk mengikut pilihan siri bulan (s) dan kocokan (shf)
+function getRotatedArrays(s, shf) {
+  const baseP = SERIES[s] ? SERIES[s].data : P1;
+  if (!shf) return { P: baseP, J: J };
+  const idx = Array.from({ length: 30 }, (_, i) => i);
+  let seed = (shf * 9301 + s * 49297 + 233280) % 233280;
+  for (let i = 29; i > 0; i--) {
+    seed = (seed * 9301 + 49297) % 233280;
+    const j = Math.floor((seed / 233280) * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return {
+    P: idx.map(i => baseP[i]),
+    J: idx.map(i => J[i])
+  };
+}
+
+function plan(p, up, ex, P_arr, J_arr) {
   const f = p / 5, c = { Telur: 0, a: 0, i: 0, d: 0 };
-  const days = J.map((j, n) => {
+  const days = J_arr.map((j, n) => {
     const u = up.has(n);
-    c[u ? P[n][0] : j[0]]++;
-    return u ? P[n] : j;
+    c[u ? P_arr[n][0] : j[0]]++;
+    return u ? P_arr[n] : j;
   });
   const rows = [];
   const END = [7, 14, 21, 30];
@@ -1173,38 +1468,39 @@ function plan(p, up, ex) {
     if (qty > 0) rows.push([name, qty, lump ? price : qty * price, est, wk]);
   };
 
-  add("Beras Jasmine FairPrice 5kg", () => 0.075 * f, 9.2);
+  add("Beras Jasmine 5kg", () => 0.075 * f, 9.2);
   add("Sayur campur 1kg", () => 0.25 * f, 3.5, 1);
   add("Telur, dulang 30 biji", t => t === "Telur" ? f / 3 : 0, 6.45);
   add("Bawang besar Chef 700g", () => 0.2 * f / 0.7, 1.7);
   add("Bawang merah besar Chef 700g", () => 0.08 * f / 0.7, 2.2);
   add("Ayam beku 1kg", t => t === "a" ? f : 0, 6);
   add("Ikan kembung / selar 1kg", t => t === "i" ? 0.8 * f : 0, 9, 1);
-  add("Daging lembu beku halal 500g", t => t === "d" ? 1.2 * f : 0, 8.5, 1);
+  add("Daging lembu beku 500g", t => t === "d" ? 1.2 * f : 0, 8.5, 1);
   add("Rempah, santan, minyak, kicap (peruntukan)", () => 1 / 30, 12 * f, 1, 1);
   ex.forEach(([n, v]) => add(n, () => 1 / 30, v * f, 1, 1));
 
   return { days, rows, total: rows.reduce((s, r) => s + r[2], 0) };
 }
 
-function build(max, p) {
+function build(max, p, s = 0, shf = 0) {
+  const { P: P_arr, J: J_arr } = getRotatedArrays(s, shf);
   const up = new Set(), ex = [];
   for (let k = 0; k < 30; k++) {
     const n = (k * 7) % 30;
     up.add(n);
-    if (plan(p, up, ex).total > max) up.delete(n);
+    if (plan(p, up, ex, P_arr, J_arr).total > max) up.delete(n);
   }
   if (up.size === 30) {
     EX.forEach(e => {
-      if (plan(p, up, [...ex, e]).total <= max) ex.push(e);
+      if (plan(p, up, [...ex, e], P_arr, J_arr).total <= max) ex.push(e);
     });
   }
-  return { ...plan(p, up, ex), up: up.size };
+  return { ...plan(p, up, ex, P_arr, J_arr), up: up.size };
 }
 
 if (typeof document !== "undefined") {
   const DAYS = ["hari 1–7", "hari 8–14", "hari 15–21", "hari 22–30"];
-  let max = 300, p = 5, w = 0, done = {};
+  let max = 300, p = 5, w = 0, s = 0, shf = 0, done = {};
 
   try {
     const d = JSON.parse(localStorage.getItem("dapur"));
@@ -1212,19 +1508,25 @@ if (typeof document !== "undefined") {
       max = d.max;
       p = d.p;
       w = d.w;
+      s = d.s || 0;
+      shf = d.shf || 0;
       done = d.done || {};
     }
   } catch (e) {}
 
-  // Baca tetapan dari URL jika dikongsi oleh pasangan/keluarga (?b=300&p=4&w=0)
+  // Baca tetapan dari URL jika dikongsi oleh pasangan/keluarga (?b=300&p=4&w=0&s=1&shf=0)
   try {
     const params = new URLSearchParams(window.location.search);
     const qb = Number(params.get("b"));
     const qp = Number(params.get("p"));
     const qw = Number(params.get("w"));
+    const qs = Number(params.get("s"));
+    const qshf = Number(params.get("shf"));
     if (budgets.includes(qb)) max = qb;
-    if ([3, 4, 5].includes(qp)) p = qp;
+    if (paxList.includes(qp)) p = qp;
     if ([0, 1, 2, 3].includes(qw)) w = qw;
+    if ([0, 1, 2, 3].includes(qs)) s = qs;
+    if (!Number.isNaN(qshf) && qshf >= 0) shf = qshf;
   } catch (e) {}
 
   const syncUrl = () => {
@@ -1233,6 +1535,9 @@ if (typeof document !== "undefined") {
       url.searchParams.set("b", max);
       url.searchParams.set("p", p);
       url.searchParams.set("w", w);
+      url.searchParams.set("s", s);
+      if (shf > 0) url.searchParams.set("shf", shf);
+      else url.searchParams.delete("shf");
       window.history.replaceState({}, "", url.toString());
     } catch (e) {}
   };
@@ -1243,6 +1548,9 @@ if (typeof document !== "undefined") {
       url.searchParams.set("b", max);
       url.searchParams.set("p", p);
       url.searchParams.set("w", w);
+      url.searchParams.set("s", s);
+      if (shf > 0) url.searchParams.set("shf", shf);
+      else url.searchParams.delete("shf");
       return url.toString();
     } catch (e) {
       return window.location.href;
@@ -1276,13 +1584,12 @@ if (typeof document !== "undefined") {
   const save = () => {
     syncUrl();
     try {
-      localStorage.setItem("dapur", JSON.stringify({ max, p, w, done }));
+      localStorage.setItem("dapur", JSON.stringify({ max, p, w, s, shf, done }));
     } catch (e) {}
   };
 
   const $ = id => document.getElementById(id);
 
-  // Real quality food photos per dish category with clean fallback
   const photos = {
     a: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80",
     i: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80",
@@ -1312,10 +1619,11 @@ if (typeof document !== "undefined") {
   }
 
   function draw() {
-    const r = build(max, p), ok = r.total <= max;
+    const r = build(max, p, s, shf), ok = r.total <= max;
+    const seriesName = SERIES[s] ? SERIES[s].name : SERIES[0].name;
     $("total").textContent = "$" + r.total.toFixed(2);
     $("note").textContent = ok
-      ? `Baki $${(max - r.total).toFixed(2)}. ${r.up} hari lauk ayam, ikan atau daging; ${30 - r.up} hari lauk telur.`
+      ? `Baki $${(max - r.total).toFixed(2)}. ${r.up} hari lauk ayam, ikan atau daging; ${30 - r.up} hari lauk telur (${seriesName} • ${p} orang).`
       : `Bajet $${max} tak cukup untuk ${p} orang. Perlu tambah $${(r.total - max).toFixed(2)}, atau pilih bajet lebih tinggi.`;
 
     const from = w * 7, to = w === 3 ? 30 : from + 7;
@@ -1352,51 +1660,72 @@ if (typeof document !== "undefined") {
     }).join("");
 
     $("wa").href = "https://wa.me/?text=" + encodeURIComponent(
-      `Menu halal 30 hari (${p} orang)\n` +
+      `Menu 30 hari — ${seriesName} (${p} orang)\n` +
       `${r.days.map((d, i) => `${i + 1}. ${d[1]} — ${d[2]}`).join("\n")}\n\n` +
       `${[0, 1, 2, 3].map(k => `Belanja minggu ${k + 1} ($${sums[k].toFixed(2)}):\n${r.rows.filter(x => x[4][k][0] > 0).map(x => `- ${x[4][k][0]} x ${x[0]}`).join("\n")}`).join("\n\n")}\n` +
       `Anggaran $${r.total.toFixed(2)}\n\nBuka laman web interaktif: ${getShareUrl()}`
     );
 
     const shareUrl = getShareUrl();
-    $("shareSummaryText").textContent = `Tetapan aktif: Bajet $${max} • ${p} orang • Minggu ${w + 1}. Kongsi pautan terus ke WhatsApp isteri/keluarga:`;
+    $("shareSummaryText").textContent = `Aktif: ${seriesName} • Bajet $${max} • ${p} orang • Minggu ${w + 1}. Kongsi pautan terus ke WhatsApp keluarga:`;
     $("shareSiteWa").href = "https://wa.me/?text=" + encodeURIComponent(
-      `Assalamualaikum! Ini laman web Dapur Saya untuk pelan lauk halal 30 hari & senarai barang dapur FairPrice kita (Bajet $${max}, ${p} orang):\n${shareUrl}`
+      `Assalamualaikum! Ini laman web Dapur Saya (${seriesName}) untuk pelan lauk 30 hari & senarai barang dapur kita (Bajet $${max}, ${p} orang):\n${shareUrl}`
     );
   }
 
   $("copyLinkBtn").onclick = () => copyTextSafe(getShareUrl());
   $("shareTopBtn").onclick = () => copyTextSafe(getShareUrl());
   $("printPlanBtn").onclick = () => window.print();
+  $("shuffleBtn").onclick = () => {
+    shf = (shf + 1) % 999;
+    draw();
+    save();
+    showToast("🔀 Susunan 30 hari telah dikocok semula untuk variasi baharu!");
+  };
   $("copyListBtn").onclick = () => {
-    const r = build(max, p);
+    const r = build(max, p, s, shf);
     const sums = [0, 1, 2, 3].map(k => r.rows.reduce((t, x) => t + x[4][k][1], 0));
     const items = r.rows.filter(x => x[4][w][0] > 0).map(x => `- ${x[4][w][0]} x ${x[0]} ($${x[4][w][1].toFixed(2)})`).join("\n");
-    copyTextSafe(`Senarai Belanja FairPrice Minggu ${w + 1} (${DAYS[w]}) — $${sums[w].toFixed(2)}:\n${items}`);
+    copyTextSafe(`Senarai Belanja Minggu ${w + 1} (${DAYS[w]}) [${p} orang] — $${sums[w].toFixed(2)}:\n${items}`);
   };
   syncUrl();
 
   chips("budget", budgets, v => "$" + v, max, v => max = v);
-  chips("pax", [3, 4, 5], v => v + " orang", p, v => p = v);
+  chips("pax", paxList, v => v + " orang", p, v => p = v);
+  chips("series", [0, 1, 2, 3], v => SERIES[v].name, s, v => { s = v; shf = 0; });
   ["week", "shopweek"].forEach(id => chips(id, [0, 1, 2, 3], v => "Minggu " + (v + 1), w, v => w = v));
   $("list").onchange = e => {
-    done[e.target.dataset.k] = e.target.checked;
+    const k = e.target.dataset.k;
+    if (!k) return;
+    if (e.target.checked) done[k] = 1;
+    else delete done[k];
     save();
   };
 
-  // Modal interaksi untuk Bahan-bahan & Cara Memasak setiap hari
+  // Modal interaksi untuk Bahan-bahan & Cara Memasak setiap hari (diskalakan 3–10 orang)
+  const scaleIngredient = (text, pax) => {
+    const ratio = pax / 5;
+    if (Math.abs(ratio - 1) < 0.01) return text;
+    return text.replace(/(\d+(?:\.\d+)?)\s*(g|kg|ml|biji|ketul|ekor|keping|ulas|batang|sudu besar|sudu kecil|cawan|liter|pek|tin)\b/gi, (m, num, unit) => {
+      const val = parseFloat(num) * ratio;
+      const formatted = Number.isInteger(val) ? val : (val >= 10 ? Math.round(val) : Number(val.toFixed(1)));
+      return `${formatted} ${unit}`;
+    });
+  };
+
   const modal = $("recipeModal");
   const openRecipe = idx => {
-    const r = build(max, p);
+    const r = build(max, p, s, shf);
     const dish = r.days[idx];
     if (!dish) return;
     const [t, nama, khasiat, bahan, langkah] = dish;
-    $("modalMeta").textContent = `Hari ${idx + 1} • Lauk ${label[t]} • Anggaran ${p} Orang`;
+    const scaleNote = p !== 5 ? ` • Sukatan automatik ${(p / 5).toFixed(1)}× untuk ${p} orang` : "";
+    $("modalMeta").textContent = `Hari ${idx + 1} • Lauk ${label[t]} • Saiz Keluarga ${p} Orang`;
     $("modalTitle").textContent = nama;
     $("modalBenefit").innerHTML = `<strong>Khasiat:</strong> ${khasiat}`;
-    $("modalIngTitle").textContent = `Bahan-bahan memasak (${p} orang)`;
-    $("modalIng").innerHTML = bahan.map(b => `<li>${b}</li>`).join("");
-    $("modalSteps").innerHTML = langkah.map(s => `<li>${s}</li>`).join("");
+    $("modalIngTitle").textContent = `Bahan-bahan memasak (${p} orang${scaleNote})`;
+    $("modalIng").innerHTML = bahan.map(b => `<li>${scaleIngredient(b, p)}</li>`).join("");
+    $("modalSteps").innerHTML = langkah.map(st => `<li>${st}</li>`).join("");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
   };
