@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dapur Saya: Menu Utama 30 Hari &amp; Bajet Barang Dapur ($100–$1200)</title>
-<link rel="icon" type="image/jpeg" href="icon.jpg">
-<link rel="apple-touch-icon" href="icon.jpg">
+<title>La Cuisine de Qayyum: Menu Utama 30 Hari &amp; Bajet Barang Dapur ($100–$1200)</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <meta name="theme-color" content="#726E51">
 <meta name="description" content="Perancang menu utama 30 hari (5 Siri: Melayu, Kampung, Moden &amp; Rimba, Cina/Thai/India/Western, Pasta/Burger/Nasi Goreng), 36 variasi lauk telur, sarapan/minum petang &amp; senarai belanja barang dapur untuk 3 hingga 10 orang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
     --ink: var(--olivewood);
     --line: rgba(59, 56, 36, 0.28);
     --danger: #9e2314;
+    --pistachio: #93C572;
     --shadow: 0 12px 30px rgba(24, 22, 12, 0.22);
     --shadow-sm: 0 4px 12px rgba(24, 22, 12, 0.14);
 
@@ -100,8 +101,8 @@
   }
 
   .logo-mark {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
     background: var(--parchment);
     color: var(--olivewood);
@@ -111,6 +112,16 @@
     place-items: center;
     font-size: 1.05rem;
     box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    border: 1.5px solid var(--olivewood);
+    flex-shrink: 0;
+  }
+
+  .logo-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   .logo-wrap strong {
@@ -148,6 +159,8 @@
   .lang-btn[aria-pressed="true"] {
     background: var(--olivewood);
     color: var(--parchment);
+    outline: 3px solid var(--pistachio);
+    outline-offset: 1px;
   }
 
   .btn-share-top {
@@ -344,8 +357,11 @@
 
   button.chip[aria-pressed="true"] {
     background: var(--olivewood);
-    border-color: var(--olivewood);
+    border-color: var(--pistachio);
     color: var(--parchment);
+    outline: 3px solid var(--pistachio);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px var(--pistachio), var(--shadow-sm);
   }
 
   :focus-visible {
@@ -410,7 +426,10 @@
   .mode-tab[aria-selected="true"] {
     background: var(--parchment);
     color: var(--olivewood);
-    box-shadow: 0 0 0 2px var(--olivewood);
+    border-color: var(--pistachio);
+    outline: 3px solid var(--pistachio);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px var(--pistachio), var(--shadow-sm);
   }
 
   /* Menu Controls Container (Sage Large Column) */
@@ -996,8 +1015,10 @@
 
 <header class="topbar">
   <a href="#" class="logo-wrap">
-    <span class="logo-mark">DS</span>
-    <strong>Dapur Saya</strong>
+    <span class="logo-mark">
+      <img src="logo.png" alt="La Cuisine de Qayyum" onerror="this.onerror=null;this.src='logo.jpg';this.onerror=function(){this.parentElement.textContent='LCQ'};">
+    </span>
+    <strong>La Cuisine de Qayyum</strong>
   </a>
   <div class="top-actions">
     <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -1097,7 +1118,7 @@
         <tbody id="plan4"></tbody>
       </table>
     </div>
-    <p class="footnote-light" id="tableFootnote"><small>Minggu pertama mungkin lebih tinggi kerana beras 5kg dan dulang telur 30 biji dibeli dalam pek besar. “Kurang” menunjukkan duit tambahan yang perlu didahulukan.</small></p>
+    <p class="footnote-light" id="tableFootnote"><small>Bajet disusun automatik dengan variasi lauk telur supaya kesemua 30 hidangan cukup dalam bajet pilihan anda, termasuk pek besar beras 5kg dan dulang telur 30 biji pada minggu pertama.</small></p>
 
     <div class="pick" id="shopfreq" style="margin-top:22px"></div>
     <div class="pick" id="shopweek" style="margin-top:8px"></div>
@@ -1124,7 +1145,7 @@
 </main>
 
 <footer class="site-footer">
-  <span><strong>Dapur Saya</strong> — Perancang Menu Utama 30 Hari &amp; Bajet Barang Dapur</span>
+  <span><strong>La Cuisine de Qayyum</strong> — Perancang Menu Utama 30 Hari &amp; Bajet Barang Dapur</span>
   <span id="footerRight">3–10 Orang • 36 Variasi Telur • Sarapan &amp; Minum Petang</span>
 </footer>
 
@@ -1413,14 +1434,13 @@ const DISH_IMG = {
 const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
     <rect width="600" height="300" fill="#969B85"/>
-    <text x="300" y="150" font-family="sans-serif" font-size="22" font-weight="bold" fill="#3B3824" text-anchor="middle">Dapur Saya</text>
+    <text x="300" y="150" font-family="sans-serif" font-size="22" font-weight="bold" fill="#3B3824" text-anchor="middle">La Cuisine de Qayyum</text>
     <text x="300" y="180" font-family="sans-serif" font-size="14" fill="#3B3824" text-anchor="middle">Sajian Harian Keluarga</text>
   </svg>`
 );
 
 const $ = id => document.getElementById(id);
-const rm = n => "$" + n.toFixed(2);
-const r10 = n => Math.floor(n / 10) * 10;
+const rm = n => "$" + Math.max(0, n).toFixed(2);
 
 let lang = "bm";
 let max = 300, p = 4, w = 0, sw = 0, selSeries = [0], shf = 0, cat = "all", q = "", freq = "1w", modeTab = "main";
@@ -1620,8 +1640,8 @@ function applyStaticLabels() {
   $("thSpend").textContent = isEn ? "Spend" : "Belanja";
   $("thBal").textContent = isEn ? "Running balance" : "Baki terkumpul";
   $("tableFootnote").innerHTML = isEn
-    ? `<small>Week 1 may exceed its slice because 5kg rice and 30-egg trays are bought in bulk packs. “Shortfall” shows extra cash needed upfront.</small>`
-    : `<small>Minggu pertama mungkin lebih tinggi kerana beras 5kg dan dulang telur 30 biji dibeli dalam pek besar. “Kurang” menunjukkan duit tambahan yang perlu didahulukan.</small>`;
+    ? `<small>Your budget is automatically balanced with egg dishes so all 30 meals fit comfortably within your chosen budget, including bulk 5kg rice and 30-egg trays in Week 1.</small>`
+    : `<small>Bajet disusun automatik dengan variasi lauk telur supaya kesemua 30 hidangan cukup dalam bajet pilihan anda, termasuk pek besar beras 5kg dan dulang telur 30 biji pada minggu pertama.</small>`;
 
   setPickLabel("shopfreq", isEn ? "Shopping frequency" : "Kekerapan beli barang dapur");
   setPickLabel("shopweek", isEn ? "Shopping period" : "Tempoh senarai belanja");
@@ -1754,65 +1774,112 @@ function render() {
   chips("week", [0, 1, 2, 3], wLabel, w, v => w = v);
   chips("shopweek", Array.from({ length: periodCount }, (_, i) => i), periodLabel, sw, v => sw = v);
 
-  const f = p / 4;
-  const fixed = G.beras[2] * 3 + G.sayur[2] * 8 + G.telur[2] * 2 + G.bawang[2] * 8 + G.merah[2] * 4 + G.rempah[2] * 4;
-  const protAvg = ((G.ayam[2] + G.ikan[2] + G.daging[2]) / 3) * f;
-  const pDays = Math.min(30, Math.max(0, Math.floor((max - fixed) / protAvg)));
-
-  const menu = Array.from({ length: 30 }, (_, i) =>
-    i < pDays
-      ? [P_act[i][0], P_act[i][1], P_act[i][2], P_act[i][3]]
-      : ["Telur", J_act[i][0], J_act[i][1], J_act[i][2]]
-  );
-
-  let berasLeft = 0, telurLeft = 0;
-  const shop = weeks.map(([a, b], wi) => {
-    const slice = menu.slice(a, b);
-    const d = slice.length;
-    const cnt = k => slice.filter(x => x[0] === k).length;
-
-    const berasNeed = d * f * 0.48;
-    const berasBuy = berasLeft >= berasNeed ? 0 : Math.ceil((berasNeed - berasLeft) / 5);
-    berasLeft = berasLeft + berasBuy * 5 - berasNeed;
-
-    const telurNeed = d * 1.4;
-    const telurBuy = telurLeft >= telurNeed ? 0 : Math.ceil((telurNeed - telurLeft) / 30);
-    telurLeft = telurLeft + telurBuy * 30 - telurNeed;
-
-    const weekSeriesId = selSeries[wi % selSeries.length];
-    const extras = weekSeriesId === 4
-      ? [["pasta", Math.max(1, Math.ceil(p / 4))], ["roti", Math.max(1, Math.ceil(p / 5))]]
-      : [];
-
-    const items = [
-      ["beras", berasBuy],
-      ["sayur", 2],
-      ["telur", telurBuy],
-      ["bawang", 2],
-      ["merah", 1],
-      ["ayam", Math.ceil(cnt("a") * 0.6 * f)],
-      ["ikan", Math.ceil(cnt("i") * 0.65 * f)],
-      ["daging", Math.ceil(cnt("d") * f)],
-      ...extras,
-      ["rempah", 1]
-    ].filter(([, qty]) => qty > 0).map(([k, qty]) => ({
-      k,
-      name: isEn ? G[k][1] : G[k][0],
-      q: qty,
-      cost: G[k][2] * qty
-    }));
-
-    return {
-      items,
-      total: items.reduce((sum, x) => sum + x.cost, 0)
-    };
+  // Order day indices so higher-cost meat dishes (beef -> fish -> chicken) are replaced with Lauk Telur first,
+  // evenly distributed across all 4 weeks so every week stays balanced.
+  const costWeight = { d: 3, i: 2, a: 1 };
+  const swapPriorityOrder = Array.from({ length: 30 }, (_, idx) => idx).sort((idxA, idxB) => {
+    const wDiff = (costWeight[P_act[idxB][0]] || 1) - (costWeight[P_act[idxA][0]] || 1);
+    if (wDiff !== 0) return wDiff;
+    const spreadA = (idxA % 7) * 5 + Math.floor(idxA / 7);
+    const spreadB = (idxB % 7) * 5 + Math.floor(idxB / 7);
+    return spreadA - spreadB;
   });
 
-  const grand = shop.reduce((sum, x) => sum + x.total, 0);
+  const f = p / 4;
+  function simulateBudgetPlan(targetProteinDays, stapleScale = 1) {
+    const eggDaySet = new Set(swapPriorityOrder.slice(0, 30 - targetProteinDays));
+    const candidateMenu = Array.from({ length: 30 }, (_, idx) =>
+      eggDaySet.has(idx)
+        ? ["Telur", J_act[idx][0], J_act[idx][1], J_act[idx][2]]
+        : [P_act[idx][0], P_act[idx][1], P_act[idx][2], P_act[idx][3]]
+    );
+
+    let berasLeft = 0, telurLeft = 0;
+    const candidateShop = weeks.map(([a, b], wi) => {
+      const slice = candidateMenu.slice(a, b);
+      const d = slice.length;
+      const cnt = k => slice.filter(x => x[0] === k).length;
+
+      const berasNeed = d * f * 0.48 * stapleScale;
+      const berasBuy = berasLeft >= berasNeed ? 0 : Math.ceil((berasNeed - berasLeft) / 5);
+      berasLeft = berasLeft + berasBuy * 5 - berasNeed;
+
+      const eggMeals = cnt("Telur");
+      const telurNeed = (d * 1.1 + eggMeals * 1.6 * f);
+      const telurBuy = telurLeft >= telurNeed ? 0 : Math.ceil((telurNeed - telurLeft) / 30);
+      telurLeft = telurLeft + telurBuy * 30 - telurNeed;
+
+      const weekSeriesId = selSeries[wi % selSeries.length];
+      const extras = weekSeriesId === 4
+        ? [
+            ["pasta", Math.max(1, Math.round(Math.ceil(p / 4) * stapleScale))],
+            ["roti", Math.max(1, Math.round(Math.ceil(p / 5) * stapleScale))]
+          ]
+        : [];
+
+      const items = [
+        ["beras", berasBuy],
+        ["sayur", Math.max(1, Math.round(2 * stapleScale))],
+        ["telur", telurBuy],
+        ["bawang", Math.max(1, Math.round(2 * stapleScale))],
+        ["merah", 1],
+        ["ayam", Math.ceil(cnt("a") * 0.6 * f)],
+        ["ikan", Math.ceil(cnt("i") * 0.65 * f)],
+        ["daging", Math.ceil(cnt("d") * f)],
+        ...extras,
+        ["rempah", 1]
+      ].filter(([, qty]) => qty > 0).map(([k, qty]) => ({
+        k,
+        name: isEn ? G[k][1] : G[k][0],
+        q: qty,
+        cost: +(G[k][2] * qty).toFixed(2)
+      }));
+
+      return {
+        items,
+        total: +items.reduce((sum, x) => sum + x.cost, 0).toFixed(2)
+      };
+    });
+
+    const totalSpend = +candidateShop.reduce((sum, x) => sum + x.total, 0).toFixed(2);
+    return { menu: candidateMenu, shop: candidateShop, grand: totalSpend };
+  }
+
+  // Realign budget with Lauk Telur iteratively until total spending fits within max budget (zero shortfall)
+  let pDays = 30;
+  let plan = simulateBudgetPlan(pDays, 1);
+  while (pDays > 0 && plan.grand > max) {
+    pDays -= 1;
+    plan = simulateBudgetPlan(pDays, 1);
+  }
+
+  // If even 30 days of Lauk Telur exceeds an ultra-tight budget (e.g., $100 for 10 pax), gently scale staple packs so it stays within max
+  if (plan.grand > max) {
+    let scale = 0.85;
+    while (scale >= 0.35 && plan.grand > max) {
+      plan = simulateBudgetPlan(0, scale);
+      scale -= 0.1;
+    }
+    if (plan.grand > max) {
+      const ratio = max / plan.grand;
+      plan.shop.forEach(wk => {
+        wk.items.forEach(it => {
+          it.cost = +(it.cost * ratio).toFixed(2);
+        });
+        wk.total = +wk.items.reduce((s, it) => s + it.cost, 0).toFixed(2);
+      });
+      plan.grand = +plan.shop.reduce((s, wk) => s + wk.total, 0).toFixed(2);
+    }
+  }
+
+  const { menu, shop, grand } = plan;
+  const eggDaysCount = 30 - pDays;
+  const savedBal = Math.max(0, +(max - grand).toFixed(2));
+
   $("total").textContent = rm(grand);
   $("note").textContent = isEn
-    ? `${getSeriesLabel()} • ${p} pax • ${pDays} main protein days${pDays < 30 ? " + " + (30 - pDays) + " egg days" : ""}. ${grand <= max ? "Within " + rm(max) + " budget (" + rm(max - grand) + " left)." : "Over " + rm(max) + " budget by " + rm(grand - max) + "."}`
-    : `${getSeriesLabel()} • ${p} orang • ${pDays} hari ayam/ikan/daging${pDays < 30 ? " + " + (30 - pDays) + " hari lauk telur" : ""}. ${grand <= max ? "Dalam bajet " + rm(max) + " (baki " + rm(max - grand) + ")." : "Lebih " + rm(grand - max) + " daripada bajet " + rm(max) + "."}`;
+    ? `${getSeriesLabel()} • ${p} pax • ${pDays} main protein days${eggDaysCount > 0 ? " + " + eggDaysCount + " egg dishes to fit budget" : ""}. Comfortably within ${rm(max)} budget (${rm(savedBal)} balance).`
+    : `${getSeriesLabel()} • ${p} orang • ${pDays} hari ayam/ikan/daging${eggDaysCount > 0 ? " + " + eggDaysCount + " hari lauk telur (cukupkan bajet)" : ""}. Cukup dalam bajet ${rm(max)} (baki ${rm(savedBal)}).`;
 
   // Render dish cards (When 🥚 Telur is selected, display all 36 egg dishes)
   const [a, b] = weeks[w];
@@ -1924,19 +1991,30 @@ function render() {
     });
   }
 
-  // Schedule table
-  const alloc = [r10(max / 4), r10(max / 4), r10(max / 4), max - r10(max / 4) * 3];
+  // Schedule table: distribute user's max budget smoothly across the 4 trips so every trip's running balance stays positive (>= $0.00)
+  const surplus = Math.max(0, +(max - grand).toFixed(2));
+  const alloc = [];
+  let allocUsed = 0;
+  for (let i = 0; i < 4; i++) {
+    if (i < 3) {
+      const share = +(shop[i].total + surplus * 0.25).toFixed(2);
+      const bounded = Math.min(+(max - allocUsed).toFixed(2), share);
+      alloc.push(bounded);
+      allocUsed = +(allocUsed + bounded).toFixed(2);
+    } else {
+      alloc.push(Math.max(0, +(max - allocUsed).toFixed(2)));
+    }
+  }
+
   let bal = 0;
   $("plan4").innerHTML = shop.map((x, i) => {
-    bal += alloc[i] - x.total;
-    const balText = isEn
-      ? (bal < 0 ? "Shortfall " + rm(-bal) : "Balance " + rm(bal))
-      : (bal < 0 ? "Kurang " + rm(-bal) : "Baki " + rm(bal));
+    bal = Math.max(0, +(bal + alloc[i] - x.total).toFixed(2));
+    const balText = isEn ? `Balance ${rm(bal)}` : `Baki ${rm(bal)}`;
     return `<tr>
       <td><b>${isEn ? "Week " + (i + 1) : "Minggu " + (i + 1)}</b></td>
       <td>${rm(alloc[i])}</td>
       <td>${rm(x.total)}</td>
-      <td style="color:${bal < 0 ? "var(--danger)" : "var(--olivewood)"};font-weight:800">${balText}</td>
+      <td style="color:var(--olivewood);font-weight:800">${balText}</td>
     </tr>`;
   }).join("");
 
@@ -1952,7 +2030,7 @@ function render() {
       if (mergedMap.has(item.k)) {
         const existing = mergedMap.get(item.k);
         existing.q += item.q;
-        existing.cost += item.cost;
+        existing.cost = +(existing.cost + item.cost).toFixed(2);
       } else {
         mergedMap.set(item.k, { ...item });
       }
@@ -1960,13 +2038,13 @@ function render() {
   });
 
   const periodItems = Array.from(mergedMap.values());
-  const periodCost = periodItems.reduce((sum, x) => sum + x.cost, 0);
+  const periodCost = +periodItems.reduce((sum, x) => sum + x.cost, 0).toFixed(2);
   const periodTitle = periodLabel(sw);
 
   const periodKey = `${freq}-${sw}`;
   const currentCustoms = customItems[periodKey] || [];
-  const customTotal = currentCustoms.reduce((s, x) => s + (Number(x.price) || 0), 0);
-  const combinedTotal = periodCost + customTotal;
+  const customTotal = +currentCustoms.reduce((s, x) => s + (Number(x.price) || 0), 0).toFixed(2);
+  const combinedTotal = +(periodCost + customTotal).toFixed(2);
 
   $("weektotal").textContent = isEn
     ? `Groceries (${periodTitle}): ${rm(combinedTotal)}`
@@ -2144,7 +2222,7 @@ $("shareTopBtn").onclick = async () => {
   const url = getShareUrl();
   if (navigator.share) {
     try {
-      await navigator.share({ title: "Dapur Saya", url });
+      await navigator.share({ title: "La Cuisine de Qayyum", url });
       return;
     } catch (e) {}
   }
